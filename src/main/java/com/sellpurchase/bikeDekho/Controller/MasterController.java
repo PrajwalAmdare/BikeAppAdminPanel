@@ -46,7 +46,7 @@ public class MasterController {
 	
 	@PostMapping("/addveriant")
 	public ResponseEntity<?> addveriant(@RequestBody VeriantMaster veriantMaster) throws Exception {
-		System.err.println("veriant");
+		
 		try {
 			this.masterService.addveriant(veriantMaster);
 

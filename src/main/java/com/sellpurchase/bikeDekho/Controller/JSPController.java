@@ -36,6 +36,22 @@ public class JSPController {
 	public String usersold() {
 	    return "sold";
 	}
+	
+
+	@GetMapping("/buyers")
+	public String getBuyers() {
+	    return "buyers";
+	}
+	
+	@GetMapping("/brand")
+	public String getbrand() {
+	    return "master/brand";
+	}
+	
+	@GetMapping("/varient")
+	public String getvarient() {
+	    return "master/varient";
+	}
 
 
 }

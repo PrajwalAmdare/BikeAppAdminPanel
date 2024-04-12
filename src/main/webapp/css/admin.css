@@ -150,8 +150,8 @@ body {
 #sidebar .side-menu>li>a.active,
 #sidebar .side-menu>li>a.active:hover {
     background-color: #f15240;
-    background: #61ce70;
-    color: black;
+    background: #13d52d;
+    color: white;
 }
 
 #sidebar .side-dropdown {
