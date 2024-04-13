@@ -1,0 +1,370 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Add Own Bike</title>
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://kit.fontawesome.com/ae73087723.js"
+	crossorigin="anonymous"></script>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+	rel='stylesheet'>
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script
+	src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+	integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+	crossorigin="anonymous"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+	crossorigin="anonymous"></script>
+	
+	<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<style>
+@charset "ISO-8859-1";
+
+@import
+	url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap')
+	;
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+a {
+	text-decoration: none;
+}
+
+li {
+	list-style: none;
+}
+
+body {
+	/* background-color: rgb(244, 244, 244); */
+	background-color: #f7f7f7;
+	font-family: 'Poppins', sans-serif;
+}
+
+
+@media screen and (max-width:768px) {
+	.tablestyle {
+		width: 100%;
+		overflow-y: scroll;
+	}
+}
+
+.Container {
+	width: 100%;
+	height: 100%;
+	margin-top: 50px
+}
+
+.container2 {
+	display: grid;
+	grid-template-columns: 50% 50%;
+}
+
+.TableContainer {
+	margin-top: 20px;
+	background: #fff;
+	border-radius: 7px;
+	border: 1.5px solid #e8e8e8;
+	padding: 20px;
+	cursor: pointer;
+	overflow: scroll;
+}
+
+.MainTable {
+	border-collapse: collapse;
+	text-align: center;
+	overflow: auto;
+	cursor: pointer;
+	width: 100%;
+}
+
+.image-gallery {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.big-image {
+	
+}
+
+.thumbnail {
+	width: 100px;
+	margin: 5px;
+	cursor: pointer;
+}
+
+.thumbnail img {
+	width: 100%;
+	border: 3px solid transparent;
+}
+
+.thumbnail.selected img {
+	border-color: #0274be;
+	/* Change border color as needed */
+}
+
+@media screen and (max-width: 1000px) {
+	.container2 {
+		grid-template-columns: 100%;
+	}
+}
+
+.TableContainer::-webkit-scrollbar {
+	width: 20px;
+}
+
+.TableContainer::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+.TableContainer::-webkit-scrollbar-thumb {
+	background: #888;
+}
+
+.TableContainer::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}
+
+.tableheading th {
+	padding: 1rem;
+	text-transform: capitalize;
+	letter-spacing: 0.1rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: white;
+	background-color: #0274be;
+}
+
+.tablebody {
+	padding: 1rem 1.8rem;
+	font-weight: 500;
+	font-size: 13.5px;
+}
+
+.cards:active {
+	border: 3px solid #0274be;
+}
+
+.cont2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr;
+	grid-gap: 10px;
+}
+
+@media screen and (max-width: 1000px) {
+	.cont2 {
+		grid-template-columns: 1fr
+	}
+}
+
+.cont3 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-gap: 10px;
+}
+
+</style>
+<body>
+	<jsp:include page="sidenav.jsp"></jsp:include>
+	<section id="content">
+		<jsp:include page="header.jsp"></jsp:include>
+		<main>
+			<div class="Container">
+				<h1
+					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ADD
+					OWN BIKE</h1>
+				<div>
+				<form id="formid">
+					<div class="cont2" style="margin-left: 20px">
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Brand</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Chassis No</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Color</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Driven Kilometers</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Email</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Engine No</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Location</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Model</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Millage</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div><div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Model</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Phone No</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Price</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Registration State</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Seller Name</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Vehicle No</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Varient</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Year</label> <input id="" name="" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
+					</div>
+					<div class="cont3">
+					<div
+                        style="margin-top: 50px; height: 100%;">
+                        <label for="input-file" id="drop-area">
+                            <input type="file" accept="image/*" id="input-file" hidden
+                                style="background-size: cover; background-repeat: no-repeat;">
+                            <div id="img-view">
+                                <img src="uploads/upload.png" alt="upload_icon">
+                                <p style="font-size: 16px;">Drag and drop or click here <br> to upload Banner image</p>
+                                <span>upload any images from desktop</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div
+                        style="margin-top: 50px; height: 100%;">
+                        <label for="input-file" id="drop-area">
+                            <input type="file" accept="image/*" id="input-file" hidden
+                                style="background-size: cover; background-repeat: no-repeat;">
+                            <div id="img-view">
+                                <img src="uploads/upload.png" alt="upload_icon">
+                                <p style="font-size: 16px;">Drag and drop or click here <br> to upload Banner image</p>
+                                <span>upload any images from desktop</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div
+                        style="margin-top: 50px; height: 100%;">
+                        <label for="input-file" id="drop-area">
+                            <input type="file" accept="image/*" id="input-file" hidden
+                                style="background-size: cover; background-repeat: no-repeat;">
+                            <div id="img-view">
+                                <img src="uploads/upload.png" alt="upload_icon">
+                                <p style="font-size: 16px;">Drag and drop or click here <br> to upload Banner image</p>
+                                <span>upload any images from desktop</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div
+                        style="margin-top: 50px; height: 100%;">
+                        <label for="input-file" id="drop-area">
+                            <input type="file" accept="image/*" id="input-file" hidden
+                                style="background-size: cover; background-repeat: no-repeat;">
+                            <div id="img-view">
+                                <img src="uploads/upload.png" alt="upload_icon">
+                                <p style="font-size: 16px;">Drag and drop or click here <br> to upload Banner image</p>
+                                <span>upload any images from desktop</span>
+                            </div>
+                        </label>
+                    </div>
+                    </div>
+					<div
+						style="margin-top: 50px; display: flex; justify-content: center;">
+						<button id="saveBtn"
+							style="border-radius: 5px; width: 100px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Save</button>
+					</div>
+					</form>
+				</div>
+				<div class='TableContainer'>
+					<div class="tablestyle">
+						<table class='MainTable'>
+							<thead class='tableheading'>
+								<tr>
+									<th>Sr No</th>
+									<th>Brand</th>
+									<th>Model</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody class='tablebody' id="">
+								<tr>
+									<td >1</td>
+									<td></td>
+									<td></td>
+									<td>
+										<a><i class="fa-solid fa-trash"
+											style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<!-- <div
+					style="display: flex; justify-content: center; margin-top: 20px">
+					<button
+						style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
+				</div> -->
+			</div>
+		</main>
+	</section>
+	<script src="js/adminscript.js">
+	</script>
+    <script src="js/master.js"></script>
+	
+</body>
+</html>

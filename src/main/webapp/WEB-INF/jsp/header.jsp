@@ -30,9 +30,9 @@
 				<ul>
 					<li><a><i class="fa-solid fa-motorcycle"
 							style="color: white; margin-top: 20px"></i>
-							<h5
+							<label
 								style="margin-left: 7px; font-size: 18px; display: inline-block;">Bike
-								Selling Purchase</h5> </a></li>
+								Selling Purchase</label> </a></li>
 				</ul>
 			</div>
 
