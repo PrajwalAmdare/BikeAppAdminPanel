@@ -171,3 +171,4 @@ function deleteVeriantById(id) {
             alert("No Data Delete");
         }
 }
+

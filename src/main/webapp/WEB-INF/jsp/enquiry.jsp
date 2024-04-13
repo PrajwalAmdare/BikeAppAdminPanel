@@ -7,6 +7,7 @@
 <title>Enquiry for sell</title>
 <link rel="stylesheet" type="text/css"
 	href="css/admin.css">
+
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -28,7 +29,6 @@
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 </head>
-
 <body>
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
@@ -205,7 +205,9 @@
 			</div>
 		</main>
 	</section>
+	<script src="js/adminscript.js"></script>
 </body>
 	<script src="js/enquiry.js"></script>
 	<script src="js/adminscript.js"></script>
+
 </html>
