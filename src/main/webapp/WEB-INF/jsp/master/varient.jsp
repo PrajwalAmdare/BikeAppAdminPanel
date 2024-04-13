@@ -37,6 +37,14 @@
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">VARIENT
 					MASTER</h1>
 				<div>
+<<<<<<< HEAD
+				<form id="formid">
+					<div class="mastercont2" style="margin-left: 20px">
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Varient</label> <input id="veriant" name="veriant" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+=======
 					<form id="formid">
 						<div class="cont2" style="margin-left: 20px">
 							<div style="display: flex; flex-direction: column;">
@@ -50,6 +58,7 @@
 							style="margin-top: 50px; display: flex; justify-content: center;">
 							<button id="saveVeriant"
 								style="border-radius: 5px; width: 100px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Save</button>
+>>>>>>> 7a2c84c355786dc5195f5efaaf191e32997ba615
 						</div>
 					</form>
 				</div>
