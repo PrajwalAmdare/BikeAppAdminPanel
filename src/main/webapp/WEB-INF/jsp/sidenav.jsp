@@ -42,7 +42,7 @@
 						style="color: white; font-weight: 400"><i
 							class="fa-regular fa-user" style="margin-right: 15px; color: white"></i>Brand
 							Master</a></li>
-				</ul>
+				</ul></li>
 			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
 					Buyers</a></li>
@@ -60,9 +60,11 @@
 			<li><a href="./sold"><i class="fa-solid fa-circle-check"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Sold</a></li>
+			<li><a href="./addbike"><i class="fa-solid fa-circle-check"
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Add
+					Own Bike</a></li>
 		</ul>
 	</section>
-	<script src="js/adminscript.js"></script>
 </body>
 
 </html>

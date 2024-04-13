@@ -53,5 +53,9 @@ public class JSPController {
 	    return "master/varient";
 	}
 
+	@GetMapping("/addbike")
+	public String getaddbike() {
+	    return "addbike";
+	}
 
 }
