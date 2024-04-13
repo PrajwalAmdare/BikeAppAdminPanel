@@ -38,7 +38,7 @@
 					MASTER</h1>
 				<div>
 				<form id="formid">
-					<div class="cont2" style="margin-left: 20px">
+					<div class="mastercont2" style="margin-left: 20px">
 						<div style="display: flex; flex-direction: column;">
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Varient</label> <input id="veriant" name="veriant" type="text" required="required"
