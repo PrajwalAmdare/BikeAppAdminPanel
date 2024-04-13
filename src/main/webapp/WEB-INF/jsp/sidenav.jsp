@@ -26,21 +26,35 @@
 <body>
 	<section id="sidebar">
 		<div class="brandHead">
-			<a href="index" class="brand"><i class="fa-solid fa-motorcycle"
-				style="margin-left: 10px;"></i>  <span style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
+			<a href="/" class="brand"><i class="fa-solid fa-motorcycle"
+				style="margin-left: 10px;"></i> <span
+				style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
 		</div>
 		<ul class="side-menu">
-			
+			<li><a href="#" style="white; font-weight: 400"><i
+					class="fa-solid fa-user icon"></i>Master <i
+					class="fa-solid fa-caret-down icon-right"></i></a>
+				<ul class="side-dropdown">
+					<li><a href="varient"
+						style="color: white; font-weight: 400"><i
+							class="fa-solid fa-list" style="margin-right: 15px; color: white"></i>Varient Master</a></li>
+					<li><a href="brand"
+						style="color: white; font-weight: 400"><i
+							class="fa-regular fa-user" style="margin-right: 15px; color: white"></i>Brand
+							Master</a></li>
+				</ul>
 			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
 					Buyers</a></li>
-			<li><a href="./sellers"><i class="fa-solid fa-image-portrait"
+			<li><a href="./sellers"><i
+					class="fa-solid fa-image-portrait"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
 					Sellers</a></li>
 			<li><a href="./enquiry"><i class="fa-solid fa-address-card"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Enquiry
 					for Sale</a></li>
-			<li><a href="./registered"><i class="fa-solid fa-address-card"
+			<li><a href="./registered"><i
+					class="fa-solid fa-address-card"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Registered</a></li>
 			<li><a href="./sold"><i class="fa-solid fa-circle-check"
@@ -48,6 +62,7 @@
 					Sold</a></li>
 		</ul>
 	</section>
+	<script src="js/adminscript.js"></script>
 </body>
 
 </html>
