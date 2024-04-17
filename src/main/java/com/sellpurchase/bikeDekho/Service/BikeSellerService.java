@@ -43,4 +43,9 @@ public class BikeSellerService {
 		return bikeSellerRepo.findByid(id);
 	}
 
+	public int getCount() {
+		// TODO Auto-generated method stub
+		return bikeSellerRepo.countById();
+	}
+
 }
