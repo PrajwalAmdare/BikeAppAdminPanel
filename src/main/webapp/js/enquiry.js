@@ -20,13 +20,13 @@ $(document).ready(function() {
                 const tableData1 = data.map(function(value) {
                     // Check if bike1imagePreview is defined
                     const bike1imagePreview = value.bike1imagePreview ? `data:image/jpg;base64,${value.bike1imagePreview}` : ''; 
-
+                    const bike2imagePreview = value.bike2imagePreview ? `data:image/jpg;base64,${value.bike2imagePreview}` : ''; 
                     return (
                         `<tr style="text-align: center">
                             <td>${j++}</td>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-                                    <img src="${bike1imagePreview}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                    <img src="${bike2imagePreview}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                                     <label>${value.brand} ${value.models}</label>
                                 </div>
                             </td>
