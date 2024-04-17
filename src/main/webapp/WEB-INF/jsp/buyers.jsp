@@ -22,9 +22,6 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
-	
-	<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -576,7 +573,7 @@ body {
 	border: 3px solid #0274be;
 }
 </style>
-<body onload="getAllBuyersData();">
+<body>
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
@@ -598,7 +595,7 @@ body {
                                     <th>Action</th>
                                 </tr>
                             </thead>
-                            <tbody class='tablebody' id="tablebodydata">
+                            <tbody class='tablebody'>
                                 <tr>
                                     <td>1</td>
                                     <td>Prajwal Amdare</td>
@@ -614,15 +611,13 @@ body {
                         </table>
                     </div>
                 </div>
-                <!-- <div style="display: flex; justify-content: center; margin-top: 20px">
+                <div style="display: flex; justify-content: center; margin-top: 20px">
                     <button
                         style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-                </div> -->
+                </div>
             </div>
         </main>
 	</section>
 	<script src="js/adminscript.js"></script>
-		<script src="js/buyer.js"></script>
-	
 </body>
 </html>

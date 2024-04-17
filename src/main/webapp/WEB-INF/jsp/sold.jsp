@@ -22,9 +22,6 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
-	
-	<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -171,7 +168,7 @@ body {
 									<th>Date of Bike Sold</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody' id="tableBodySold">
+							<tbody class='tablebody'>
 								<tr style="text-align: center">
 									<td>1</td>
 									<td>
@@ -197,8 +194,5 @@ body {
 		</main>
 	</section>
 	<script src="js/adminscript.js"></script>
-	<script src="js/bikesold.js"></script>
-	
-	
 </body>
 </html>
