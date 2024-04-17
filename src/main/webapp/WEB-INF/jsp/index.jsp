@@ -632,7 +632,7 @@ body {
 				<div class="container2" style="margin-top: 50px">
 					<div class='smallCard' onclick="navigatetobuy()">
 						<div class='cardContent'>
-							<label   style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredBuyer}</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Total Registered Buyers</span>
 						</div>
 						<div>
@@ -642,7 +642,7 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetosell()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Total Registered Sellers</span>
 						</div>
 						<div>
@@ -651,7 +651,7 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetoenquiry()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Enquiry for Sale</span>
 						</div>
 						<div>
@@ -660,7 +660,7 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetoregister()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Bikes Registered</span>
 						</div>
 						<div>
