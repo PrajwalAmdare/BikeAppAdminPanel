@@ -8,11 +8,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
 
-@Controller
+@RestController
 public class BikeBuyerController {
 
 	@Autowired
@@ -28,7 +29,7 @@ public class BikeBuyerController {
 	    }
 	}
 	
-	@GetMapping("/getAllBuyer")
+	@GetMapping("/findAllBuyersData")
 	public List<BikeBuyer> getAllBuyer(BikeBuyer bikeBuyer) {
 		List<BikeBuyer> data = bikeBuyerService.findAllBuyers();
 		return data;

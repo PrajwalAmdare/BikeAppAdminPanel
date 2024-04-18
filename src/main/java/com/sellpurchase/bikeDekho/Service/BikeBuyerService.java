@@ -28,4 +28,19 @@ public class BikeBuyerService {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.deleteByid(id);
 	}
+
+	public BikeBuyer findById(Long id) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findByid(id);
+	}
+
+	public void updateRegisteredBuyer(BikeBuyer bikeBuyer) {
+		// TODO Auto-generated method stub
+		bikeBuyerRepo.save(bikeBuyer);
+	}
+
+	public int getCount() {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.countById();
+	}
 }
