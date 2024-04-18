@@ -28,9 +28,9 @@
 </head>
 
 <body>
-	<jsp:include page="../sidenav.jsp"></jsp:include>
+	<jsp:include page="./sidenav.jsp"></jsp:include>
 	<section id="content">
-		<jsp:include page="../header.jsp"></jsp:include>
+		<jsp:include page="./header.jsp"></jsp:include>
 		<main>
 			<div class="Container">
 				<h1
@@ -38,19 +38,22 @@
 					MASTER</h1>
 				<div>
 				<form id="formid">
-					<div class="mastercont2" style="margin-left: 20px">
+					<div class="mastercont2" style="margin-left: 20px; margin-right: 20px">
 						<div style="display: flex; flex-direction: column;">
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Brand</label> <input id="brand" name="brand" type="text" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 						</div>
-						<div></div>
 						<div style="display: flex; flex-direction: column;">
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Model</label> <input id="model" name="model" type="text" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 						</div>
-						<div></div>
+						<div style="display: flex; flex-direction: column;">
+							<label style="font-size: 13px; margin-bottom: 7px">Enter
+								Variant</label> <input id="veriant" name="veriant" type="text" required="required"
+								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
 					</div>
 					<div
 						style="margin-top: 50px; display: flex; justify-content: center;">
@@ -67,18 +70,12 @@
 									<th>Sr No</th>
 									<th>Brand</th>
 									<th>Model</th>
+									<th>Variant</th>
 									<th>Action</th>
 								</tr>
 							</thead>
 							<tbody class='tablebody' id="tablebodydata">
-								<tr>
-									<td >1</td>
-									<td></td>
-									<td></td>
-									<td>
-										<a><i class="fa-solid fa-trash"
-											style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
-								</tr>
+				
 							</tbody>
 						</table>
 					</div>

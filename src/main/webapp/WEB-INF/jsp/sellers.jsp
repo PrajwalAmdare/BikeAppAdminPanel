@@ -164,6 +164,25 @@ body {
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
 					SELLERS</h1>
+					<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;">
+							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
@@ -182,10 +201,10 @@ body {
 								<tr>
 									<td>1</td>
 									<td>Prajwal Amdare</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
+									<td>25/10/2000</td>
+									<td>abc@gmail.com</td>
+									<td>7758089379</td>
+									<td>Nagpur</td>
 									<td><a><i class="fa-regular fa-pen-to-square"
 											style="color: #12e068; padding-right: 10px; margin-top: 20px; font-size: 18px"></i></a>
 										<a><i class="fa-solid fa-trash"
@@ -194,11 +213,6 @@ body {
 							</tbody>
 						</table>
 					</div>
-				</div>
-				<div
-					style="display: flex; justify-content: center; margin-top: 20px">
-					<button
-						style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
 				</div>
 			</div>
 		</main>

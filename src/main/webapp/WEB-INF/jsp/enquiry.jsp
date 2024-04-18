@@ -38,6 +38,25 @@
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
 					FOR SALE</h1>
+					<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search" name="input" id="input"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
+							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
@@ -45,10 +64,10 @@
 								<tr>
 									<th>Sr No</th>
 									<th>Vehicle</th>
-									<th>Year of Purchase</th>
-									<th>Date of Entry</th>
 									<th>Customer</th>
+									<th>Year of Purchase</th>
 									<th>Price</th>
+									<th>Mobile No</th>
 									<th>Show More Details</th>
 								</tr>
 							</thead>
@@ -72,7 +91,7 @@
 														<div
 															style="display: flex; justify-content: center; align-items: center;"
 															class="big-image">
-															<img src="" id="bike1imagePreview" name=""
+															<img src="../../uploads/100.jpg" id="bike1imagePreview" name=""
 																alt="Big Image" class="prevImage"
 																style="width: 400px; height: 200px; margin-left: 40px" />
 														</div>
@@ -81,26 +100,26 @@
 															class="thumbnails">
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike1imagePreview" name="" alt="3501"
+																class="thumbnail" onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike1imagePreview" name="" alt="3501"
 																	style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike2imagePreview" name="" alt="3502"
+																class="thumbnail" onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike2imagePreview" name="" alt="3502"
 																	style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike3imagePreview" name="" alt="3501"
+																class="thumbnail" onclick="changeImage('../../uploads/103.jpg', this)">
+																<img src="../../uploads/103.jpg" id="bike3imagePreview" name="" alt="3501"
 																	style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike4imagePreview" name="" alt="3502"
+																class="thumbnail" onclick="changeImage('../../uploads/102.jpg', this)">
+																<img src="../../uploads/102.jpg" id="bike4imagePreview" name="" alt="3502"
 																	style="padding: 5px;">
 															</div>
 														</div>
@@ -209,5 +228,8 @@
 </body>
 	<script src="js/enquiry.js"></script>
 	<script src="js/adminscript.js"></script>
-
+	
+	
+	
+	
 </html>
