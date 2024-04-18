@@ -26,7 +26,7 @@
 <body>
 	<section id="sidebar">
 		<div class="brandHead">
-			<a href="/" class="brand"><i class="fa-solid fa-motorcycle"
+			<a href="./home" class="brand"><i class="fa-solid fa-motorcycle"
 				style="margin-left: 10px;"></i> <span
 				style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
 		</div>
@@ -48,7 +48,7 @@
 					Buyers</a></li>
 			<li><a href="./sellers"><i
 					class="fa-solid fa-image-portrait"
-					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Total
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>All
 					Sellers</a></li>
 			<li><a href="./enquiry"><i class="fa-solid fa-address-card"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Enquiry

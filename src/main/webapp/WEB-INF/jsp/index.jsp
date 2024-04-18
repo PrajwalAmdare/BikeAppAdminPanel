@@ -667,7 +667,7 @@ body {
 							<i class="fa-solid fa-address-card icons"></i>
 						</div>
 					</div>
-					<div class='smallCard' onclick="navigatetosold()">
+					<!-- <div class='smallCard' onclick="navigatetosold()">
 						<div class='cardContent'>
 							<h2>5</h2>
 							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
@@ -675,7 +675,7 @@ body {
 						<div>
 							<i class="fa-solid fa-circle-check icons"></i>
 						</div>
-					</div>
+					</div> -->
 
 				</div>
 			</div>

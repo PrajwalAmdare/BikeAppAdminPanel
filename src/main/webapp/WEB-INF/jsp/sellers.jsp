@@ -23,137 +23,7 @@
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
 </head>
-<style>
-@charset "ISO-8859-1";
 
-@import
-	url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap')
-	;
-
-* {
-	padding: 0;
-	margin: 0;
-	box-sizing: border-box;
-}
-
-a {
-	text-decoration: none;
-}
-
-li {
-	list-style: none;
-}
-
-body {
-	/* background-color: rgb(244, 244, 244); */
-	background-color: #f7f7f7;
-	font-family: 'Poppins', sans-serif;
-}
-
-
-@media screen and (max-width:768px) {
-	.tablestyle {
-		width: 100%;
-		overflow-y: scroll;
-	}
-}
-
-.Container {
-	width: 100%;
-	height: 100%;
-	margin-top: 50px
-}
-
-.container2 {
-	display: grid;
-	grid-template-columns: 50% 50%;
-}
-
-.TableContainer {
-	margin-top: 20px;
-	background: #fff;
-	border-radius: 7px;
-	border: 1.5px solid #e8e8e8;
-	padding: 20px;
-	cursor: pointer;
-	overflow: scroll;
-}
-
-.MainTable {
-	border-collapse: collapse;
-	text-align: center;
-	overflow: auto;
-	cursor: pointer;
-	width: 100%;
-}
-
-.image-gallery {
-	display: flex;
-	flex-wrap: wrap;
-}
-
-.big-image {
-	
-}
-
-.thumbnail {
-	width: 100px;
-	margin: 5px;
-	cursor: pointer;
-}
-
-.thumbnail img {
-	width: 100%;
-	border: 3px solid transparent;
-}
-
-.thumbnail.selected img {
-	border-color: #0274be;
-	/* Change border color as needed */
-}
-
-@media screen and (max-width: 1000px) {
-	.container2 {
-		grid-template-columns: 100%;
-	}
-}
-
-.TableContainer::-webkit-scrollbar {
-	width: 20px;
-}
-
-.TableContainer::-webkit-scrollbar-track {
-	background: #f1f1f1;
-}
-
-.TableContainer::-webkit-scrollbar-thumb {
-	background: #888;
-}
-
-.TableContainer::-webkit-scrollbar-thumb:hover {
-	background: #555;
-}
-
-.tableheading th {
-	padding: 1rem;
-	text-transform: capitalize;
-	letter-spacing: 0.1rem;
-	font-size: 0.9rem;
-	font-weight: 600;
-	color: white;
-	background-color: #0274be;
-}
-
-.tablebody {
-	padding: 1rem 1.8rem;
-	font-weight: 500;
-	font-size: 13.5px;
-}
-
-.cards:active {
-	border: 3px solid #0274be;
-}
-</style>
 <body>
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
@@ -162,7 +32,7 @@ body {
 		<main>
 			<div class="Container">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
+					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">All
 					SELLERS</h1>
 					<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
@@ -200,13 +70,13 @@ body {
 							<tbody class='tablebody'>
 								<tr>
 									<td>1</td>
-									<td>Prajwal Amdare</td>
+									<td>PMN</td>
 									<td>25/10/2000</td>
 									<td>abc@gmail.com</td>
-									<td>7758089379</td>
+									<td>7654930120</td>
 									<td>Nagpur</td>
-									<td><a><i class="fa-regular fa-pen-to-square"
-											style="color: #12e068; padding-right: 10px; margin-top: 20px; font-size: 18px"></i></a>
+									<td><!-- <a><i class="fa-regular fa-pen-to-square"
+											style="color: #12e068; padding-right: 10px; margin-top: 20px; font-size: 18px"></i></a> -->
 										<a><i class="fa-solid fa-trash"
 											style="color: #eb070f; margin-top: 20px; font-size: 18px"></i></a></td>
 								</tr>

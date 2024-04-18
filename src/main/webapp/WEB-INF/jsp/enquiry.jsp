@@ -37,7 +37,7 @@
 			<div class="Container">
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
-					FOR SALE</h1>
+					FOR SALE IN VIDHARBHA</h1>
 					<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
 					<div style="margin-left: 20px;">
@@ -224,7 +224,6 @@
 			</div>
 		</main>
 	</section>
-	<script src="js/adminscript.js"></script>
 </body>
 	<script src="js/enquiry.js"></script>
 	<script src="js/adminscript.js"></script>
