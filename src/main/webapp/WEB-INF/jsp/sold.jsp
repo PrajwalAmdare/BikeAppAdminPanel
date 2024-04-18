@@ -198,7 +198,5 @@ body {
 	</section>
 	<script src="js/adminscript.js"></script>
 	<script src="js/bikesold.js"></script>
-	
-	
 </body>
 </html>
