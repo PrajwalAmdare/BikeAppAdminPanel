@@ -22,6 +22,8 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
+	<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -168,8 +170,8 @@ body {
 					</div>
 					<div style="margin-right: 20px;">
 						<div style="display: inline;">
-							<input type="text" placeholder="Search"
-								style="background: none; outline: none; border: none; border-bottom: 2px solid grey; padding: 12px;">
+							<input type="text" placeholder="Enter Name" name="input" id="input"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
 							<span class="fa-solid fa-magnifying-glass iconmag"></span>
 						</div>
 					</div>
@@ -187,22 +189,7 @@ body {
 									<th>Date of Bike Sold</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody'>
-								<tr style="text-align: center">
-									<td>1</td>
-									<td>
-										<div
-											style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-											<img src="../../uploads/100.jpg" alt="220 Image"
-												style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-											<h6>Royal Enfield Classic 350</h6>
-										</div>
-									</td>
-									<td>Ankit Nandanwar</td>
-									<td>Ashish Mishra</td>
-									<td>150000</td>
-									<td>01/04/2024</td>
-								</tr>
+							<tbody class='tablebody'   id="tableBodySold">
 
 								
 							</tbody>
@@ -213,6 +200,6 @@ body {
 		</main>
 	</section>
 	<script src="js/adminscript.js"></script>
-	<script src="js/bikesold.js"></script>
+	<script src="js/bikeSold.js"></script>
 </body>
 </html>

@@ -585,7 +585,7 @@ body {
 	right: 2.5rem;
 }
 </style>
-<body>
+<body onload="getAllBuyersData();">
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
@@ -607,8 +607,8 @@ body {
 					</div>
 					<div style="margin-right: 20px;">
 						<div style="display: inline;">
-							<input type="text" placeholder="Search"
-								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;">
+							<input type="text" placeholder="Enter Name" name="input" id="input"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
 							<span class="fa-solid fa-magnifying-glass iconmag"></span>
 						</div>
 					</div>
@@ -627,19 +627,8 @@ body {
 									<th>Action</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody'>
-								<!-- <tr>
-									<td>1</td>
-									<td>Prajwal Amdare</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td><a><i class="fa-regular fa-pen-to-square"
-											style="color: #12e068; padding-right: 10px; font-size: 18px; margin-top: 20px"></i></a>
-										<a><i class="fa-solid fa-trash"
-											style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
-								</tr> -->
+							<tbody class='tablebody'  id="tablebodydata">
+								
 							</tbody>
 						</table>
 					</div>

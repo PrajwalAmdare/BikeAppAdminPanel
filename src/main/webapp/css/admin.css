@@ -579,3 +579,12 @@ body {
 .cards:active {
 	border: 3px solid #0274be;
 }
+.mastercont2{
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr ;
+}
+@media screen and (max-width: 1000px) {
+	.mastercont2 {
+	grid-template-columns: 1fr;	
+	}
+	}
