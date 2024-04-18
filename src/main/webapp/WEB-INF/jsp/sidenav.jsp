@@ -31,24 +31,24 @@
 				style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
 		</div>
 		<ul class="side-menu">
-			<li><a href="#" style="white; font-weight: 400"><i
+			<!-- <li><a href="#" style="font-weight: 400"><i
 					class="fa-solid fa-user icon"></i>Master <i
 					class="fa-solid fa-caret-down icon-right"></i></a>
 				<ul class="side-dropdown">
-					<li><a href="varient"
-						style="color: white; font-weight: 400"><i
-							class="fa-solid fa-list" style="margin-right: 15px; color: white"></i>Varient Master</a></li>
-					<li><a href="brand"
-						style="color: white; font-weight: 400"><i
-							class="fa-regular fa-user" style="margin-right: 15px; color: white"></i>Brand
+					<li><a href="varient" style="color: white; font-weight: 400"><i
+							class="fa-solid fa-list" style="margin-right: 15px; color: white"></i>Varient
 							Master</a></li>
-				</ul></li>
+
+				</ul></li> -->
+			<li><a href="./brand"><i class="fa-regular fa-user"
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Brand
+					Master</a></li>
 			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
 					Buyers</a></li>
 			<li><a href="./sellers"><i
 					class="fa-solid fa-image-portrait"
-					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Total
 					Sellers</a></li>
 			<li><a href="./enquiry"><i class="fa-solid fa-address-card"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Enquiry
@@ -60,7 +60,7 @@
 			<li><a href="./sold"><i class="fa-solid fa-circle-check"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Sold</a></li>
-			<li><a href="./addbike"><i class="fa-solid fa-circle-check"
+			<li><a href="./addbike"><i class="fa-solid fa-plus"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Add
 					Own Bike</a></li>
 		</ul>

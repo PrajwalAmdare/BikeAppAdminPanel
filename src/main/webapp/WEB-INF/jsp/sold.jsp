@@ -22,9 +22,6 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
-	
-	<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -158,6 +155,25 @@ body {
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
 					SOLD REPORT</h1>
+					<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search"
+								style="background: none; outline: none; border: none; border-bottom: 2px solid grey; padding: 12px;">
+							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
@@ -171,13 +187,13 @@ body {
 									<th>Date of Bike Sold</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody' id="tableBodySold">
+							<tbody class='tablebody'>
 								<tr style="text-align: center">
 									<td>1</td>
 									<td>
 										<div
 											style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-											<img src="" alt="220 Image"
+											<img src="../../uploads/100.jpg" alt="220 Image"
 												style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
 											<h6>Royal Enfield Classic 350</h6>
 										</div>

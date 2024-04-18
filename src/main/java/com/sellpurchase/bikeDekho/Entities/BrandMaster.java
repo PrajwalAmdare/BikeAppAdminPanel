@@ -13,6 +13,14 @@ public class BrandMaster {
 	private Long id;
 	private String brand;
 	private String model;
+	private String veriant;
+	
+	public String getVeriant() {
+		return veriant;
+	}
+	public void setVeriant(String veriant) {
+		this.veriant = veriant;
+	}
 	public Long getId() {
 		return id;
 	}

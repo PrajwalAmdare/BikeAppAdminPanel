@@ -4,8 +4,10 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
-<link rel="stylesheet" href="css/admin.css">
+<title>Bike Registered</title>
+<link rel="stylesheet" type="text/css"
+	href="css/admin.css">
+
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -22,6 +24,10 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -137,6 +143,25 @@
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
 					REGISTERED</h1>
+					<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search" name="input" id="input"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
+							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
@@ -144,35 +169,17 @@
 								<tr>
 									<th>Sr No</th>
 									<th>Vehicle</th>
-									<th>Year of Purchase</th>
-									<th>Date of Entry</th>
 									<th>Customer</th>
-									<th>Total Price</th>
+									<th>Year of Purchase</th>
+									<th>Price</th>
+									<th>Mobile No</th>
 									<th>Show More Details</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody'>
-								<tr style="text-align: center">
-									<td>1</td>
-									<td>
-										<div
-											style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-											<img src="../../uploads/100.jpg" alt="220 Image"
-												style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-											<label>Royal Enfield Classic 350</label>
-										</div>
-									</td>
-
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td><a> <i class="fa-solid fa-eye" type="button"
-											class="btn btn-primary" data-bs-toggle="modal"
-											data-bs-target="#staticBackdrop" style="padding-right: 10px;"></i>
-									</a></td>
-								</tr>
-
+							<tbody class='tablebody' id="tableBodySeller">
+								
+								
+								
 								<div class="modal fade" id="staticBackdrop"
 									data-bs-backdrop="static" data-bs-keyboard="false"
 									tabindex="-1" aria-labelledby="staticBackdropLabel"
@@ -227,13 +234,8 @@
 													<div style="margin-top: 30px; margin-left: 25px;">
 														<div
 															style="border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
-															<h6 style="margin-left: 10px;">Engine Varient</h6>
-															<label style="margin-right: 10px;" id="engineNo" name=""> <span>CC</span></label>
-														</div>
-														<div
-															style="border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between; margin-top: 10px">
 															<h6 style="margin-left: 10px;">Engine No</h6>
-															<label style="margin-right: 10px;" id="engineNo" name=""> </label>
+															<label style="margin-right: 10px;" id="engineNo" name=""></label>
 														</div>
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
@@ -248,12 +250,13 @@
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Vehicle No</h6>
-															<label style="margin-right: 10px;" id="vehicalNo" name=""></label>
+															<label style="margin-right: 10px;" id="vehicalNo" name="">
+															</label>
 														</div>
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Kilometer Driven</h6>
-															<label style="margin-right: 10px;" id="drivenKms" name=""> <span>KM</span></label>
+															<label style="margin-right: 10px;" id="drivenKms" name=""></label>
 														</div>
 													</div>
 												</div>
@@ -266,7 +269,7 @@
 															id="models" name="">Classic 350</label>
 														<h3>
 															<span style="color: #0274be">Price:</span> <label
-																id="price" name=""></label>
+																id="price" name="price"></label>
 														</h3>
 													</div>
 													<div
@@ -292,10 +295,10 @@
 														</div>
 													</div>
 													<div
-														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 500px; font-size: 13px">
+														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 100%; font-size: 13px">
 														<div>
 															<h2 style="margin-top: 30px;">Seller Details</h2>
-															<ul style="margin-left: 10px">
+															<ul>
 																<li><label
 																	style="display: inline-block; width: 90px;">Name:
 																</label><label id="sellername" name=""></label>
@@ -328,5 +331,6 @@
 		</main>
 	</section>
 	<script src="js/adminscript.js"></script>
+	<script src="js/register.js"></script>
 </body>
 </html>

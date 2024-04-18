@@ -1,31 +1,14 @@
 package com.sellpurchase.bikeDekho.Controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
-import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 
 @Controller
 public class JSPController {
-	@Autowired
-	BikeBuyerService bikeBuyerService;
 	
-	@Autowired
-	BikeSellerService bikeSellerService;
 	
 	@GetMapping("/")
-	public String getIndex(Model model) {
-		
-
-		int countRegisteredBuyer = bikeBuyerService.getCount();
-		int countRegisteredSellers = bikeSellerService.getCount();
-		
-		model.addAttribute("countRegisteredBuyer", countRegisteredBuyer);
-		model.addAttribute("countRegisteredSellers", countRegisteredSellers);
-		
+	public String getIndex() {
 	    return "index";
 	}
 
@@ -34,7 +17,7 @@ public class JSPController {
 	    return "loginPage";
 	}
 
-	@GetMapping("/enquiry") 
+	@GetMapping("/enquiry")
 	public String userenquiry() {
 	    return "enquiry";
 	}
@@ -62,13 +45,9 @@ public class JSPController {
 	
 	@GetMapping("/brand")
 	public String getbrand() {
-	    return "master/brand";
+	    return "brand";
 	}
 	
-	@GetMapping("/varient")
-	public String getvarient() {
-	    return "master/varient";
-	}
 
 	@GetMapping("/addbike")
 	public String getaddbike() {
