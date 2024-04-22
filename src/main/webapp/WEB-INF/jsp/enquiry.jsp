@@ -5,8 +5,7 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Enquiry for sell</title>
-<link rel="stylesheet" type="text/css"
-	href="css/admin.css">
+<link rel="stylesheet" type="text/css" href="css/admin.css">
 
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
@@ -38,7 +37,7 @@
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
 					FOR SALE IN VIDHARBHA</h1>
-					<div
+				<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
 					<div style="margin-left: 20px;">
 						<h6 style="display: inline-block; font-size: 14px">Records</h6>
@@ -49,13 +48,47 @@
 							<option>3</option>
 						</select>
 					</div>
+					<!-- Search by Brand -->
 					<div style="margin-right: 20px;">
 						<div style="display: inline;">
-							<input type="text" placeholder="Search" name="input" id="input"
-								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
-							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+							<input type="text" placeholder="Search By Brand" id="searchBrand"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(1, 'searchBrand');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
 						</div>
 					</div>
+
+					<!-- Search by Seller -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Seller"
+								id="searchSeller"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(2, 'searchSeller');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+					<!-- Search by Year -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Year" id="searchYear"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(3, 'searchYear');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+					<!-- Search by Price -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Price" id="searchPrice"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(4, 'searchPrice');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
 				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
@@ -91,8 +124,8 @@
 														<div
 															style="display: flex; justify-content: center; align-items: center;"
 															class="big-image">
-															<img src="../../uploads/100.jpg" id="bike1imagePreview" name=""
-																alt="Big Image" class="prevImage"
+															<img src="../../uploads/100.jpg" id="bike1imagePreview"
+																name="" alt="Big Image" class="prevImage"
 																style="width: 400px; height: 200px; margin-left: 40px" />
 														</div>
 														<div
@@ -100,27 +133,31 @@
 															class="thumbnails">
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('../../uploads/100.jpg', this)">
-																<img src="../../uploads/100.jpg" id="bike1imagePreview" name="" alt="3501"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike1imagePreview"
+																	name="" alt="3501" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('../../uploads/100.jpg', this)">
-																<img src="../../uploads/100.jpg" id="bike2imagePreview" name="" alt="3502"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike2imagePreview"
+																	name="" alt="3502" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('../../uploads/103.jpg', this)">
-																<img src="../../uploads/103.jpg" id="bike3imagePreview" name="" alt="3501"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/103.jpg', this)">
+																<img src="../../uploads/103.jpg" id="bike3imagePreview"
+																	name="" alt="3501" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('../../uploads/102.jpg', this)">
-																<img src="../../uploads/102.jpg" id="bike4imagePreview" name="" alt="3502"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/102.jpg', this)">
+																<img src="../../uploads/102.jpg" id="bike4imagePreview"
+																	name="" alt="3502" style="padding: 5px;">
 															</div>
 														</div>
 													</div>
@@ -225,10 +262,10 @@
 		</main>
 	</section>
 </body>
-	<script src="js/enquiry.js"></script>
-	<script src="js/adminscript.js"></script>
-	
-	
-	
-	
+<script src="js/enquiry.js"></script>
+<script src="js/adminscript.js"></script>
+
+
+
+
 </html>

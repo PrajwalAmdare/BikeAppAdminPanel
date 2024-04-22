@@ -80,9 +80,27 @@ $(document).ready(function() {
 	});
 });
 
+function searchByColumn(columnIndex, inputId) {
+    var input = document.getElementById(inputId);
+    var filter = input.value.toUpperCase();
+    var table = document.getElementById("tableBodySeller");
+    var tr = table.getElementsByTagName("tr");
+
+    for (var i = 0; i < tr.length; i++) {
+        var td = tr[i].getElementsByTagName("td")[columnIndex];
+        if (td) {
+            var txtValue = td.textContent || td.innerText; // Removed the erroneous 'BuyerName'
+            if (txtValue.toUpperCase().includes(filter)) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
 
 
-function filterTable() {
+/*function filterTable() {
 	var input, filter, table, tr, td, i, txtValue;
 	input = document.getElementById("input");
 	filter = input.value.toUpperCase();
@@ -116,7 +134,7 @@ function filterTable() {
 			}
 		}
 	}
-}
+}*/
 
 
 
