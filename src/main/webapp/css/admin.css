@@ -159,6 +159,7 @@ body {
     max-height: 0;
     overflow-y: hidden;
     transition: all .15s ease;
+    padding-bottom: 0px;
 }
 
 #sidebar .side-dropdown.show {

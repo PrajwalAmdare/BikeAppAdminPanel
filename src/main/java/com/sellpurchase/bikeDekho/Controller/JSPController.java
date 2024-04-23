@@ -45,14 +45,9 @@ public class JSPController {
 	
 	@GetMapping("/brand")
 	public String getbrand() {
-	    return "master/brand";
+	    return "brand";
 	}
 	
-	@GetMapping("/varient")
-	public String getvarient() {
-	    return "master/varient";
-	}
-
 	@GetMapping("/addbike")
 	public String getaddbike() {
 	    return "addbike";

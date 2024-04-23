@@ -50,440 +50,13 @@ body {
 	font-family: 'Poppins', sans-serif;
 }
 
-/* Sidebar CSS */
-#sidebar {
-	position: fixed;
-	max-width: 265px;
-	width: 100%;
-	/* background: #55d0ff; */
-	top: 0;
-	left: 0;
-	height: 100%;
-	overflow-y: auto;
-	scrollbar-width: none;
-	transition: all .3s ease-in-out;
-	z-index: 200;
-	/* margin: .7rem; */
-	/* border-radius: 8px; */
-	background: #0274be;
-}
-
-#sidebar.hide {
-	max-width: 60px;
-}
-
-#sidebar.hide:hover {
-	max-width: 260px;
-}
-
-#sidebar::-webkit-scrollbar {
-	display: none;
-}
-
-#sidebar .brandHead {
-	height: auto;
-	/* box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1); */
-}
-
-#sidebar .brand {
-	font-size: 30px;
-	display: flex;
-	align-items: center;
-	height: 64px;
-	font-weight: 700;
-	color: white;
-	position: sticky;
-	top: 0;
-	left: 0;
-	z-index: 100;
-	/* background: #55d0ff; */
-	transition: all .3s ease;
-	padding: 0 6px;
-}
-
-/* #sidebar .side-profile {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-top: 10px;
-    padding: .2rem;
-    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
-}
-
-#sidebar .side-profile img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-}
-
-#sidebar .avatardetails {
-    margin-top: 15px;
-}
-
-#sidebar .avatardetails h4 {
-    font-size: 14px;
-}
-
-#sidebar .avatardetails p {
-    font-size: 12px;
-    color: #a1a0a0;
-} */
-#sidebar .icon {
-	min-width: 48px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	margin-right: 6px;
-	/* color: #3c3c3c;
-    font-size: 17px; */
-}
-
-#sidebar .icon-right {
-	margin-left: auto;
-	transition: all .3s ease;
-}
-
-#sidebar .side-menu {
-	/* margin: 36px 0; */
-	padding: 0 20px;
-	transition: all .3s ease;
-}
-
-#sidebar.hide .side-menu {
-	padding: 0 6px;
-}
-
-#sidebar .side-menu a {
-	display: flex;
-	align-items: center;
-	font-size: 16px;
-	color: white;
-	padding: 3px 16px 15px 5px;
-	transition: all .3s ease;
-	border-radius: 10px;
-	margin: 10px 0;
-}
-
-#sidebar .side-menu>li>a:hover {
-	background: #13d52d;
-	color: white;
-	padding: 10px;
-}
-
-/* #sidebar .side-menu>li>a.active .icon-right {
-    transform: rotateZ(180deg);
-} */
-#sidebar .side-menu>li>a.active, #sidebar .side-menu>li>a.active:hover {
-	background-color: #f15240;
-	background: #61ce70;
-	color: black;
-}
-
-#sidebar .side-dropdown {
-	padding-left: 48px;
-	max-height: 0;
-	overflow-y: hidden;
-	transition: all .15s ease;
-}
-
-#sidebar .side-dropdown.show {
-	max-height: 1200px;
-	/* transition: all 2s ease-in-out; */
-}
-
-#sidebar .side-dropdown a:hover {
-	/* color: #f15240; */
-	color: rgb(60, 60, 60);
-}
-
-/* Navbar CSS */
-#content {
-	position: relative;
-	width: calc(100% - 265px);
-	left: 265px;
-	transition: all .3s ease;
-}
-
-#sidebar.hide+#content {
-	width: calc(100% - 60px);
-	left: 60px;
-}
-
-.navcont {
-	height: 64px;
-	padding: 0 20px;
-	display: flex;
-	align-items: center;
-	grid-gap: 28px;
-	position: sticky;
-	top: 0;
-	left: 0;
-	z-index: 100;
-	transition: .3s ease-in;
-	background: #0274be;
-	color: white;
-}
-
-.navcont.scrolled {
-	/* box-shadow: 5px 5px 10px #b5b5b5,
-        -5px -5px 10px #ffffff; */
-	box-shadow: 0px 6px 15px -3px rgba(0, 0, 0, 0.1);
-	z-index: 100;
-	background-color: #0274be;
-}
-
-.navcont .toggle-sidebar {
-	font-size: 18px;
-	cursor: pointer;
-	color: #3c3c3c;
-	margin-left: 15px;
-}
-
-.navcont .subnav {
-	max-width: 500px;
-	width: 100%;
-	margin-right: auto;
-}
-
-.navcont .subnav ul li {
-	display: inline-block;
-	position: relative;
-}
-
-.navcont .subnav ul li a {
-	display: block;
-	padding: 10px 15px;
-	/* color: #000000; */
-	text-align: center;
-	font-size: 22px;
-	font-weight: 700;
-}
-
-.navcont .subnav ul li ul.dropdown li {
-	display: block;
-}
-
-.navcont .subnav ul li ul.dropdown {
-	width: 100%;
-	background: #ffffff;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	position: absolute;
-	z-index: 999;
-	display: none;
-	transition: all .8s ease;
-}
-
-.navcont .subnav ul li:hover ul.dropdown {
-	display: block;
-}
-
-.navcont .message {
-	position: relative;
-	cursor: pointer;
-	padding: 1px;
-}
-
-.navcont .message .nav-link .icon {
-	font-size: 18px;
-	color: rgb(74, 74, 74);
-}
-
-.navcont .message .nav-link .badge {
-	position: absolute;
-	top: -8px;
-	right: -8px;
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	/* border: 2px solid #fff; */
-	background: rgb(72, 0, 255);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	color: white;
-	font-size: 11px;
-	font-weight: 700;
-	box-shadow: 5px 5px 10px #b5b5b5, -5px -5px 10px #ffffff;
-}
-
-.navcont .searchbox {
-	width: 250px;
-	display: flex;
-	/* box-shadow: 5px 5px 10px #b5b5b5,
-        -5px -5px 10px #ffffff; */
-	padding: 5px 2px;
-	justify-content: space-between;
-	align-items: center;
-	/* border-radius: 10px; */
-	background: none;
-	border-bottom: 1px solid #3c3c3c;
-}
-
-.navcont .searchbox .searchbar {
-	border: none;
-	margin-left: 5px;
-	outline: none;
-	background: none;
-}
-
-.navcont .searchbox .searchbar::placeholder {
-	color: #b5b5b5;
-}
-
-.navcont .message .msg-link {
-	position: absolute;
-	top: calc(100% + 10px);
-	right: 0;
-	background: #1775F1;
-	padding: 10px 0;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	width: 300px;
-	height: 170px;
-	opacity: 0;
-	pointer-events: none;
-	transition: all .8s ease;
-	overflow-y: scroll;
-}
-
-.navcont .message .msg-link::-webkit-scrollbar {
-	width: 12px;
-}
-
-.navcont .message .msg-link::-webkit-scrollbar-track {
-	background: rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link::-webkit-scrollbar-thumb {
-	background-color: rgb(229, 229, 232);
-	/* color of the scroll thumb */
-	border-radius: 20px;
-	/* roundness of the scroll thumb */
-	border: 3px solid white;
-}
-
-.navcont .message .msg-link .message-title {
-	font-size: 13px;
-	color: #fff;
-	padding-left: 9px;
-	padding-bottom: 9px;
-	border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link .message-text {
-	display: grid;
-	grid-template-columns: 1fr 3fr 1fr;
-	justify-items: center;
-	border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link.show {
-	opacity: 1;
-	pointer-events: visible;
-	top: 100%;
-}
-
-.navcont .message .msg-link a {
-	padding: 10px 16px;
-	display: flex;
-	grid-gap: 10px;
-	font-size: 14px;
-	color: #000;
-	align-items: center;
-	transition: all .8s ease;
-}
-
-.navcont .message .msg-link a:hover {
-	background: #F1F0F6;
-}
-
-.navcont .profile {
-	position: relative;
-}
-
-.navcont .profile .profimg {
-	width: 36px;
-	height: 36px;
-	border-radius: 50%;
-	object-fit: cover;
-	cursor: pointer;
-}
-
-.navcont .profile .profile-link {
-	position: absolute;
-	top: calc(100% + 10px);
-	right: 0;
-	background: #fff;
-	padding: 10px 0;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	width: 200px;
-	opacity: 0;
-	pointer-events: none;
-	transition: all .8s ease;
-}
-
-.navcont .profile .profile-link.show {
-	opacity: 1;
-	pointer-events: visible;
-	top: 100%;
-}
-
-.navcont .profile .profile-link a {
-	padding: 10px 16px;
-	display: flex;
-	grid-gap: 25px;
-	font-size: 14px;
-	color: #000;
-	align-items: center;
-	transition: all .8s ease;
-}
-
-.navcont .profile .profile-link a:hover {
-	background: #F1F0F6;
-}
-
-@media screen and (max-width:768px) {
-	#content {
-		position: relative;
-		width: calc(100% - 60px);
-		transition: all .3s ease;
-	}
-	.navcont .nav-link {
-		display: none;
-	}
-	.navcont .searchbox {
-		display: none;
-	}
-	.mainCont .info-box {
-		display: grid;
-		grid-template-columns: 1fr;
-		justify-content: center;
-		align-items: center;
-	}
-	.mainCont .info-box2 {
-		display: grid;
-		grid-template-columns: 1fr;
-		justify-content: center;
-		align-items: center;
-	}
-	.navcont .subnav ul li a {
-		display: none;
-	}
-	.tablestyle {
-		width: 100%;
-		overflow-y: scroll;
-	}
-}
-
 .Container {
 	width: 100%;
 	height: 100%;
 	margin-top: 50px
 }
 
-.container2 {
+.cont2 {
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr 1fr;
 	grid-gap: 20px;
@@ -629,10 +202,11 @@ body {
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
 			<div class="container">
-				<div class="container2" style="margin-top: 50px">
+				<div class="cont2" style="margin-top: 50px">
 					<div class='smallCard' onclick="navigatetobuy()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name=""
+								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Total Registered Buyers</span>
 						</div>
 						<div>
@@ -642,7 +216,8 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetosell()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name=""
+								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Total Registered Sellers</span>
 						</div>
 						<div>
@@ -651,7 +226,8 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetoenquiry()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name=""
+								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Enquiry for Sale</span>
 						</div>
 						<div>
@@ -660,7 +236,8 @@ body {
 					</div>
 					<div class='smallCard' onclick="navigatetoregister()">
 						<div class='cardContent'>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name=""
+								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
 							<span>Bikes Registered</span>
 						</div>
 						<div>
@@ -670,7 +247,10 @@ body {
 					<div class='smallCard' onclick="navigatetosold()">
 						<div class='cardContent'>
 							<h2>5</h2>
-							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name=""
+								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<span>Bikes Sold</span>
+
 						</div>
 						<div>
 							<i class="fa-solid fa-circle-check icons"></i>
@@ -698,6 +278,6 @@ body {
 			window.location.href = "sold";
 		}
 	</script>
-<script src="js/adminscript.js"></script>
+	<script src="js/adminscript.js"></script>
 </body>
 </html>
