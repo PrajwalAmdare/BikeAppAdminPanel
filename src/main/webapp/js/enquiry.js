@@ -20,6 +20,8 @@ $(document).ready(function() {
 				const tableData1 = data.map(function(value) {
 					const bike1imagePreview = value.bike1imagePreview ? `data:image/jpg;base64,${value.bike1imagePreview}` : '';
 					const bike2imagePreview = value.bike2imagePreview ? `data:image/jpg;base64,${value.bike2imagePreview}` : '';
+					const bike3imagePreview = value.bike3imagePreview ? `data:image/jpg;base64,${value.bike3imagePreview}` : '';
+					const bike4imagePreview = value.bike4imagePreview ? `data:image/jpg;base64,${value.bike4imagePreview}` : '';
 					return (
 						`<tr style="text-align: center">
                             <td>${j++}</td>
@@ -35,11 +37,11 @@ $(document).ready(function() {
                             <td>${value.phoneNo}</td>
                             <td>
                                 <a href="#" class="view-details" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                    data-bike1imagePreview="${bike1imagePreview}" data-veriant="${value.veriant}"
+                                    data-bike1imagePreview="${bike1imagePreview}" data-bike2imagePreview="${bike2imagePreview}" data-bike3imagePreview="${bike3imagePreview}" data-bike4imagePreview="${bike4imagePreview}"
+                                     data-insurance="${value.insurance}" data-veriant="${value.veriant}"
                                     data-year="${value.year}" data-brand="${value.brand}" data-price="${value.price}"
-                                    data-models="${value.models}" data-engine="${value.engineNo}" data-chassis="${value.chassisNo}"
-                                    data-regstate="${value.regState}" data-vehicleno="${value.vehicalNo}" data-kms="${value.drivenKms}"
-                                    data-colour="${value.colour}" data-mileage="${value.milliage}" data-sellername="${value.sellername}"
+                                    data-models="${value.models}"  data-vehicleno="${value.vehicalNo}" data-kms="${value.drivenKms}"
+                                    data-colour="${value.colour}" data-sellername="${value.sellername}"
                                     data-phonenumber="${value.phoneNo}" data-email="${value.email}" data-location="${value.location}">
                                     <i class="fas fa-eye" type="button" style="padding-right: 10px;"></i>
                                 </a>
@@ -62,16 +64,17 @@ $(document).ready(function() {
 		// Set the image source directly from data attribute
 		$("#bike1imagePreview").attr("src", $(this).data("bike1imagePreview"));
 		$("#veriant").text($(this).data("veriant"));
-		$("#engineNo").text($(this).data("engine"));
-		$("#chassisNo").text($(this).data("chassis"));
-		$("#regState").text($(this).data("regstate"));
+		$("#insurance").text($(this).data("insurance"));
+		//$("#engineNo").text($(this).data("engine"));
+		//$("#chassisNo").text($(this).data("chassis"));
+		//$("#regState").text($(this).data("regstate"));
 		$("#vehicalNo").text($(this).data("vehicleno"));
 		$("#drivenKms").text($(this).data("kms"));
 		$("#brand").text($(this).data("brand"));
 		$("#models").text($(this).data("models"));
 		$("#price").text($(this).data("price"));
 		$("#colour").text($(this).data("colour"));
-		$("#milliage").text($(this).data("mileage"));
+		//$("#milliage").text($(this).data("mileage"));
 		$("#year").text($(this).data("year"));
 		$("#sellername").text($(this).data("sellername"));
 		$("#phoneNo").text($(this).data("phonenumber"));
@@ -89,7 +92,7 @@ function searchByColumn(columnIndex, inputId) {
     for (var i = 0; i < tr.length; i++) {
         var td = tr[i].getElementsByTagName("td")[columnIndex];
         if (td) {
-            var txtValue = td.textContent || td.innerText; // Removed the erroneous 'BuyerName'
+            var txtValue = td.textContent || td.innerText; 
             if (txtValue.toUpperCase().includes(filter)) {
                 tr[i].style.display = "";
             } else {

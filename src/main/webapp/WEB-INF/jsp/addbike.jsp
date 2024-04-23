@@ -159,7 +159,6 @@ body {
 	grid-gap: 10px;
 }
 
-
 .cont3 {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -170,7 +169,6 @@ body {
 	.cont2 {
 		grid-template-columns: 1fr;
 	}
-	
 	.cont3 {
 		grid-template-columns: 1fr;
 	}
@@ -216,99 +214,88 @@ body {
 						<div class="cont2" style="margin-left: 20px">
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Brand</label> <input id="brand" name="brand" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Chassis No</label> <input id="chassisNo" name="chassisNo" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Color</label> <input id="colour" name="colour" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Driven Kilometers</label> <input id="drivenKms" name="drivenKms"
+									Seller Name</label> <input id="sellername" name="sellername"
 									type="text" required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Email</label> <input id="email" name="email" type="text" required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Engine No</label> <input id="engineNo" name="engineNo" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Location</label> <input id="location" name="location" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Model</label> <input id="models" name="models" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Mileage</label> <input id="milliage" name="milliage" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
+
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
 									Phone No</label> <input id="phoneNo" name="phoneNo" type="text"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
+
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Price</label> <input id="price" name="price" type="text"
+									Email</label> <input id="email" name="email" type="text"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
+							
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Registration State</label> <input id="regState" name="regState"
-									type="text" required="required"
+									Location</label> <input id="location" name="location" type="text"
+									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
-							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Seller Name</label> <input id="sellername" name="sellername"
-									type="text" required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-							</div>
+							
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
 									Vehicle No</label> <input id="vehicalNo" name="vehicalNo" type="text"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
+							
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									Brand</label> <input id="brand" name="brand" type="text"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									Model</label> <input id="models" name="models" type="text"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+							
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
 									Variant</label> <input id="veriant" name="veriant" type="text"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
+							
 							<div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Year</label> <input id="year" name="year" type="text"
+									Color</label> <input id="colour" name="colour" type="text"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
+							
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									Year Of Purchase</label> <input id="year" name="year" type="text"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+							
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									Driven Kilometers</label> <input id="drivenKms" name="drivenKms"
+									type="text" required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									Price</label> <input id="price" name="price" type="text"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+
 						</div>
 						<div class="cont3">
 							<div style="margin-top: 50px; height: 100%;">

@@ -163,7 +163,7 @@
 													</div>
 
 													<div style="margin-top: 30px; margin-left: 25px;">
-														<div
+														<!--<div
 															style="border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Engine No</h6>
 															<label style="margin-right: 10px;" id="engineNo" name=""></label>
@@ -173,11 +173,11 @@
 															<h6 style="margin-left: 10px;">Chassis No</h6>
 															<label style="margin-right: 10px;" id="chassisNo" name=""></label>
 														</div>
-														<div
+														 <div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Registration State</h6>
 															<label style="margin-right: 10px;" id="regState" name=""></label>
-														</div>
+														</div> -->
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Vehicle No</h6>
@@ -188,6 +188,11 @@
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Kilometer Driven</h6>
 															<label style="margin-right: 10px;" id="drivenKms" name=""></label>
+														</div>
+														 <div
+															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
+															<h6 style="margin-left: 10px;">Insurance Status/Validity</h6>
+															<label style="margin-right: 10px;" id="insurance" name=""></label>
 														</div>
 													</div>
 												</div>
@@ -204,29 +209,25 @@
 														</h3>
 													</div>
 													<div
-														style="display: flex; line-height: 5px; justify-content: space-around; margin-right: 30px; padding: 5px; align-items: center; border: 1px solid #a3a4a6; border-radius: 7px; margin-top: 20px;">
+														style="display: flex; width: 90%; line-height: 5px; justify-content: center; margin-right: 30px; padding: 5px; align-items: center; border: 1px solid #a3a4a6; border-radius: 7px; margin-top: 20px;">
 														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
+															style="padding-right: 8%;">
 															<h6 style="font-size: 15px; color: #0274be;">Color</h6>
-															<label id="colour" name=""></label>
+															<label id="colour" name="colour"></label>
 
 														</div>
+											
 														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
-															<h6 style="font-size: 15px; color: #0274be;">Millage</h6>
-															<label id="milliage" name=""></label>
-
-														</div>
-														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
+															style="border-left: 1px solid #a3a4a6; margin-left: 120px; padding-right: 8%;">
+															<div style="padding-left: 20px">
 															<h6 style="font-size: 15px; color: #0274be;">Purchase
 																Year</h6>
-															<label id="year" name=""></label>
-
+															<label id="year" name="year"></label>
+															</div>
 														</div>
 													</div>
 													<div
-														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 100%; font-size: 13px">
+														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); width: 90%; font-size: 13px">
 														<div>
 															<h2 style="margin-top: 30px;">Seller Details</h2>
 															<ul>
