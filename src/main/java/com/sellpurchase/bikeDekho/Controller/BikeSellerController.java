@@ -104,6 +104,12 @@ public class BikeSellerController {
 			bikeSeller.setBike3image(bike3imageData);
 			saveFile(bike3imageData, "bike3_image");
 		}
+		
+		if (bike4image != null && !bike4image.isEmpty()) {
+			byte[] bike4imageData = bike4image.getBytes();
+			bikeSeller.setBike4image(bike4imageData);
+			saveFile(bike4imageData, "bike4_image");
+		}
 
 	}
 

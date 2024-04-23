@@ -26,12 +26,12 @@
 <body>
 	<section id="sidebar">
 		<div class="brandHead">
-			<a href="/" class="brand"><i class="fa-solid fa-motorcycle"
+			<a href="./home" class="brand"><i class="fa-solid fa-motorcycle"
 				style="margin-left: 10px;"></i> <span
 				style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
 		</div>
 		<ul class="side-menu">
-				<li><a href="./brand"><i class="fa-solid fa-user"
+			<li><a href="./brand"><i class="fa-regular fa-user"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Brand
 					Master</a></li>
 			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping"
@@ -39,13 +39,13 @@
 					Buyers</a></li>
 			<li><a href="./sellers"><i
 					class="fa-solid fa-image-portrait"
-					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>All
 					Sellers</a></li>
 			<li><a href="./enquiry"><i class="fa-solid fa-address-card"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Enquiry
 					for Sale</a></li>
 			<li><a href="./registered"><i
-					class="fa-solid fa-address-card"
+					class="fa-solid fa-registered"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Registered</a></li>
 			<li><a href="./sold"><i class="fa-solid fa-circle-check"
@@ -54,6 +54,9 @@
 			<li><a href="./addbike"><i class="fa-solid fa-plus"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Add
 					Own Bike</a></li>
+			<li><a href="./loancalculator"><i class="fa-solid fa-calculator"
+					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Loan
+					Calculator</a></li>
 		</ul>
 	</section>
 </body>

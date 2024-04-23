@@ -41,6 +41,7 @@ $(document).ready(function() {
                             <td style="text-align: center; font-size: 17px;">${index + 1}</td>
                             <td style="text-align: center; font-size: 17px;">${value.brand}</td>
                             <td style="text-align: center; font-size: 17px;">${value.model}</td>
+                             <td style="text-align: center; font-size: 17px;">${value.veriant}</td>
                             <td style="text-align: center;">
                                 <button onclick="deleteBrandById(${value.id})" class="fa fa-trash-o" style="font-size:15px;border:none;color:red;"></button>
                             </td>
@@ -85,6 +86,7 @@ function deleteBrandById(id) {
         }
 }
 
+/*
 // save variant
 
 $(document).ready(function() {
@@ -172,3 +174,4 @@ function deleteVeriantById(id) {
         }
 }
 
+*/

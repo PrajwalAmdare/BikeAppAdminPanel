@@ -207,6 +207,7 @@ body {
 						<div class='cardContent'>
 							<label id="" name=""
 								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label   style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredBuyer}</label>
 							<span>Total Registered Buyers</span>
 						</div>
 						<div>
@@ -218,6 +219,7 @@ body {
 						<div class='cardContent'>
 							<label id="" name=""
 								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
 							<span>Total Registered Sellers</span>
 						</div>
 						<div>
@@ -228,6 +230,7 @@ body {
 						<div class='cardContent'>
 							<label id="" name=""
 								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
 							<span>Enquiry for Sale</span>
 						</div>
 						<div>
@@ -238,13 +241,14 @@ body {
 						<div class='cardContent'>
 							<label id="" name=""
 								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
+							<label id="" name="" style="display: block; font-size: 35px; font-weight: 500; color: white">${countRegisteredSellers}</label>
 							<span>Bikes Registered</span>
 						</div>
 						<div>
 							<i class="fa-solid fa-address-card icons"></i>
 						</div>
 					</div>
-					<div class='smallCard' onclick="navigatetosold()">
+					<!-- <div class='smallCard' onclick="navigatetosold()">
 						<div class='cardContent'>
 							<h2>5</h2>
 							<label id="" name=""
@@ -255,7 +259,7 @@ body {
 						<div>
 							<i class="fa-solid fa-circle-check icons"></i>
 						</div>
-					</div>
+					</div> -->
 
 				</div>
 			</div>

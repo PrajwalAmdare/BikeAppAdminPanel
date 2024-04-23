@@ -4,8 +4,10 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
-<link rel="stylesheet" href="css/admin.css">
+<title>Buyers</title>
+<link rel="stylesheet" type="text/css"
+	href="css/admin.css">
+
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -22,6 +24,10 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -572,52 +578,65 @@ body {
 .cards:active {
 	border: 3px solid #0274be;
 }
+
+.iconmag {
+	position: absolute;
+	top: 12.5rem;
+	right: 2.5rem;
+}
 </style>
-<body>
+<body onload="getAllBuyersData();">
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-            <div class="Container">
-                <h1 style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
-                    BUYERS</h1>
-                <div class='TableContainer'>
-                    <div class="tablestyle">
-                        <table class='MainTable'>
-                            <thead class='tableheading'>
-                                <tr>
-                                    <th>Sr No</th>
-                                    <th>Full Name</th>
-                                    <th>Date of Birth</th>
-                                    <th>Email Id</th>
-                                    <th>Mobile No</th>
-                                    <th>Location</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class='tablebody'>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Prajwal Amdare</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td><a><i class="fa-regular fa-pen-to-square"
-                                                style="color: #12e068; padding-right: 10px; font-size: 18px; margin-top: 20px"></i></a> <a><i
-                                                class="fa-solid fa-trash" style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: center; margin-top: 20px">
-                    <button
-                        style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-                </div>
-            </div>
-        </main>
+			<div class="Container">
+				<h1
+					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
+					BUYERS</h1>
+				<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Enter Name" name="input" id="input"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
+							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+				</div>
+				<div class='TableContainer'>
+					<div class="tablestyle">
+						<table class='MainTable'>
+							<thead class='tableheading'>
+								<tr>
+									<th>Sr No</th>
+									<th>Full Name</th>
+									<th>Date of Birth</th>
+									<th>Email Id</th>
+									<th>Mobile No</th>
+									<th>Location</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody class='tablebody'  id="tablebodydata">
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</main>
 	</section>
 	<script src="js/adminscript.js"></script>
+	<script src="js/buyer.js"></script>
 </body>
 </html>

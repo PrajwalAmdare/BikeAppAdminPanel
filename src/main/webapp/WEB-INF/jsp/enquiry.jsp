@@ -4,8 +4,9 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Enquiry for sell</title>
 <link rel="stylesheet" type="text/css" href="css/admin.css">
+
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -35,7 +36,60 @@
 			<div class="Container">
 				<h1
 					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
-					FOR SALE</h1>
+					FOR SALE IN VIDHARBHA</h1>
+				<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					<!-- Search by Brand -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Brand" id="searchBrand"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(1, 'searchBrand');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+					<!-- Search by Seller -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Seller"
+								id="searchSeller"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(2, 'searchSeller');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+					<!-- Search by Year -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Year" id="searchYear"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(3, 'searchYear');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+					<!-- Search by Price -->
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Price" id="searchPrice"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(4, 'searchPrice');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+
+				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
@@ -43,10 +97,10 @@
 								<tr>
 									<th>Sr No</th>
 									<th>Vehicle</th>
-									<th>Year of Purchase</th>
-									<th>Date of Entry</th>
 									<th>Customer</th>
+									<th>Year of Purchase</th>
 									<th>Price</th>
+									<th>Mobile No</th>
 									<th>Show More Details</th>
 								</tr>
 							</thead>
@@ -70,8 +124,8 @@
 														<div
 															style="display: flex; justify-content: center; align-items: center;"
 															class="big-image">
-															<img src="" id="bike1imagePreview" name=""
-																alt="Big Image" class="prevImage"
+															<img src="../../uploads/100.jpg" id="bike1imagePreview"
+																name="" alt="Big Image" class="prevImage"
 																style="width: 400px; height: 200px; margin-left: 40px" />
 														</div>
 														<div
@@ -79,33 +133,37 @@
 															class="thumbnails">
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike1imagePreview" name="" alt="3501"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike1imagePreview"
+																	name="" alt="3501" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike2imagePreview" name="" alt="3502"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/100.jpg', this)">
+																<img src="../../uploads/100.jpg" id="bike2imagePreview"
+																	name="" alt="3502" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike3imagePreview" name="" alt="3501"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/103.jpg', this)">
+																<img src="../../uploads/103.jpg" id="bike3imagePreview"
+																	name="" alt="3501" style="padding: 5px;">
 															</div>
 															<div
 																style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																class="thumbnail" onclick="changeImage('', this)">
-																<img src="" id="bike4imagePreview" name="" alt="3502"
-																	style="padding: 5px;">
+																class="thumbnail"
+																onclick="changeImage('../../uploads/102.jpg', this)">
+																<img src="../../uploads/102.jpg" id="bike4imagePreview"
+																	name="" alt="3502" style="padding: 5px;">
 															</div>
 														</div>
 													</div>
 
 													<div style="margin-top: 30px; margin-left: 25px;">
-														<div
+														<!--<div
 															style="border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Engine No</h6>
 															<label style="margin-right: 10px;" id="engineNo" name=""></label>
@@ -115,11 +173,11 @@
 															<h6 style="margin-left: 10px;">Chassis No</h6>
 															<label style="margin-right: 10px;" id="chassisNo" name=""></label>
 														</div>
-														<div
+														 <div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Registration State</h6>
 															<label style="margin-right: 10px;" id="regState" name=""></label>
-														</div>
+														</div> -->
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Vehicle No</h6>
@@ -130,6 +188,11 @@
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Kilometer Driven</h6>
 															<label style="margin-right: 10px;" id="drivenKms" name=""></label>
+														</div>
+														 <div
+															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
+															<h6 style="margin-left: 10px;">Insurance Status/Validity</h6>
+															<label style="margin-right: 10px;" id="insurance" name=""></label>
 														</div>
 													</div>
 												</div>
@@ -146,29 +209,25 @@
 														</h3>
 													</div>
 													<div
-														style="display: flex; line-height: 5px; justify-content: space-around; margin-right: 30px; padding: 5px; align-items: center; border: 1px solid #a3a4a6; border-radius: 7px; margin-top: 20px;">
+														style="display: flex; width: 90%; line-height: 5px; justify-content: center; margin-right: 30px; padding: 5px; align-items: center; border: 1px solid #a3a4a6; border-radius: 7px; margin-top: 20px;">
 														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
+															style="padding-right: 8%;">
 															<h6 style="font-size: 15px; color: #0274be;">Color</h6>
-															<label id="colour" name=""></label>
+															<label id="colour" name="colour"></label>
 
 														</div>
+											
 														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
-															<h6 style="font-size: 15px; color: #0274be;">Millage</h6>
-															<label id="milliage" name=""></label>
-
-														</div>
-														<div
-															style="border-right: 1px solid #a3a4a6; padding-right: 8%;">
+															style="border-left: 1px solid #a3a4a6; margin-left: 120px; padding-right: 8%;">
+															<div style="padding-left: 20px">
 															<h6 style="font-size: 15px; color: #0274be;">Purchase
 																Year</h6>
-															<label id="year" name=""></label>
-
+															<label id="year" name="year"></label>
+															</div>
 														</div>
 													</div>
 													<div
-														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 100%; font-size: 13px">
+														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); width: 90%; font-size: 13px">
 														<div>
 															<h2 style="margin-top: 30px;">Seller Details</h2>
 															<ul>
@@ -203,6 +262,11 @@
 			</div>
 		</main>
 	</section>
-	<script src="js/adminscript.js"></script>
 </body>
+<script src="js/enquiry.js"></script>
+<script src="js/adminscript.js"></script>
+
+
+
+
 </html>
