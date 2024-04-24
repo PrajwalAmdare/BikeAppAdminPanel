@@ -168,10 +168,18 @@ body {
 }
 
 #sidebar .side-dropdown {
+<<<<<<< HEAD
+    padding-left: 48px;
+    max-height: 0;
+    overflow-y: hidden;
+    transition: all .15s ease;
+    padding-bottom: 0px;
+=======
 	padding-left: 48px;
 	max-height: 0;
 	overflow-y: hidden;
 	transition: all .15s ease;
+>>>>>>> c56ceb7d7773471e8f11fda1a715e9b6eeccd2f5
 }
 
 #sidebar .side-dropdown.show {

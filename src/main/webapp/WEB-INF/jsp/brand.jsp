@@ -28,9 +28,9 @@
 </head>
 
 <body>
-	<jsp:include page="./sidenav.jsp"></jsp:include>
+	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
-		<jsp:include page="./header.jsp"></jsp:include>
+		<jsp:include page="header.jsp"></jsp:include>
 		<main>
 			<div class="Container">
 				<h1

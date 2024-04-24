@@ -65,10 +65,14 @@ public class JSPController {
 	    return "brand";
 	}
 	
-
 	@GetMapping("/addbike")
 	public String getaddbike() {
 	    return "addbike";
+	}
+	
+	@GetMapping("/loancalculator")
+	public String getloancalculator() {
+	    return "loancalculator";
 	}
 
 }
