@@ -32,9 +32,9 @@
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BRAND
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BRAND
 					MASTER</h1>
 				<div>
 				<form id="formid">
