@@ -84,32 +84,40 @@
 	</section>
 	<script src="js/adminscript.js"></script>
 	<script>
-    function computeEMI() {
-        var principal = parseFloat(document.getElementById('principal').value);
-        var annualRate = parseFloat(document.getElementById('annualRate').value);
-        var termMonths = parseInt(document.getElementById('termMonths').value);
-        var downPayment = parseFloat(document.getElementById('downPayment').value);
-        var taxableAmount = principal - downPayment;
-        var finalAmount = emi*termMonths;
-        var extraAmount = finalAmount-taxableAmount;
-        
-        document.getElementById('extraAmount').innerText = "Extra Amount To Be Paid: " + extraAmount.toFixed(2);
-        document.getElementById('finalAmount').innerText = "Total Amount To Be Paid: " + finalAmount;
-        document.getElementById('taxableAmount').innerText = "Taxable Amount: " + taxableAmount;
-        document.getElementById('emi').innerText = "Monthly EMI is: " + emi;
-        
-        var emi = calculateEMI(taxableAmount, annualRate, termMonths);
+	function computeEMI() {
+    var principal = parseFloat(document.getElementById('principal').value);
+    var annualRate = parseFloat(document.getElementById('annualRate').value);
+    var termMonths = parseInt(document.getElementById('termMonths').value);
+    var downPayment = parseFloat(document.getElementById('downPayment').value);
+
+    var taxableAmount = principal - downPayment;
+
+    var emi = calculateEMI(taxableAmount, annualRate, termMonths);
+
+   
+    if (isNaN(emi)) {
+        alert("Invalid EMI calculation. Check inputs.");
+        return;
     }
 
-    function calculateEMI(taxableAmount, annualRate, termMonths) {
-        var monthlyRate = (annualRate / 100) / 12;
-        if (taxableAmount <= 0 || monthlyRate <= 0 || termMonths <= 0) {
-            return "Invalid input";
-        }
-        var emi = (taxableAmount * monthlyRate * Math.pow((1 + monthlyRate), termMonths)) / (Math.pow((1 + monthlyRate), termMonths) - 1);
-        return emi.toFixed(2);
+    var finalAmount = emi * termMonths;
+    var extraAmount = finalAmount - taxableAmount;
+
+    
+    document.getElementById('extraAmount').textContent = "Extra Amount To Be Paid: " + extraAmount.toFixed(2);
+    document.getElementById('finalAmount').textContent = "Total Amount To Be Paid: " + finalAmount.toFixed(2);
+    document.getElementById('taxableAmount').textContent = "Taxable Amount: " + taxableAmount.toFixed(2);
+    document.getElementById('emi').textContent = "Monthly EMI is: " + emi.toFixed(2);
+}
+
+function calculateEMI(taxableAmount, annualRate, termMonths) {
+    var monthlyRate = (annualRate / 100) / 12;
+    if (taxableAmount <= 0 || monthlyRate <= 0 || termMonths <= 0) {
+        return NaN; 
     }
+    var emi = (taxableAmount * monthlyRate * Math.pow((1 + monthlyRate), termMonths)) / (Math.pow((1 + monthlyRate), termMonths) - 1);
+    return emi;
+}
 </script>
-
 </body>
 </html>
