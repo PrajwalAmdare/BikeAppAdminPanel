@@ -1,5 +1,7 @@
 package com.sellpurchase.bikeDekho.Repo;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,4 +14,8 @@ public interface BrandMasterRepository extends JpaRepository<BrandMaster,Long>{
 
 	@Transactional
 	int deleteByid(Long id);
+
+	List<BrandMaster> findBybrand(String brand);
+
+	List<BrandMaster> findBymodel(String model);
 }
