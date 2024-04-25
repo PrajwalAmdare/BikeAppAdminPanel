@@ -32,53 +32,73 @@
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">EMI
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">EMI
 					Calculator with Down Payment</h1>
-				<div>
-					<form id="emiForm">
+				<form id="emiForm">
+					<div class="mastercont2">
 						<div style="margin: 20px; display: flex; flex-direction: column;">
 							<!-- Bike Price Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Bike Price ( &#x20B9;)</label> <input id="principal" name="principal"
 								type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
 
+						<div style="margin: 20px; display: flex; flex-direction: column;">
 							<!-- Down Payment Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Down Payment ( &#x20B9;)</label> <input id="downPayment" name="downPayment"
-								type="number" required="required"
+								Down Payment ( &#x20B9;)</label> <input id="downPayment"
+								name="downPayment" type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
 
+						<div style="margin: 20px; display: flex; flex-direction: column;">
 							<!-- Loan Term Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Loan Term (In Months)</label> <input id="termMonths" name="termMonths"
 								type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+						</div>
 
+						<div style="margin: 20px; display: flex; flex-direction: column;">
 							<!-- Interest Rate Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
 								Bank Interest Rate Per Annum(%)</label> <input id="annualRate"
 								name="annualRate" type="number" step="0.01" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 						</div>
+					</div>
 
-						<!-- Calculate Button -->
-						<div
-							style="margin-top: 50px; display: flex; justify-content: center;">
-							<button type="button" id="saveBtn" onclick="computeEMI()"
-								style="border-radius: 5px; width: 100px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Calculate
-								EMI</button>
-						</div>
+					<!-- Calculate Button -->
+					<div
+						style="margin-top: 50px; display: flex; justify-content: center;">
+						<button type="button" id="saveBtn" onclick="computeEMI()"
+							style="border-radius: 5px; width: 150px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Calculate
+							EMI</button>
+					</div>
+				</form>
+			</div>
+			<div class="mastercont3" style="margin-top: 40px; margin-left: 20px">
+				<!-- Display Result -->
+				
+					<p id="emi" style="font-size: 16px;"></p>
+				<div></div>
+				<div>
+					<p id="taxableAmount" style="font-size: 16px;"></p>
 
-						<!-- Display Result -->
-						<p id="emi" style="text-align: center; font-size: 16px;"></p>
-						<p id="taxableAmount" style="text-align: center; font-size: 16px;"></p>
-						<p id="finalAmount" style="text-align: center; font-size: 16px;"></p>
-						<p id="extraAmount" style="text-align: center; font-size: 16px;"></p>
-					</form>
 				</div>
+				<div></div>
+				<div>
+					<p id="finalAmount" style="font-size: 16px;"></p>
+
+				</div>
+				<div></div>
+				<div>
+					<p id="extraAmount" style="font-size: 16px;"></p>
+				</div>
+				<div></div>
 			</div>
 		</main>
 	</section>

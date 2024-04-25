@@ -31,30 +31,30 @@
 				style="font-weight: 600; margin-left: 10px">ADMIN</span> </a>
 		</div>
 		<ul class="side-menu">
-			<li><a href="./brand"><i class="fa-regular fa-user"
+			<li><a href="./brand"><i class="fa-regular fa-user icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Brand
 					Master</a></li>
-			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping"
+			<li><a href="./buyers"><i class="fa-solid fa-cart-shopping icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Registered
 					Buyers</a></li>
 			<li><a href="./sellers"><i
-					class="fa-solid fa-image-portrait"
+					class="fa-solid fa-image-portrait icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>All
 					Sellers</a></li>
-			<li><a href="./enquiry"><i class="fa-solid fa-address-card"
+			<li><a href="./enquiry"><i class="fa-solid fa-address-card icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Enquiry
 					for Sale</a></li>
 			<li><a href="./registered"><i
-					class="fa-solid fa-registered"
+					class="fa-solid fa-registered icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Registered</a></li>
-			<li><a href="./sold"><i class="fa-solid fa-circle-check"
+			<li><a href="./sold"><i class="fa-solid fa-circle-check icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Bikes
 					Sold</a></li>
-			<li><a href="./addbike"><i class="fa-solid fa-plus"
+			<li><a href="./addbike"><i class="fa-solid fa-plus icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Add
 					Own Bike</a></li>
-			<li><a href="./loancalculator"><i class="fa-solid fa-calculator"
+			<li><a href="./loancalculator"><i class="fa-solid fa-calculator icon"
 					style="margin-right: 25px; margin-left: 10px; font-size: 20px;"></i>Loan
 					Calculator</a></li>
 		</ul>
