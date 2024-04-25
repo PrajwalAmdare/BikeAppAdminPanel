@@ -48,14 +48,13 @@ li {
 
 body {
 	/* background-color: rgb(244, 244, 244); */
-	background-color: #f7f7f7;
 	font-family: 'Poppins', sans-serif;
 }
 
 .container1 {
 	width: 100%;
 	height: 100%;
-	background-color: #ccd8f0;
+	background-color: #f5f4f2;
 }
 
 .cont2 {
@@ -65,7 +64,7 @@ body {
 	background-color: white;
 	padding: 10px;
 	border-radius: 7px;
-	box-shadow: 10px 5px 15px #ccd9d9;
+	box-shadow: 5px 2px 10px #ccd9d9;
 }
 
 .TableContainer {
@@ -228,19 +227,6 @@ body {
 									style="display: block; font-size: 35px; font-weight: 500;">${countRegisteredSellers}</label>
 							</div>
 						</div>
-						<!-- <div class='smallCard' onclick="navigatetosold()">
-						<div class='cardContent'>
-							<h2>5</h2>
-							<label id="" name=""
-								style="display: block; font-size: 35px; font-weight: 500; color: white">585</label>
-							<span>Bikes Sold</span>
-
-						</div>
-						<div>
-							<i class="fa-solid fa-circle-check icons"></i>
-						</div>
-					</div> -->
-
 					</div>
 				</div>
 				<div style="margin-top: 30px;">
