@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Add Brand</title>
+<title>Loan Calculator</title>
 <link rel="stylesheet" href="css/admin.css">
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
@@ -22,8 +22,8 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
-	
-	<script
+
+<script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 
@@ -34,53 +34,82 @@
 		<main>
 			<div class="Container">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">LOAN
-					CALCULATOR</h1>
+					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">EMI
+					Calculator with Down Payment</h1>
 				<div>
-				<form id="formid">
-					<div class="mastercont2" style="margin-left: 20px; margin-right: 20px">
-						<div style="display: flex; flex-direction: column;">
+					<form id="emiForm">
+						<div style="margin: 20px; display: flex; flex-direction: column;">
+							<!-- Bike Price Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Bike Price</label> <input id="brand" name="brand" type="text" required="required"
+								Bike Price ( &#x20B9;)</label> <input id="principal" name="principal"
+								type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-						</div>
-						<div style="display: flex; flex-direction: column;">
+
+							<!-- Down Payment Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Down Payment</label> <input id="model" name="model" type="text" required="required"
+								Down Payment ( &#x20B9;)</label> <input id="downPayment" name="downPayment"
+								type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-						</div>
-						<div style="display: flex; flex-direction: column;">
+
+							<!-- Loan Term Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Loan Term</label> <input id="veriant" name="veriant" type="text" required="required"
+								Loan Term (In Months)</label> <input id="termMonths" name="termMonths"
+								type="number" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
-						</div>
-						<div style="display: flex; flex-direction: column;">
+
+							<!-- Interest Rate Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Rate of Intrest</label> <input id="veriant" name="veriant" type="text" required="required"
+								Bank Interest Rate Per Annum(%)</label> <input id="annualRate"
+								name="annualRate" type="number" step="0.01" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 						</div>
-						<div style="display: flex; flex-direction: column;">
-							<label style="font-size: 13px; margin-bottom: 7px">
-								EMI'S</label> <input id="veriant" name="veriant" type="text" required="required"
-								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+
+						<!-- Calculate Button -->
+						<div
+							style="margin-top: 50px; display: flex; justify-content: center;">
+							<button type="button" id="saveBtn" onclick="computeEMI()"
+								style="border-radius: 5px; width: 100px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Calculate
+								EMI</button>
 						</div>
-					</div>
-					<div
-						style="margin-top: 50px; display: flex; justify-content: center;">
-						<button id="saveBtn"
-							style="border-radius: 5px; width: 100px; color: #fff; border: none; padding: 10px; background-color: #4c8aed">Calculate</button>
-					</div>
+
+						<!-- Display Result -->
+						<p id="emi" style="text-align: center; font-size: 16px;"></p>
+						<p id="taxableAmount" style="text-align: center; font-size: 16px;"></p>
+						<p id="finalAmount" style="text-align: center; font-size: 16px;"></p>
+						<p id="extraAmount" style="text-align: center; font-size: 16px;"></p>
 					</form>
 				</div>
-				<!-- <div
-					style="display: flex; justify-content: center; margin-top: 20px">
-					<button
-						style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-				</div> -->
 			</div>
 		</main>
 	</section>
 	<script src="js/adminscript.js"></script>
-    <script src="js/master.js"></script>
+	<script>
+    function computeEMI() {
+        var principal = parseFloat(document.getElementById('principal').value);
+        var annualRate = parseFloat(document.getElementById('annualRate').value);
+        var termMonths = parseInt(document.getElementById('termMonths').value);
+        var downPayment = parseFloat(document.getElementById('downPayment').value);
+        var taxableAmount = principal - downPayment;
+        var finalAmount = emi*termMonths;
+        var extraAmount = finalAmount-taxableAmount;
+        
+        document.getElementById('extraAmount').innerText = "Extra Amount To Be Paid: " + extraAmount.toFixed(2);
+        document.getElementById('finalAmount').innerText = "Total Amount To Be Paid: " + finalAmount;
+        document.getElementById('taxableAmount').innerText = "Taxable Amount: " + taxableAmount;
+        document.getElementById('emi').innerText = "Monthly EMI is: " + emi;
+        
+        var emi = calculateEMI(taxableAmount, annualRate, termMonths);
+    }
+
+    function calculateEMI(taxableAmount, annualRate, termMonths) {
+        var monthlyRate = (annualRate / 100) / 12;
+        if (taxableAmount <= 0 || monthlyRate <= 0 || termMonths <= 0) {
+            return "Invalid input";
+        }
+        var emi = (taxableAmount * monthlyRate * Math.pow((1 + monthlyRate), termMonths)) / (Math.pow((1 + monthlyRate), termMonths) - 1);
+        return emi.toFixed(2);
+    }
+</script>
+
 </body>
 </html>
