@@ -66,3 +66,62 @@ $(document).ready(function() {
         });
     });
 });
+
+// get all brand in dropdown
+$(document).ready(function() {
+	//alert("hello");
+    $.ajax({
+		 		type: "GET",
+		 		url: "getAllBrand",
+		 		contentType: "application/json",
+		 		
+		 		asynch: false,
+		 		success: function(data){
+		 			
+		 			var brand ="";
+		 			
+		 			 for (var i = 0; i < data.length; i++) {
+		 				brand += "<option value = '" + data[i].brand + "'>" + data[i].brand + " </option>";
+					} 
+
+		 			$("#brand").append(brand); 
+		 			 
+		 			
+		 		},
+		 		error: function(){
+		 			alert("data not fetch");
+		 		}
+	 });
+});
+
+function getModelAccordingToBrand(){
+	var brandName = $("#brand").val();
+	//alert(brandName);
+	
+	$.get("/getModelByBrand",
+	       {brand: brandName}, 
+	       function(data){
+					var modelDrpdwon = $("#models");
+					modelDrpdwon.empty();
+					modelDrpdwon.append('<option value="">Select Model</option>');
+					$.each(data,function(index,model){
+						modelDrpdwon.append("<option value='"+model.model+"'>" +model.model+ "</option>");	
+					});
+				});
+}
+
+function getVariantAccordingToModel(){
+	var modelName = $("#models").val();
+	//alert(modelName);
+	
+	$.get("/getVariantByModel",
+	       {model: modelName}, 
+	       function(data){
+					var variantDrpdwon = $("#veriant");
+					variantDrpdwon.empty();
+					variantDrpdwon.append('<option value="">Select Variant</option>');
+					$.each(data,function(index,veriant){
+						variantDrpdwon.append("<option value='"+veriant.veriant+"'>" +veriant.veriant+ "</option>");	
+					});
+				});
+}

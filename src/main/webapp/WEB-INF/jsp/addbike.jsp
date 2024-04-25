@@ -248,24 +248,29 @@ body {
 							</div>
 							
 							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Brand</label> <input id="brand" name="brand" type="text"
-									required="required"
-									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Brand</label> <select id="brand" name="brand" onchange="getModelAccordingToBrand();"
+									required="required" style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option>Select Brand</option>
+									</select>
 							</div>
 
 							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Model</label> <input id="models" name="models" type="text"
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Model</label> <select id="models" name="models" onchange="getVariantAccordingToModel();"
 									required="required"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option>Select Model</option>
+									</select>
 							</div>
 							
 							<div style="display: flex; flex-direction: column;">
-								<label style="font-size: 13px; margin-bottom: 7px">Enter
-									Variant</label> <input id="veriant" name="veriant" type="text"
-									required="required"
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Variant</label> <select id="veriant" name="veriant" type="text"
+									required="required" readonly
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option>Select Variant</option>
+									</select>
 							</div>
 							
 							<div style="display: flex; flex-direction: column;">
@@ -397,9 +402,7 @@ body {
 			</div>
 		</main>
 	</section>
-	<script src="js/adminscript.js">
-		
-	</script>
+	<script src="js/adminscript.js"></script>
 	<script src="js/addbike.js"></script>
 
 </body>

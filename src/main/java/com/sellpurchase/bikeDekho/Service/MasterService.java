@@ -38,14 +38,25 @@ public class MasterService {
 		veriantMasterRepo.save(veriantMaster);
 	}
 
-	public List<VeriantMaster> findAllVeriant() {
-		// TODO Auto-generated method stub
-		return veriantMasterRepo.findAll();
-	}
+	/*
+	 * public List<VeriantMaster> findAllVeriant() { // TODO Auto-generated method
+	 * stub return veriantMasterRepo.findAll(); }
+	 */
 
 	public int deleteVeriant(Long id) {
 		// TODO Auto-generated method stub
 		return veriantMasterRepo.deleteByid(id);
 	}
+
+	public List<BrandMaster> findAllModel(String brand) {
+		// TODO Auto-generated method stub
+		return brandMasterRepository.findBybrand(brand);
+	}
+
+	public List<BrandMaster> findAllVeriant(String model) {
+		// TODO Auto-generated method stub
+		return brandMasterRepository.findBymodel(model);
+	}
+
 
 }
