@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,32 +24,28 @@
 	crossorigin="anonymous"></script>
 </head>
 <body>
-		<nav class="navcont">
-			<i class="fa-solid fa-bars toggle-sidebar" style="color: white;"></i>
-			<div class="subnav">
-				<ul>
-					<li><a><i class="fa-solid fa-motorcycle"
-							style="color: white; margin-top: 20px"></i>
-							<label
-								style="margin-left: 7px; font-size: 18px; display: inline-block;">Bike
-								Selling Purchase</label> </a></li>
+	<nav class="navcont">
+		<i class="fa-solid fa-bars-staggered toggle-sidebar"></i>
+		<div class="subnav">
+			<ul>
+				<li><a> <label
+						style="font-size: 18px; display: inline-block;">Bike
+							Selling Purchase</label>
+				</a></li>
+			</ul>
+		</div>
+
+		<div class="profile">
+			<img src="uploads/profile.jpg" class="profimg" alt="profile-photo">
+			<div>
+				<ul class="profile-link">
+					<li
+						style="color: black; text-transform: uppercase; font-size: 10.5px; margin-left: 10px; padding: .4rem; font-weight: 600;">
+						Welcome!</li>
+					<li><a href="#"><i class="fa-solid fa-person-running icon"></i>Logout</a></li>
 				</ul>
 			</div>
-
-			<div class="profile">
-				<img
-					src="uploads/profile.jpg"
-					class="profimg" alt="profile-photo">
-				<div>
-					<ul class="profile-link">
-						<li
-							style="color: black; text-transform: uppercase; font-size: 10.5px; margin-left: 10px; padding: .4rem; font-weight: 600;">
-							Welcome!</li>
-						<li><a href="#"><i
-								class="fa-solid fa-person-running icon"></i>Logout</a></li>
-					</ul>
-				</div>
-			</div>
-		</nav>
+		</div>
+	</nav>
 </body>
 </html>
