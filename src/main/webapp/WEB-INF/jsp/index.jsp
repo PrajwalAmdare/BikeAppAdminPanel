@@ -176,10 +176,8 @@ body {
 							</div>
 							<div class='cardContent'>
 								<label id="" name=""
-									style="display: block; font-size: 30px; font-weight: 500; margin-top: 50px">585</label>
+									style="display: block; font-size: 35px; font-weight: 500; margin-top: 50px">${countRegisteredSellers}</label>
 								<h6 style="color: grey; font-size: 10px">Total Sellers</h6>
-								<label id="" name=""
-									style="display: block; font-size: 35px; font-weight: 500;">${countRegisteredSellers}</label>
 							</div>
 						</div>
 						<div class='smallCard'
@@ -191,10 +189,8 @@ body {
 							</div>
 							<div class='cardContent'>
 								<label id="" name=""
-									style="display: block; font-size: 30px; font-weight: 500; margin-top: 50px">585</label>
+									style="display: block; font-size: 35px; font-weight: 500; margin-top: 50px">${countRegisteredSellers}</label>
 								<h6 style="color: grey; font-size: 10px">Total Sellers</h6>
-								<label id="" name=""
-									style="display: block; font-size: 35px; font-weight: 500;">${countRegisteredSellers}</label>
 							</div>
 						</div>
 						<div class='smallCard'
@@ -206,10 +202,8 @@ body {
 							</div>
 							<div class='cardContent'>
 								<label id="" name=""
-									style="display: block; font-size: 30px; font-weight: 500; margin-top: 50px">585</label>
+									style="display: block; font-size: 35px; font-weight: 500; margin-top: 50px">${countRegisteredSellers}</label>
 								<h6 style="color: grey; font-size: 10px">Total Sellers</h6>
-								<label id="" name=""
-									style="display: block; font-size: 35px; font-weight: 500;">${countRegisteredSellers}</label>
 							</div>
 						</div>
 						<div class='smallCard'
@@ -221,10 +215,8 @@ body {
 							</div>
 							<div class='cardContent'>
 								<label id="" name=""
-									style="display: block; font-size: 30px; font-weight: 500; margin-top: 50px">585</label>
+									style="display: block; font-size: 35px; font-weight: 500; margin-top: 50px">${countRegisteredSellers}</label>
 								<h6 style="color: grey; font-size: 10px">Total Sellers</h6>
-								<label id="" name=""
-									style="display: block; font-size: 35px; font-weight: 500;">${countRegisteredSellers}</label>
 							</div>
 						</div>
 					</div>
@@ -232,16 +224,16 @@ body {
 				<div style="margin-top: 30px;">
 					<div>
 						<button id="one_month"
-							style="background-color: white; border-radius: 7px; padding: 6px; border: none; width: 100px">One
+							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">One
 							Month</button>
 						<button id="six_months"
-							style="background-color: white; border-radius: 7px; padding: 6px; border: none; width: 100px">Six
+							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">Six
 							Months</button>
 						<button id="one_year"
-							style="background-color: white; border-radius: 7px; padding: 6px; border: none; width: 100px">One
+							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">One
 							Year</button>
-						<button id="all"
-							style="background-color: white; border-radius: 7px; padding: 6px; border: none; width: 100px">All</button>
+						<button id="ytd"
+							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">All</button>
 						<div id="chart-timeline"></div>
 					</div>
 				</div>

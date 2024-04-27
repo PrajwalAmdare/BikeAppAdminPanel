@@ -19,17 +19,16 @@ public class BikeSeller {
 	private String year;
 	private String models; 
     private String veriant;
-    private String regState;
     private String drivenKms;
     private String location;
     private String phoneNo;
     private String vehicalNo;
     private String price;
     private String colour;
-    private String milliage;
+  
     private String email;
-    private String engineNo;
-	private String chassisNo;
+   
+	private String insurance;
     
     @Column(length = 1000000) 
 	private byte[] bike1image;
@@ -87,12 +86,7 @@ public class BikeSeller {
 		public void setVeriant(String veriant) {
 			this.veriant = veriant;
 		}
-		public String getRegState() {
-			return regState;
-		}
-		public void setRegState(String regState) {
-			this.regState = regState;
-		}
+	
 		public String getDrivenKms() {
 			return drivenKms;
 		}
@@ -129,30 +123,14 @@ public class BikeSeller {
 		public void setColour(String colour) {
 			this.colour = colour;
 		}
-		public String getMilliage() {
-			return milliage;
-		}
-		public void setMilliage(String milliage) {
-			this.milliage = milliage;
-		}
+	
 		public String getEmail() {
 			return email;
 		}
 		public void setEmail(String email) {
 			this.email = email;
 		}
-		public String getEngineNo() {
-			return engineNo;
-		}
-		public void setEngineNo(String engineNo) {
-			this.engineNo = engineNo;
-		}
-		public String getChassisNo() {
-			return chassisNo;
-		}
-		public void setChassisNo(String chassisNo) {
-			this.chassisNo = chassisNo;
-		}
+
 		public byte[] getBike1image() {
 			return bike1image;
 		}
@@ -201,4 +179,11 @@ public class BikeSeller {
 		public void setBike4imagePreview(String bike4imagePreview) {
 			this.bike4imagePreview = bike4imagePreview;
 		}
+		public String getInsurance() {
+			return insurance;
+		}
+		public void setInsurance(String insurance) {
+			this.insurance = insurance;
+		}
+		
 }
