@@ -139,7 +139,7 @@ body {
 	font-size: 0.9rem;
 	font-weight: 600;
 	color: white;
-	background-color: #0274be;
+	background-color: #2c2e3e;
 }
 
 .tablebody {
@@ -300,6 +300,16 @@ body {
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
 
+	                       <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Insurance Validation</label> <select id="insurance" name="insurance"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="yes">Yes</option>
+									<option value="no">No</option>
+									</select>
+							</div>
+							
 						</div>
 						<div class="cont3">
 							<div style="margin-top: 50px; height: 100%;">

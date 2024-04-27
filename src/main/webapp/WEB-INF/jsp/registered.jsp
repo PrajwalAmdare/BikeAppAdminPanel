@@ -191,7 +191,7 @@
 														</div>
 													</div>
 													<div
-														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 100%; font-size: 13px">
+														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); width: 90%; font-size: 13px">
 														<div>
 															<h2 style="margin-top: 30px;">Seller Details</h2>
 															<ul>

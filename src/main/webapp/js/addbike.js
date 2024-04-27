@@ -33,17 +33,15 @@ $(document).ready(function() {
         formData.append("year", $('#year').val());
         formData.append("models", $('#models').val());
         formData.append("veriant", $('#veriant').val());
-        formData.append("regState", $('#regState').val());
         formData.append("drivenKms", $('#drivenKms').val());
         formData.append("location", $('#location').val());
         formData.append("phoneNo", $('#phoneNo').val());
         formData.append("vehicalNo", $('#vehicalNo').val());
         formData.append("price", $('#price').val());
         formData.append("colour", $('#colour').val());
-        formData.append("milliage", $('#milliage').val());
         formData.append("email", $('#email').val());
-        formData.append("engineNo", $('#engineNo').val());
-        formData.append("chassisNo", $('#chassisNo').val());
+       
+        formData.append("insurance", $('#insurance').val());
         formData.append("bike1image", $('#bike1image')[0].files[0]);
         formData.append("bike2image", $('#bike2image')[0].files[0]);
         formData.append("bike3image", $('#bike3image')[0].files[0]);
