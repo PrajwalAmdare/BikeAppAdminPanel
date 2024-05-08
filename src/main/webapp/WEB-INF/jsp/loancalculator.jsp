@@ -34,7 +34,7 @@
 		<main>
 			<div class="container1">
 				<h1
-					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">EMI
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">Loan
 					Calculator with Down Payment</h1>
 				<form id="emiForm">
 					<div class="mastercont2">
@@ -65,7 +65,7 @@
 						<div style="margin: 20px; display: flex; flex-direction: column;">
 							<!-- Interest Rate Input -->
 							<label style="font-size: 13px; margin-bottom: 7px">Enter
-								Bank Interest Rate Per Annum(%)</label> <input id="annualRate"
+							    Interest Rate PA(%)</label> <input id="annualRate"
 								name="annualRate" type="number" step="0.01" required="required"
 								style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 						</div>
@@ -84,21 +84,15 @@
 				<!-- Display Result -->
 				
 					<p id="emi" style="font-size: 16px;"></p>
-				<div></div>
-				<div>
+				
 					<p id="taxableAmount" style="font-size: 16px;"></p>
 
-				</div>
-				<div></div>
-				<div>
+				
 					<p id="finalAmount" style="font-size: 16px;"></p>
 
-				</div>
-				<div></div>
-				<div>
+				
 					<p id="extraAmount" style="font-size: 16px;"></p>
-				</div>
-				<div></div>
+				
 			</div>
 		</main>
 	</section>
@@ -124,10 +118,10 @@
 	    var extraAmount = finalAmount - taxableAmount;
 
 	   
-	    document.getElementById('extraAmount').textContent = "Extra Amount To Be Paid: " + extraAmount.toFixed(2);
+	    document.getElementById('extraAmount').textContent = "Intrest Amount: " + extraAmount.toFixed(2);
 	    document.getElementById('finalAmount').textContent = "Total Amount To Be Paid: " + finalAmount.toFixed(2);
 	    document.getElementById('taxableAmount').textContent = "Taxable Amount: " + taxableAmount.toFixed(2);
-	    document.getElementById('emi').textContent = "Monthly EMI is: " + emi.toFixed(2);
+	    document.getElementById('emi').textContent = "Monthly EMI : " + emi.toFixed(2);
 	}
 
 	function calculateEMI(taxableAmount, annualRate, termMonths) {

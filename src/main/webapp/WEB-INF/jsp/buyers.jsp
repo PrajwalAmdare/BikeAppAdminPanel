@@ -604,13 +604,43 @@ body {
 							<option>3</option>
 						</select>
 					</div>
+					
 					<div style="margin-right: 20px;">
 						<div style="display: inline;">
-							<input type="text" placeholder="Enter Name" name="input" id="input"
-								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;" oninput="filterTable();">
-							<span class="fa-solid fa-magnifying-glass iconmag"></span>
+							<input type="text" placeholder="Search By Buyer" id="searchName"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(1, 'searchName');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
 						</div>
 					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By dob" id="searchDob"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(2, 'searchDob');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Email" id="searchEmail"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(3, 'searchEmail');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Mobile" id="searchMobile"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(4, 'searchMobile');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
 				</div>
 				<div class='TableContainer'>
 					<div class="tablestyle">
@@ -618,15 +648,15 @@ body {
 							<thead class='tableheading'>
 								<tr>
 									<th>Sr No</th>
-									<th>Full Name</th>
-									<th>Date of Birth</th>
+									<th>Buyer Name</th>
+									<th>DOB</th>
 									<th>Email Id</th>
 									<th>Mobile No</th>
 									<th>Location</th>
 									<th>Action</th>
 								</tr>
 							</thead>
-							<tbody class='tablebody'  id="tablebodydata">
+							<tbody class='tablebody'  id="tableBodyBuyer">
 								
 							</tbody>
 						</table>
