@@ -1,0 +1,24 @@
+package com.sellpurchase.bikeDekho.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.sellpurchase.bikeDekho.Entities.LoginModel;
+import com.sellpurchase.bikeDekho.Repo.LoginRepo;
+
+@Service
+public class LoginService {
+
+	@Autowired
+	LoginRepo loginRepo;
+
+	public void addBuyerLogin(LoginModel login) {
+		// TODO Auto-generated method stub
+		loginRepo.save(login);
+	}
+
+	public LoginModel findByEmail(String email) {
+		// TODO Auto-generated method stub
+		return loginRepo.findByemail(email);
+	}
+}
