@@ -35,9 +35,9 @@
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
 					REGISTERED</h1>
 					<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
@@ -191,7 +191,7 @@
 														</div>
 													</div>
 													<div
-														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); max-width: 100%; font-size: 13px">
+														style="margin-top: 40px; box-shadow: 1px 2px 1px rgb(212, 209, 209); width: 90%; font-size: 13px">
 														<div>
 															<h2 style="margin-top: 30px;">Seller Details</h2>
 															<ul>

@@ -60,10 +60,9 @@ body {
 	}
 }
 
-.Container {
+.container1 {
 	width: 100%;
 	height: 100%;
-	margin-top: 50px
 }
 
 .container2 {
@@ -140,7 +139,7 @@ body {
 	font-size: 0.9rem;
 	font-weight: 600;
 	color: white;
-	background-color: #0274be;
+	background-color: #2c2e3e;
 }
 
 .tablebody {
@@ -205,9 +204,9 @@ body {
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ADD
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ADD
 					OWN BIKE</h1>
 				<div>
 					<form id="formid">
@@ -301,6 +300,16 @@ body {
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 							</div>
 
+	                       <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Insurance Validation</label> <select id="insurance" name="insurance"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="yes">Yes</option>
+									<option value="no">No</option>
+									</select>
+							</div>
+							
 						</div>
 						<div class="cont3">
 							<div style="margin-top: 50px; height: 100%;">

@@ -33,9 +33,9 @@
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">ENQUIRY
 					FOR SALE IN VIDHARBHA</h1>
 				<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">

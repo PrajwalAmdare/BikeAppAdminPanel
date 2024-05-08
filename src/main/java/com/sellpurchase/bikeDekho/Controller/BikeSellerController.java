@@ -38,18 +38,15 @@ public class BikeSellerController {
 			@RequestParam(name = "year", required = false) String year,
 			@RequestParam(name = "models", required = false) String models,
 			@RequestParam(name = "veriant", required = false) String veriant,
-			@RequestParam(name = "regState", required = false) String regState,
 			@RequestParam(name = "drivenKms", required = false) String drivenKms,
 			@RequestParam(name = "location", required = false) String location,
 			@RequestParam(name = "phoneNo", required = false) String phoneNo,
 			@RequestParam(name = "vehicalNo", required = false) String vehicalNo,
 			@RequestParam(name = "price", required = false) String price,
 			@RequestParam(name = "colour", required = false) String colour,
-			@RequestParam(name = "milliage", required = false) String milliage,
 			@RequestParam(name = "email", required = false) String email,
-			@RequestParam(name = "engineNo", required = false) String engineNo,
-			@RequestParam(name = "chassisNo", required = false) String chassisNo,
-			@RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
+			@RequestParam(name = "insurance", required = false) String insurance,
+            @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
 			@RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
 			@RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
 			@RequestParam(name = "bike4image", required = false) MultipartFile bike4image,Model model)
@@ -62,7 +59,7 @@ public class BikeSellerController {
 				if (OldID == null) {
 					return ResponseEntity.badRequest().body("Bike not found");
 				}
-				setBikeDetails(OldID,sellername, brand, year, models, veriant, regState, drivenKms, location, phoneNo,vehicalNo,price,colour,milliage,email,engineNo,chassisNo);
+				setBikeDetails(OldID,sellername, brand, year, models, veriant,drivenKms, location, phoneNo,vehicalNo,price,colour,email,insurance);
 
 				setBikeImage(OldID, bike1image, bike2image, bike3image, bike4image);
 
@@ -77,7 +74,7 @@ public class BikeSellerController {
 
 			BikeSeller newID = new BikeSeller();
 
-			setBikeDetails(newID,sellername, brand, year, models, veriant, regState, drivenKms, location, phoneNo,vehicalNo,price,colour,milliage,email,engineNo,chassisNo);
+			setBikeDetails(newID,sellername, brand, year, models, veriant,drivenKms, location, phoneNo,vehicalNo,price,colour,email,insurance);
 
 			setBikeImage(newID, bike1image, bike2image, bike3image, bike4image);
 
@@ -113,24 +110,21 @@ public class BikeSellerController {
 
 	}
 
-	private void setBikeDetails(BikeSeller bikeSeller,String sellername, String brand ,String year ,String models, String veriant,String  regState,String drivenKms,String location,String phoneNo,String vehicalNo,String price,String colour,String milliage,String email,String engineNo,String chassisNo) {
+	private void setBikeDetails(BikeSeller bikeSeller,String sellername, String brand ,String year ,String models, String veriant,String drivenKms,String location,String phoneNo,String vehicalNo,String price,String colour,String email,String insurance) {
 		bikeSeller.setSellername(sellername);
 		bikeSeller.setBrand(brand);
 		bikeSeller.setYear(year);
 		bikeSeller.setModels(models);
 		bikeSeller.setVeriant(veriant);
-		bikeSeller.setRegState(regState);
 		bikeSeller.setDrivenKms(drivenKms);
 		bikeSeller.setLocation(location);
 		bikeSeller.setPhoneNo(phoneNo);
 		bikeSeller.setVehicalNo(vehicalNo);
 		bikeSeller.setPrice(price);
 		bikeSeller.setColour(colour);
-		bikeSeller.setMilliage(milliage);
 		bikeSeller.setEmail(email);
-		bikeSeller.setEngineNo(engineNo);
-		bikeSeller.setChassisNo(chassisNo);
-
+		
+        bikeSeller.setInsurance(insurance);
 	}
 	
 	

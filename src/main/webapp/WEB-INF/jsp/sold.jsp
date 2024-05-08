@@ -52,10 +52,9 @@ body {
 	font-family: 'Poppins', sans-serif;
 }
 
-.Container {
+.container1 {
 	width: 100%;
 	height: 100%;
-	margin-top: 50px
 }
 
 .container2 {
@@ -153,9 +152,9 @@ body {
 	<section id="content">
 	<jsp:include page="header.jsp"></jsp:include>
 		<main>
-			<div class="Container">
+			<div class="container1">
 				<h1
-					style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BIKES
 					SOLD REPORT</h1>
 					<div
 					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
