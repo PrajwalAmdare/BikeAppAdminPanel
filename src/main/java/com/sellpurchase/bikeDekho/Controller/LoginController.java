@@ -1,60 +1,44 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.io.IOException;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import com.sellpurchase.bikeDekho.Entities.LoginAdmin;
-import com.sellpurchase.bikeDekho.Service.AdminService;
+
+import com.sellpurchase.bikeDekho.Entities.LoginModel;
+import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @Controller
 public class LoginController {
 
 	@Autowired
-	AdminService adminService;
+	LoginService loginService;
 	
 	
-	@GetMapping("/")
-	public String SignIn(Model model) {
-		return "loginPage";
+	@PostMapping("/loginAction")
+	public ResponseEntity<String> checkLogin(@RequestBody LoginModel loginn, HttpServletRequest req, HttpServletResponse res) throws IOException {
+
+	    String email = loginn.getEmail();
+	    String password = loginn.getPassword();
+	    
+	    LoginModel login = loginService.findByEmail(email);
+
+	    if (login == null) {
+	        return ResponseEntity.ok().body("Email not found");
+	    } else {
+	        if (login.getPassword().equals(password)) {
+	            return ResponseEntity.ok().body("Login Successful...");
+	        } else {
+	            return ResponseEntity.ok().body("Incorrect password");
+	        }
+	    }
 	}
-	
-	//Login Mapping for Username and password for Admin
-	/*
-	 * @PostMapping("/adminLogin") public String adminLogin(@ModelAttribute("login")
-	 * LoginAdmin loginAdmin,Model model) { String username =
-	 * loginAdmin.getUserName(); String password = loginAdmin.getPassWord();
-	 * 
-	 * loginAdmin = adminService.authenticate(username,password); if(loginAdmin
-	 * !=null) { return "index"; } else { String errorMsg = "Wrong Credential..!!";
-	 * model.addAttribute("errorMsg", errorMsg); return "loginPage"; } }
-	 */
-	// forgot password
-	
-	
-	 //Login Mapping for Username and password for Admin
-    @PostMapping("/adminLogin")
-    public ResponseEntity<String> adminLogin(@RequestBody LoginAdmin loginAdmin, Model model) {
-        String username = loginAdmin.getUserName();
-        String password = loginAdmin.getPassWord();
-        
-        loginAdmin = adminService.authenticate(username, password);
-        if (loginAdmin != null) {
-            // Successful login
-            // Redirect to index page with success message
-            return ResponseEntity.ok("redirect:/index?success=1");
-        } else {
-            // Failed login
-            // Redirect to loginPage with error message
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("redirect:/loginPage?error=1");
-        }
-    }
-	
-	
+
 }

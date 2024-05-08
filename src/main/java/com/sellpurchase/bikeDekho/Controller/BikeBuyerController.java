@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
+import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
+import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
 public class BikeBuyerController {
@@ -19,9 +21,20 @@ public class BikeBuyerController {
 	@Autowired
 	BikeBuyerService bikeBuyerService;
 	
+	@Autowired
+	LoginService loginService;
+	
 	@PostMapping("/buyerRegister")
 	public ResponseEntity<?> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
+		
+		String email = bikeBuyer.getEmail();
+		String password = bikeBuyer.getPassword();
+		LoginModel login = new LoginModel();
+		login.setEmail(email);
+		login.setPassword(password);
+		
 	    try {
+	    	this.loginService.addBuyerLogin(login);
 	        this.bikeBuyerService.buyerRegister(bikeBuyer);
 	        return ResponseEntity.ok("Buyer Registered Successful !!!");
 	    } catch (Exception e) {
