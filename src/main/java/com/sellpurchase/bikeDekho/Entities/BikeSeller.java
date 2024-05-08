@@ -25,9 +25,7 @@ public class BikeSeller {
     private String vehicalNo;
     private String price;
     private String colour;
-  
     private String email;
-   
 	private String insurance;
     
     @Column(length = 1000000) 

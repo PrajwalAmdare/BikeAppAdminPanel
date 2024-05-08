@@ -61,20 +61,15 @@ $(document).ready(function() {
 	populateEnquiryDetails();
 
 	$(document).on("click", ".view-details", function() {
-		// Set the image source directly from data attribute
 		$("#bike1imagePreview").attr("src", $(this).data("bike1imagePreview"));
 		$("#veriant").text($(this).data("veriant"));
 		$("#insurance").text($(this).data("insurance"));
-		//$("#engineNo").text($(this).data("engine"));
-		//$("#chassisNo").text($(this).data("chassis"));
-		//$("#regState").text($(this).data("regstate"));
 		$("#vehicalNo").text($(this).data("vehicleno"));
 		$("#drivenKms").text($(this).data("kms"));
 		$("#brand").text($(this).data("brand"));
 		$("#models").text($(this).data("models"));
 		$("#price").text($(this).data("price"));
 		$("#colour").text($(this).data("colour"));
-		//$("#milliage").text($(this).data("mileage"));
 		$("#year").text($(this).data("year"));
 		$("#sellername").text($(this).data("sellername"));
 		$("#phoneNo").text($(this).data("phonenumber"));

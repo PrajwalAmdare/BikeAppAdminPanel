@@ -221,7 +221,7 @@ body {
 						</div>
 					</div>
 				</div>
-				<div style="margin-top: 30px;">
+				<!-- <div style="margin-top: 30px;">
 					<div>
 						<button id="one_month"
 							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">One
@@ -236,7 +236,7 @@ body {
 							style="background-color: white; border-radius: 7px; padding: 6px; outline: none; border: none; width: 100px">All</button>
 						<div id="chart-timeline"></div>
 					</div>
-				</div>
+				</div> -->
 			</div>
 		</main>
 	</section>
