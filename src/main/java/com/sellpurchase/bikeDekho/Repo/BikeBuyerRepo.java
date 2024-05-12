@@ -21,4 +21,6 @@ public interface BikeBuyerRepo extends JpaRepository<BikeBuyer, Long> {
 	@Query(value = "select count(id) from bike_buyer" ,nativeQuery = true)
 	int countById();
 
+	BikeBuyer findByemail(String email);
+
 }

@@ -3,6 +3,7 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,22 +26,35 @@ public class BikeBuyerController {
 	LoginService loginService;
 	
 	@PostMapping("/buyerRegister")
-	public ResponseEntity<?> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
-		
-		String email = bikeBuyer.getEmail();
-		String password = bikeBuyer.getPassword();
-		LoginModel login = new LoginModel();
-		login.setEmail(email);
-		login.setPassword(password);
-		
-	    try {
-	    	this.loginService.addBuyerLogin(login);
-	        this.bikeBuyerService.buyerRegister(bikeBuyer);
-	        return ResponseEntity.ok("Buyer Registered Successful !!!");
-	    } catch (Exception e) {
-	        return ResponseEntity.badRequest().body("Buyer  failed To register.");
-	    }
-	}
+    public ResponseEntity<?> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
+        if (bikeBuyer == null) {
+            
+            return ResponseEntity.badRequest().body("Buyer registration failed: Invalid request body.");
+        }
+
+        String email = bikeBuyer.getEmail();
+        String password = bikeBuyer.getPassword();
+        LoginModel login = new LoginModel();
+        login.setEmail(email);
+        login.setPassword(password);
+
+        try {
+            this.loginService.addBuyerLogin(login);
+            this.bikeBuyerService.buyerRegister(bikeBuyer);
+            
+           
+            bikeBuyer.setMessage("Buyer Registered Successfully !!!");
+            bikeBuyer.setStatus(HttpStatus.OK);
+            
+            return ResponseEntity.ok(bikeBuyer);
+        } catch (Exception e) {
+            
+            bikeBuyer.setMessage("Buyer registration failed.");
+            bikeBuyer.setStatus(HttpStatus.INTERNAL_SERVER_ERROR);
+            
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(bikeBuyer);
+        }
+    }
 	
 	@GetMapping("/findAllBuyersData")
 	public List<BikeBuyer> getAllBuyer(BikeBuyer bikeBuyer) {
