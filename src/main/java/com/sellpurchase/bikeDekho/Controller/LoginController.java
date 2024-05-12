@@ -5,20 +5,33 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
+import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
+import com.sellpurchase.bikeDekho.Service.EmailService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
 
 @RestController
 public class LoginController {
 
 	@Autowired
 	LoginService loginService;
+	
+	@Autowired
+	BikeBuyerService bikeBuyerService;
+	
+	@Autowired
+	EmailService emailService;
 	
     @PostMapping("/loginAction")
     public ResponseEntity<LoginResponse> checkLogin(@RequestBody LoginModel login, HttpServletRequest req, HttpServletResponse res) throws IOException {
@@ -39,10 +52,7 @@ public class LoginController {
         }
     }
 
-    // Define LoginModel and loginService here
-    // LoginModel and loginService are assumed to be already defined elsewhere in your codebase.
-
-    // Define LoginResponse class to represent JSON response
+    
     public static class LoginResponse {
         private String status;
         private String message;
@@ -87,10 +97,101 @@ public class LoginController {
 		public void setPassword(String password) {
 			this.password = password;
 		}
+      }
 
-       
-        // You can generate getters and setters for the fields if needed.
+    // forgot password
+    
+    @PostMapping("/forgotPassword")
+    public ResponseEntity<ForgotPasswordResponse> forgotPassword(@RequestParam("email") String email) {
+        BikeBuyer user = bikeBuyerService.findBuyerByEmail(email);
+        if (user == null) {
+            return ResponseEntity.badRequest().body(new ForgotPasswordResponse("error", "User not found", null, null));
+        }
+
+        String otp = OtpGenerator.generateOTP();
+
+        String subject = "Forgot Password OTP";
+        String text = "Your OTP is: " + otp;
+        
+         bikeBuyerService.saveOtpForBuyer(user,otp);
+        emailService.sendEmail(email, subject, text);
+         
+        ForgotPasswordResponse response = new ForgotPasswordResponse("success", "OTP sent successfully", email, otp);
+        return ResponseEntity.ok(response);
+    }
+    
+    public class ForgotPasswordResponse {
+        private String status;
+        private String message;
+        private String email;
+        private String otp;
+
+        public ForgotPasswordResponse() {
+        }
+
+        public ForgotPasswordResponse(String status, String message, String email, String otp) {
+            this.status = status;
+            this.message = message;
+            this.email = email;
+            this.otp = otp;
+        }
+
+		public String getStatus() {
+			return status;
+		}
+
+		public void setStatus(String status) {
+			this.status = status;
+		}
+
+		public String getMessage() {
+			return message;
+		}
+
+		public void setMessage(String message) {
+			this.message = message;
+		}
+
+		public String getEmail() {
+			return email;
+		}
+
+		public void setEmail(String email) {
+			this.email = email;
+		}
+
+		public String getOtp() {
+			return otp;
+		}
+
+		public void setOtp(String otp) {
+			this.otp = otp;
+		}
+
+      }
+   // reset password
+    @PostMapping("/resetPassword")
+    public Map<String, String> resetPasswordWithOTP(@RequestParam("email") String email,
+                                                    @RequestParam("otp") String otp,
+                                                    @RequestParam("newPassword") String newPassword) {
+        Map<String, String> response = new HashMap<>();
+        BikeBuyer user = bikeBuyerService.findBuyerByEmail(email);
+        if (user != null && otp.equals(user.getOtp())) {
+            // OTP is valid, update the password
+            user.setPassword(newPassword);
+            user.setOtp(null); // Clear OTP after using it
+            bikeBuyerService.savePasswordOfBuyer(user); // Save the updated user
+            response.put("status", "success");
+            response.put("message", "Password reset successfully");
+            response.put("email", email);
+            response.put("password", newPassword);
+        } else {
+            response.put("status", "error");
+            response.put("message", "Invalid OTP or email");
+        }
+        return response;
     }
 
+      
 }
 

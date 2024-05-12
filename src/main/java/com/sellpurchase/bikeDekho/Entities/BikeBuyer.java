@@ -4,6 +4,9 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Transient;
+
+import org.springframework.http.HttpStatus;
 
 @Entity
 public class BikeBuyer {
@@ -17,6 +20,13 @@ public class BikeBuyer {
 	private String address;
 	private String dateOfBirth;
 	private String password;
+	
+	@Transient
+	 private String message;
+	@Transient
+	 private HttpStatus status;
+
+	private String otp;
 	
 	
 	public String getPassword() {
@@ -60,6 +70,24 @@ public class BikeBuyer {
 	}
 	public void setDateOfBirth(String dateOfBirth) {
 		this.dateOfBirth = dateOfBirth;
+	}
+	public String getMessage() {
+		return message;
+	}
+	public void setMessage(String message) {
+		this.message = message;
+	}
+	public HttpStatus getStatus() {
+		return status;
+	}
+	public void setStatus(HttpStatus status) {
+		this.status = status;
+	}
+	public String getOtp() {
+		return otp;
+	}
+	public void setOtp(String otp) {
+		this.otp = otp;
 	}
 	
 	

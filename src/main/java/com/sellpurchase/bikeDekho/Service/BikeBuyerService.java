@@ -43,4 +43,24 @@ public class BikeBuyerService {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.countById();
 	}
+
+	public BikeBuyer findBuyerByEmail(String email) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findByemail(email);
+	}
+
+	public void saveOtpForBuyer(BikeBuyer user, String otp) {
+		user.setOtp(otp);
+        bikeBuyerRepo.save(user);
+	}
+
+	public void updateBuyerPassword(BikeBuyer user) {
+		// TODO Auto-generated method stub
+		bikeBuyerRepo.save(user);
+	}
+
+	public void savePasswordOfBuyer(BikeBuyer user) {
+		// TODO Auto-generated method stub
+		bikeBuyerRepo.save(user);
+	}
 }
