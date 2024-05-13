@@ -21,4 +21,11 @@ public class LoginService {
 		// TODO Auto-generated method stub
 		return loginRepo.findByemail(email);
 	}
+
+	public void saveLoginModelUser(LoginModel loginModelUser) {
+		// TODO Auto-generated method stub
+		loginRepo.save(loginModelUser);
+	}
+
+	
 }

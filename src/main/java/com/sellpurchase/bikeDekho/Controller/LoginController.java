@@ -175,12 +175,22 @@ public class LoginController {
                                                     @RequestParam("otp") String otp,
                                                     @RequestParam("newPassword") String newPassword) {
         Map<String, String> response = new HashMap<>();
+        
+        
         BikeBuyer user = bikeBuyerService.findBuyerByEmail(email);
-        if (user != null && otp.equals(user.getOtp())) {
-            // OTP is valid, update the password
+        
+        
+        LoginModel loginModelUser = loginService.findByEmail(email);
+
+        if (user != null && otp.equals(user.getOtp()) && loginModelUser != null) {
             user.setPassword(newPassword);
-            user.setOtp(null); // Clear OTP after using it
-            bikeBuyerService.savePasswordOfBuyer(user); // Save the updated user
+            user.setOtp(null); 
+            
+            bikeBuyerService.savePasswordOfBuyer(user); 
+            
+            loginModelUser.setPassword(newPassword);
+            loginService.saveLoginModelUser(loginModelUser); 
+            
             response.put("status", "success");
             response.put("message", "Password reset successfully");
             response.put("email", email);
