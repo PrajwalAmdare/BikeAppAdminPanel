@@ -27,6 +27,8 @@ public class BikeSeller {
     private String colour;
     private String email;
 	private String insurance;
+	private String password;
+	private String otp;
     
     @Column(length = 1000000) 
 	private byte[] bike1image;
@@ -183,5 +185,18 @@ public class BikeSeller {
 		public void setInsurance(String insurance) {
 			this.insurance = insurance;
 		}
+		public String getPassword() {
+			return password;
+		}
+		public void setPassword(String password) {
+			this.password = password;
+		}
+		public String getOtp() {
+			return otp;
+		}
+		public void setOtp(String otp) {
+			this.otp = otp;
+		}
+		
 		
 }

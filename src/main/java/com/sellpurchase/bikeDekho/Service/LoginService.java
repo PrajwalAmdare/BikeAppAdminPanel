@@ -27,5 +27,16 @@ public class LoginService {
 		loginRepo.save(loginModelUser);
 	}
 
+	public void saveOrUpdateLogin(LoginModel loginModel) {
+		// TODO Auto-generated method stub
+		loginRepo.save(loginModel);
+	}
+
+	public void saveOtpForLogin(LoginModel user, String otp) {
+		// TODO Auto-generated method stub
+		user.setOtp(otp);
+		loginRepo.save(user);
+	}
+
 	
 }
