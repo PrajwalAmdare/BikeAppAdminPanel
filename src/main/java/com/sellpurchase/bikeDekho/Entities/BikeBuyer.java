@@ -21,10 +21,7 @@ public class BikeBuyer {
 	private String dateOfBirth;
 	private String password;
 	
-	@Transient
-	 private String message;
-	@Transient
-	 private HttpStatus status;
+	
 
 	private String otp;
 	
@@ -71,18 +68,7 @@ public class BikeBuyer {
 	public void setDateOfBirth(String dateOfBirth) {
 		this.dateOfBirth = dateOfBirth;
 	}
-	public String getMessage() {
-		return message;
-	}
-	public void setMessage(String message) {
-		this.message = message;
-	}
-	public HttpStatus getStatus() {
-		return status;
-	}
-	public void setStatus(HttpStatus status) {
-		this.status = status;
-	}
+
 	public String getOtp() {
 		return otp;
 	}

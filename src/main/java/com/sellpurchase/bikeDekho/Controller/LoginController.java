@@ -9,8 +9,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
+import com.sellpurchase.bikeDekho.Entities.BikeSeller;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
+import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 import com.sellpurchase.bikeDekho.Service.EmailService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
@@ -29,6 +31,9 @@ public class LoginController {
 	
 	@Autowired
 	BikeBuyerService bikeBuyerService;
+	
+	@Autowired
+	BikeSellerService bikeSellerService;
 	
 	@Autowired
 	EmailService emailService;
@@ -103,7 +108,7 @@ public class LoginController {
     
     @PostMapping("/forgotPassword")
     public ResponseEntity<ForgotPasswordResponse> forgotPassword(@RequestParam("email") String email) {
-        BikeBuyer user = bikeBuyerService.findBuyerByEmail(email);
+        LoginModel user = loginService.findByEmail(email);
         if (user == null) {
             return ResponseEntity.badRequest().body(new ForgotPasswordResponse("error", "User not found", null, null));
         }
@@ -113,12 +118,13 @@ public class LoginController {
         String subject = "Forgot Password OTP";
         String text = "Your OTP is: " + otp;
         
-         bikeBuyerService.saveOtpForBuyer(user,otp);
+        loginService.saveOtpForLogin(user, otp);
         emailService.sendEmail(email, subject, text);
          
         ForgotPasswordResponse response = new ForgotPasswordResponse("success", "OTP sent successfully", email, otp);
         return ResponseEntity.ok(response);
     }
+
     
     public class ForgotPasswordResponse {
         private String status;
@@ -175,32 +181,46 @@ public class LoginController {
                                                     @RequestParam("otp") String otp,
                                                     @RequestParam("newPassword") String newPassword) {
         Map<String, String> response = new HashMap<>();
-        
-        
-        BikeBuyer user = bikeBuyerService.findBuyerByEmail(email);
-        
-        
-        LoginModel loginModelUser = loginService.findByEmail(email);
 
-        if (user != null && otp.equals(user.getOtp()) && loginModelUser != null) {
-            user.setPassword(newPassword);
-            user.setOtp(null); 
-            
-            bikeBuyerService.savePasswordOfBuyer(user); 
-            
+        LoginModel loginModelUser = loginService.findByEmail(email);
+        if (loginModelUser != null && otp.equals(loginModelUser.getOtp())) {
+            // Update password in LoginModel
             loginModelUser.setPassword(newPassword);
-            loginService.saveLoginModelUser(loginModelUser); 
-            
-            response.put("status", "success");
-            response.put("message", "Password reset successfully");
-            response.put("email", email);
-            response.put("password", newPassword);
-        } else {
-            response.put("status", "error");
-            response.put("message", "Invalid OTP or email");
+            loginModelUser.setOtp(null);
+            loginService.saveLoginModelUser(loginModelUser);
+
+            BikeBuyer bikeBuyerUser = bikeBuyerService.findBuyerByEmail(email);
+            BikeSeller bikeSellerUser = bikeSellerService.findSellerByEmail(email);
+
+            if (bikeBuyerUser != null) {
+                bikeBuyerUser.setPassword(newPassword);
+                bikeBuyerService.savePasswordOfBuyer(bikeBuyerUser);
+                response.put("status", "success");
+                response.put("message", "Password reset successfully for BikeBuyer");
+                response.put("email", email);
+                response.put("password", newPassword);
+                return response;
+            } else if (bikeSellerUser != null) {
+                bikeSellerUser.setPassword(newPassword);
+                bikeSellerService.savePasswordOfSeller(bikeSellerUser);
+                response.put("status", "success");
+                response.put("message", "Password reset successfully for BikeSeller");
+                response.put("email", email);
+                response.put("password", newPassword);
+                return response;
+            } else {
+                response.put("status", "error");
+                response.put("message", "Associated user not found");
+                return response;
+            }
         }
+
+        // If OTP or email does not match
+        response.put("status", "error");
+        response.put("message", "Invalid OTP or email");
         return response;
     }
+
 
       
 }

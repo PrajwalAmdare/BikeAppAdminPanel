@@ -48,4 +48,14 @@ public class BikeSellerService {
 		return bikeSellerRepo.countById();
 	}
 
+	public BikeSeller findSellerByEmail(String email) {
+		// TODO Auto-generated method stub
+		return bikeSellerRepo.findByemail(email);
+	}
+
+	public void savePasswordOfSeller(BikeSeller bikeSellerUser) {
+		// TODO Auto-generated method stub
+		bikeSellerRepo.save(bikeSellerUser);
+	}
+
 }

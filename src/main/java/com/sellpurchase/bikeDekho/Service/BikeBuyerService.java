@@ -49,10 +49,7 @@ public class BikeBuyerService {
 		return bikeBuyerRepo.findByemail(email);
 	}
 
-	public void saveOtpForBuyer(BikeBuyer user, String otp) {
-		user.setOtp(otp);
-        bikeBuyerRepo.save(user);
-	}
+
 
 	public void updateBuyerPassword(BikeBuyer user) {
 		// TODO Auto-generated method stub

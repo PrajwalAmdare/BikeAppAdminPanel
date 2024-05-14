@@ -13,6 +13,7 @@ public class LoginModel {
 	private int id;
 	private String email;
 	private String password;
+	private String otp;
 	public int getId() {
 		return id;
 	}
@@ -30,6 +31,12 @@ public class LoginModel {
 	}
 	public void setPassword(String password) {
 		this.password = password;
+	}
+	public String getOtp() {
+		return otp;
+	}
+	public void setOtp(String otp) {
+		this.otp = otp;
 	}
 	
 	

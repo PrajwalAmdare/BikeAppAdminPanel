@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
@@ -26,35 +27,30 @@ public class BikeBuyerController {
 	LoginService loginService;
 	
 	@PostMapping("/buyerRegister")
-    public ResponseEntity<?> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
-        if (bikeBuyer == null) {
-            
-            return ResponseEntity.badRequest().body("Buyer registration failed: Invalid request body.");
-        }
+	public ResponseEntity<ApiResponse<BikeBuyer>> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
+	    ApiResponse<BikeBuyer> response;
+	    if (bikeBuyer == null) {
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Invalid request body.", null);
+	        return ResponseEntity.badRequest().body(response);
+	    }
 
-        String email = bikeBuyer.getEmail();
-        String password = bikeBuyer.getPassword();
-        LoginModel login = new LoginModel();
-        login.setEmail(email);
-        login.setPassword(password);
+	    String email = bikeBuyer.getEmail();
+	    String password = bikeBuyer.getPassword();
+	    LoginModel login = new LoginModel();
+	    login.setEmail(email);
+	    login.setPassword(password);
 
-        try {
-            this.loginService.addBuyerLogin(login);
-            this.bikeBuyerService.buyerRegister(bikeBuyer);
-            
-           
-            bikeBuyer.setMessage("Buyer Registered Successfully !!!");
-            bikeBuyer.setStatus(HttpStatus.OK);
-            
-            return ResponseEntity.ok(bikeBuyer);
-        } catch (Exception e) {
-            
-            bikeBuyer.setMessage("Buyer registration failed.");
-            bikeBuyer.setStatus(HttpStatus.INTERNAL_SERVER_ERROR);
-            
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(bikeBuyer);
-        }
-    }
+	    try {
+	        this.loginService.addBuyerLogin(login);
+	        this.bikeBuyerService.buyerRegister(bikeBuyer);
+	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", bikeBuyer);
+	        return ResponseEntity.ok(response);
+	    } catch (Exception e) {
+	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Buyer registration failed.", bikeBuyer);
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+	    }
+	}
+
 	
 	@GetMapping("/findAllBuyersData")
 	public List<BikeBuyer> getAllBuyer(BikeBuyer bikeBuyer) {
