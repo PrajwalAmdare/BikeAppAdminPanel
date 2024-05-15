@@ -38,71 +38,36 @@ public class LoginController {
 	@Autowired
 	EmailService emailService;
 	
-    @PostMapping("/loginAction")
-    public ResponseEntity<LoginResponse> checkLogin(@RequestBody LoginModel login, HttpServletRequest req, HttpServletResponse res) throws IOException {
+	@PostMapping("/loginAction")
+	public ResponseEntity<Map<String, Object>> checkLogin(@RequestBody LoginModel login, HttpServletRequest req, HttpServletResponse res) throws IOException {
 
-        String email = login.getEmail();
-        String password = login.getPassword();
+	    String email = login.getEmail();
+	    String password = login.getPassword();
 
-        LoginModel loginResult = loginService.findByEmail(email);
+	    LoginModel loginResult = loginService.findByEmail(email);
 
-        if (loginResult == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new LoginResponse("fail", "Email not found", email, null));
-        } else {
-            if (loginResult.getPassword().equals(password)) {
-                return ResponseEntity.ok().body(new LoginResponse("success", "Login Successful", email, password));
-            } else {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new LoginResponse("fail", "Incorrect password", email, null));
-            }
-        }
-    }
+	    if (loginResult == null) {
+	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", "Email not found", email, null, null));
+	    } else {
+	        if (loginResult.getPassword().equals(password)) {
+	            int id = loginResult.getId();
+	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", email, password, id));
+	        } else {
+	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", email, null, null));
+	        }
+	    }
+	}
 
-    
-    public static class LoginResponse {
-        private String status;
-        private String message;
-        private String email;
-        private String password;
+	private Map<String, Object> createResponse(String status, String message, String email, String password, Integer id) {
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("status", status);
+	    response.put("message", message);
+	    response.put("email", email);
+	    response.put("password", password);
+	    response.put("id", id);
+	    return response;
+	}
 
-        public LoginResponse(String status, String message, String email, String password) {
-            this.setStatus(status);
-            this.message = message;
-            this.email = email;
-            this.password = password;
-        }
-
-		public String getStatus() {
-			return status;
-		}
-
-		public void setStatus(String status) {
-			this.status = status;
-		}
-
-		public String getMessage() {
-			return message;
-		}
-
-		public void setMessage(String message) {
-			this.message = message;
-		}
-
-		public String getEmail() {
-			return email;
-		}
-
-		public void setEmail(String email) {
-			this.email = email;
-		}
-
-		public String getPassword() {
-			return password;
-		}
-
-		public void setPassword(String password) {
-			this.password = password;
-		}
-      }
 
     // forgot password
     
