@@ -60,8 +60,16 @@ public class BikeSellerController {
 	    @RequestParam(name = "bike4image", required = false) MultipartFile bike4image,
 	    Model model
 	    ) throws IOException {
+		
+		
 	    ApiResponse<BikeSeller> response;
 	    LoginModel loginModel = new LoginModel();
+	    
+	    // Check if the email already exists in BikeBuyer service
+	    if (bikeSellerService.findSellerByEmail(email) != null) {
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.", null);
+	        return ResponseEntity.badRequest().body(response);
+	    }
 
 	    if (id.isPresent() && id.get() > 0) {
 	        try {

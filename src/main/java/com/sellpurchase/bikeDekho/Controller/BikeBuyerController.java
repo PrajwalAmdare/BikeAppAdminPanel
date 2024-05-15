@@ -36,6 +36,13 @@ public class BikeBuyerController {
 
 	    String email = bikeBuyer.getEmail();
 	    String password = bikeBuyer.getPassword();
+	    
+	    // Check if the email already exists in BikeBuyer service
+	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.", null);
+	        return ResponseEntity.badRequest().body(response);
+	    }
+
 	    LoginModel login = new LoginModel();
 	    login.setEmail(email);
 	    login.setPassword(password);
