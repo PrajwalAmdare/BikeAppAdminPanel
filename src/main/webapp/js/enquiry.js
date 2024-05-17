@@ -36,13 +36,7 @@ $(document).ready(function() {
                             <td>${value.price}</td>
                             <td>${value.phoneNo}</td>
                             <td>
-                                <a href="#" class="view-details" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                    data-bike1imagePreview="${bike1imagePreview}" data-bike2imagePreview="${bike2imagePreview}" data-bike3imagePreview="${bike3imagePreview}" data-bike4imagePreview="${bike4imagePreview}"
-                                     data-insurance="${value.insurance}" data-veriant="${value.veriant}"
-                                    data-year="${value.year}" data-brand="${value.brand}" data-price="${value.price}"
-                                    data-models="${value.models}"  data-vehicleno="${value.vehicalNo}" data-kms="${value.drivenKms}"
-                                    data-colour="${value.colour}" data-sellername="${value.sellername}"
-                                    data-phonenumber="${value.phoneNo}" data-email="${value.email}" data-location="${value.location}">
+                                <a href="getViewOfBikeEnquiry?id=${value.id}">
                                     <i class="fas fa-eye" type="button" style="padding-right: 10px;"></i>
                                 </a>
                             </td>
@@ -60,7 +54,7 @@ $(document).ready(function() {
 	}
 	populateEnquiryDetails();
 
-	$(document).on("click", ".view-details", function() {
+/*	$(document).on("click", ".view-details", function() {
 		$("#bike1imagePreview").attr("src", $(this).data("bike1imagePreview"));
 		$("#veriant").text($(this).data("veriant"));
 		$("#insurance").text($(this).data("insurance"));
@@ -75,7 +69,7 @@ $(document).ready(function() {
 		$("#phoneNo").text($(this).data("phonenumber"));
 		$("#email").text($(this).data("email"));
 		$("#location").text($(this).data("location"));
-	});
+	});*/
 });
 
 function searchByColumn(columnIndex, inputId) {
@@ -96,6 +90,13 @@ function searchByColumn(columnIndex, inputId) {
         }
     }
 }
+
+
+
+
+
+
+
 
 
 /*function filterTable() {

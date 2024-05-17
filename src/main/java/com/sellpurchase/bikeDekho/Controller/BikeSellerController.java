@@ -256,6 +256,38 @@ public class BikeSellerController {
 		});
 		return data1;
 	}
-
+     
+	 @GetMapping("/getBikeEnquiryDetailsById")
+     @ResponseBody
+		public List<BikeSeller> getBikeEnquiryDetailsById(@RequestParam("id") Long id){
+			List<BikeSeller> data = bikeSellerService.findBickSellerDataByIdAPI(id);
+			data.forEach(s -> {
+				byte[] Bike1imageData = s.getBike1image();
+				if (Bike1imageData != null) {
+					String encodePhoto = Base64.getEncoder().encodeToString(Bike1imageData);
+					s.setBike1imagePreview(encodePhoto);
+				}
+				
+				byte[] Bike2imageData = s.getBike2image();
+				if (Bike2imageData != null) {
+					String encodePhoto = Base64.getEncoder().encodeToString(Bike2imageData);
+					s.setBike2imagePreview(encodePhoto);
+				}
+				
+				byte[] Bike3imageData = s.getBike3image();
+				if (Bike3imageData != null) {
+					String encodePhoto = Base64.getEncoder().encodeToString(Bike3imageData);
+					s.setBike3imagePreview(encodePhoto);
+				}
+				
+				byte[] Bike4imageData = s.getBike4image();
+				if (Bike4imageData != null) {
+					String encodePhoto = Base64.getEncoder().encodeToString(Bike4imageData);
+					s.setBike4imagePreview(encodePhoto);
+				}
+				
+			});
+			return data;
+		}
 
 }
