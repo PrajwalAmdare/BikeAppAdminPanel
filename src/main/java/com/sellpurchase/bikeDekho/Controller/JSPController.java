@@ -75,4 +75,8 @@ public class JSPController {
 	    return "loancalculator";
 	}
 
+	@GetMapping("/getViewOfBikeEnquiry")
+	public String getViewOfBikeEnquiry() {
+		return "getViewOfBikeEnquiry";
+	}
 }

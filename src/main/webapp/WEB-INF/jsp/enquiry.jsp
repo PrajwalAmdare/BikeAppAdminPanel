@@ -106,7 +106,7 @@
 							</thead>
 							<tbody class='tablebody' id="tableBodySeller">
 
-
+<!-- 
 								<div class="modal fade" id="staticBackdrop"
 									data-bs-backdrop="static" data-bs-keyboard="false"
 									tabindex="-1" aria-labelledby="staticBackdropLabel"
@@ -116,7 +116,7 @@
 											<div class="modal-header">
 												<h1 class="modal-title fs-5" id="staticBackdropLabel">Bike
 													Details</h1>
-												<!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+												<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 											</div>
 											<div class="container2" style="grid-gap: 30px;">
 												<div style="margin-top: 20px;">
@@ -163,7 +163,7 @@
 													</div>
 
 													<div style="margin-top: 30px; margin-left: 25px;">
-														<!--<div
+														<div
 															style="border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Engine No</h6>
 															<label style="margin-right: 10px;" id="engineNo" name=""></label>
@@ -177,7 +177,7 @@
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Registration State</h6>
 															<label style="margin-right: 10px;" id="regState" name=""></label>
-														</div> -->
+														</div>
 														<div
 															style="margin-top: 10px; border-bottom: 1px solid #a3a4a6; display: flex; justify-content: space-between;">
 															<h6 style="margin-left: 10px;">Vehicle No</h6>
@@ -254,7 +254,7 @@
 											</div>
 										</div>
 									</div>
-								</div>
+								</div> -->
 							</tbody>
 						</table>
 					</div>
