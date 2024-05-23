@@ -1,7 +1,6 @@
 package com.sellpurchase.bikeDekho.Entities;
 
 
-import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -17,7 +16,7 @@ public class BikeSeller {
 	private String sellername;
 	private String brand;
 	private String year;
-	private String models; 
+	private String models;
     private String veriant;
     private String drivenKms;
     private String location;
@@ -29,174 +28,147 @@ public class BikeSeller {
 	private String insurance;
 	private String password;
 	private String otp;
-    
-    @Column(length = 1000000) 
-	private byte[] bike1image;
-	@javax.persistence.Transient
-	private String bike1imagePreview;
-	
-	@Column(length = 1000000) 
-	private byte[] bike2image;
-	@javax.persistence.Transient
-	private String bike2imagePreview;
-	
-	@Column(length = 1000000) 
-	private byte[] bike3image;
-	@javax.persistence.Transient
-	private String bike3imagePreview;
-	
-	@Column(length = 1000000) 
-	private byte[] bike4image;
-	@javax.persistence.Transient
-	private String bike4imagePreview;
-    
-	 public Long getId() {
-			return id;
-		}
-		public void setId(Long id) {
-			this.id = id;
-		}
-		public String getSellername() {
-			return sellername;
-		}
-		public void setSellername(String sellername) {
-			this.sellername = sellername;
-		}
-		public String getBrand() {
-			return brand;
-		}
-		public void setBrand(String brand) {
-			this.brand = brand;
-		}
-		public String getYear() {
-			return year;
-		}
-		public void setYear(String year) {
-			this.year = year;
-		}
-		public String getModels() {
-			return models;
-		}
-		public void setModels(String models) {
-			this.models = models;
-		}
-		public String getVeriant() {
-			return veriant;
-		}
-		public void setVeriant(String veriant) {
-			this.veriant = veriant;
-		}
-	
-		public String getDrivenKms() {
-			return drivenKms;
-		}
-		public void setDrivenKms(String drivenKms) {
-			this.drivenKms = drivenKms;
-		}
-		public String getLocation() {
-			return location;
-		}
-		public void setLocation(String location) {
-			this.location = location;
-		}
-		public String getPhoneNo() {
-			return phoneNo;
-		}
-		public void setPhoneNo(String phoneNo) {
-			this.phoneNo = phoneNo;
-		}
-		public String getVehicalNo() {
-			return vehicalNo;
-		}
-		public void setVehicalNo(String vehicalNo) {
-			this.vehicalNo = vehicalNo;
-		}
-		public String getPrice() {
-			return price;
-		}
-		public void setPrice(String price) {
-			this.price = price;
-		}
-		public String getColour() {
-			return colour;
-		}
-		public void setColour(String colour) {
-			this.colour = colour;
-		}
-	
-		public String getEmail() {
-			return email;
-		}
-		public void setEmail(String email) {
-			this.email = email;
-		}
 
-		public byte[] getBike1image() {
-			return bike1image;
-		}
-		public void setBike1image(byte[] bike1image) {
-			this.bike1image = bike1image;
-		}
-		public String getBike1imagePreview() {
-			return bike1imagePreview;
-		}
-		public void setBike1imagePreview(String bike1imagePreview) {
-			this.bike1imagePreview = bike1imagePreview;
-		}
-		public byte[] getBike2image() {
-			return bike2image;
-		}
-		public void setBike2image(byte[] bike2image) {
-			this.bike2image = bike2image;
-		}
-		public String getBike2imagePreview() {
-			return bike2imagePreview;
-		}
-		public void setBike2imagePreview(String bike2imagePreview) {
-			this.bike2imagePreview = bike2imagePreview;
-		}
-		public byte[] getBike3image() {
-			return bike3image;
-		}
-		public void setBike3image(byte[] bike3image) {
-			this.bike3image = bike3image;
-		}
-		public String getBike3imagePreview() {
-			return bike3imagePreview;
-		}
-		public void setBike3imagePreview(String bike3imagePreview) {
-			this.bike3imagePreview = bike3imagePreview;
-		}
-		public byte[] getBike4image() {
-			return bike4image;
-		}
-		public void setBike4image(byte[] bike4image) {
-			this.bike4image = bike4image;
-		}
-		public String getBike4imagePreview() {
-			return bike4imagePreview;
-		}
-		public void setBike4imagePreview(String bike4imagePreview) {
-			this.bike4imagePreview = bike4imagePreview;
-		}
-		public String getInsurance() {
-			return insurance;
-		}
-		public void setInsurance(String insurance) {
-			this.insurance = insurance;
-		}
-		public String getPassword() {
-			return password;
-		}
-		public void setPassword(String password) {
-			this.password = password;
-		}
-		public String getOtp() {
-			return otp;
-		}
-		public void setOtp(String otp) {
-			this.otp = otp;
-		}
-		
-		
+	
+	private String bike1imageName;
+	
+
+	
+	private String bike2imageName;
+	
+
+	
+	private String bike3imageName;
+	
+
+	
+	private String bike4imageName;
+	
+	
+	public Long getId() {
+		return id;
+	}
+	public void setId(Long id) {
+		this.id = id;
+	}
+	public String getSellername() {
+		return sellername;
+	}
+	public void setSellername(String sellername) {
+		this.sellername = sellername;
+	}
+	public String getBrand() {
+		return brand;
+	}
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+	public String getYear() {
+		return year;
+	}
+	public void setYear(String year) {
+		this.year = year;
+	}
+	public String getModels() {
+		return models;
+	}
+	public void setModels(String models) {
+		this.models = models;
+	}
+	public String getVeriant() {
+		return veriant;
+	}
+	public void setVeriant(String veriant) {
+		this.veriant = veriant;
+	}
+	public String getDrivenKms() {
+		return drivenKms;
+	}
+	public void setDrivenKms(String drivenKms) {
+		this.drivenKms = drivenKms;
+	}
+	public String getLocation() {
+		return location;
+	}
+	public void setLocation(String location) {
+		this.location = location;
+	}
+	public String getPhoneNo() {
+		return phoneNo;
+	}
+	public void setPhoneNo(String phoneNo) {
+		this.phoneNo = phoneNo;
+	}
+	public String getVehicalNo() {
+		return vehicalNo;
+	}
+	public void setVehicalNo(String vehicalNo) {
+		this.vehicalNo = vehicalNo;
+	}
+	public String getPrice() {
+		return price;
+	}
+	public void setPrice(String price) {
+		this.price = price;
+	}
+	public String getColour() {
+		return colour;
+	}
+	public void setColour(String colour) {
+		this.colour = colour;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getInsurance() {
+		return insurance;
+	}
+	public void setInsurance(String insurance) {
+		this.insurance = insurance;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	public String getOtp() {
+		return otp;
+	}
+	public void setOtp(String otp) {
+		this.otp = otp;
+	}
+	
+	public String getBike1imageName() {
+		return bike1imageName;
+	}
+	public void setBike1imageName(String bike1imageName) {
+		this.bike1imageName = bike1imageName;
+	}
+	
+	public String getBike2imageName() {
+		return bike2imageName;
+	}
+	public void setBike2imageName(String bike2imageName) {
+		this.bike2imageName = bike2imageName;
+	}
+
+	
+	public String getBike3imageName() {
+		return bike3imageName;
+	}
+	public void setBike3imageName(String bike3imageName) {
+		this.bike3imageName = bike3imageName;
+	}
+	public String getBike4imageName() {
+		return bike4imageName;
+	}
+	public void setBike4imageName(String bike4imageName) {
+		this.bike4imageName = bike4imageName;
+	}
+	
+	
 }
