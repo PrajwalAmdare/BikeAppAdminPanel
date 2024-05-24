@@ -310,6 +310,56 @@ body {
 									</select>
 							</div>
 							
+							 <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									Fuel</label> <select id="fuel" name="fuel"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="Petrol">Petrol</option>
+									<option value="Electric">Electric</option>
+									</select>
+							</div>
+							
+							 <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									No.Of Owner</label> <select id="noOfOwner" name="noOfOwner"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="1st Ownership">1st Ownership</option>
+									<option value="2nd Ownership">2nd Ownership</option>
+									<option value="3rd Ownership">3rd Ownership</option>
+									</select>
+									
+							</div>
+							
+							<div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">Enter
+									RTO</label> <input id="rto" name="rto" type="text"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+							</div>
+							
+							 <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									State</label> <select id="state" name="state"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="">Select State</option>
+									
+									</select>
+									
+							</div>
+							 <div style="display: flex; flex-direction: column;">
+								<label style="font-size: 13px; margin-bottom: 7px">
+									District</label> <select id="district" name="district"
+									required="required"
+									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
+									<option value="">Select District</option>
+									
+									</select>
+									
+							</div>
+							
 						</div>
 						<div class="cont3">
 							<div style="margin-top: 50px; height: 100%;">

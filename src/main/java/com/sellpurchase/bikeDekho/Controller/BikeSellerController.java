@@ -3,7 +3,7 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.Base64;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -21,9 +21,13 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
+import com.sellpurchase.bikeDekho.Entities.stateDistrictMaster;
+import com.sellpurchase.bikeDekho.Repo.StateDistrictMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
+
 
 @RestController
 public class BikeSellerController {
@@ -34,6 +38,10 @@ public class BikeSellerController {
 	
 	@Autowired
 	LoginService loginService;
+	
+	@Autowired
+	StateDistrictMasterRepo stateDistrictMasterRepo;
+	
 	
 	
 	// SAVE OR UPDATE seller DATA
@@ -54,6 +62,11 @@ public class BikeSellerController {
 	    @RequestParam(name = "email", required = false) String email,
 	    @RequestParam(name = "insurance", required = false) String insurance,
 	    @RequestParam(name = "password", required = false) String password,
+	    @RequestParam(name = "fuel", required = false) String fuel,
+	    @RequestParam(name = "noOfOwner", required = false) String noOfOwner,
+	    @RequestParam(name = "rto", required = false) String rto,
+	    @RequestParam(name = "state", required = false) String state,
+	    @RequestParam(name = "district", required = false) String district,
 	    @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
 	    @RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
 	    @RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
@@ -81,7 +94,7 @@ public class BikeSellerController {
 	        bikeSeller = new BikeSeller();
 	    }
 
-	    setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo, price, colour, email, insurance, password);
+	    setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo, price, colour, email, insurance, password,fuel,noOfOwner,rto,state,district);
 	    setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
 
 	    // Update LoginModel
@@ -129,7 +142,8 @@ public class BikeSellerController {
 	    }
 	}
 
-	private void setBikeDetails(BikeSeller bikeSeller, String sellername, String brand, String year, String models, String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price, String colour, String email, String insurance, String password) {
+	private void setBikeDetails(BikeSeller bikeSeller, String sellername, String brand, String year, String models, String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price, String colour, String email, String insurance, String password,
+			String fuel,String noOfOwner,String rto,String state,String district) {
 	    bikeSeller.setSellername(sellername);
 	    bikeSeller.setBrand(brand);
 	    bikeSeller.setYear(year);
@@ -144,6 +158,11 @@ public class BikeSellerController {
 	    bikeSeller.setEmail(email);
 	    bikeSeller.setPassword(password);
 	    bikeSeller.setInsurance(insurance);
+	    bikeSeller.setFuel(fuel);
+	    bikeSeller.setNoOfOwner(noOfOwner);
+	    bikeSeller.setRto(rto);
+	    bikeSeller.setState(state);
+	    bikeSeller.setDistrict(district);
 	}
 
 	private String saveFile(MultipartFile image) {
@@ -211,5 +230,18 @@ public class BikeSellerController {
 		return data;
 	}
 	 
+	@GetMapping("/getStates")
+	@ResponseBody
+	public List<stateDistrictMaster> getStates(){
+		return stateDistrictMasterRepo.findAll();
+	}
+	
+	
+	@GetMapping("/getDistrictByState")
+	@ResponseBody
+	public List<stateDistrictMaster> getDistrictByState(@RequestBody stateDistrictMaster stateDistrict){
+		return stateDistrictMasterRepo.findBystate(stateDistrict.getState());
+	}
+	
 
 }

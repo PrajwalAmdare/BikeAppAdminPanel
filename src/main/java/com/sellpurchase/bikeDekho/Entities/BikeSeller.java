@@ -28,22 +28,16 @@ public class BikeSeller {
 	private String insurance;
 	private String password;
 	private String otp;
-
-	
-	private String bike1imageName;
-	
-
-	
+    private String bike1imageName;
 	private String bike2imageName;
-	
-
-	
 	private String bike3imageName;
-	
-
-	
 	private String bike4imageName;
 	
+	private String fuel;
+	private String noOfOwner;
+	private String rto;
+	private String state;
+	private String district;
 	
 	public Long getId() {
 		return id;
@@ -51,7 +45,7 @@ public class BikeSeller {
 	public void setId(Long id) {
 		this.id = id;
 	}
-	public String getSellername() {
+	public String getSellername() { 
 		return sellername;
 	}
 	public void setSellername(String sellername) {
@@ -168,6 +162,36 @@ public class BikeSeller {
 	}
 	public void setBike4imageName(String bike4imageName) {
 		this.bike4imageName = bike4imageName;
+	}
+	public String getFuel() {
+		return fuel;
+	}
+	public void setFuel(String fuel) {
+		this.fuel = fuel;
+	}
+	public String getNoOfOwner() {
+		return noOfOwner;
+	}
+	public void setNoOfOwner(String noOfOwner) {
+		this.noOfOwner = noOfOwner;
+	}
+	public String getRto() {
+		return rto;
+	}
+	public void setRto(String rto) {
+		this.rto = rto;
+	}
+	public String getState() {
+		return state;
+	}
+	public void setState(String state) {
+		this.state = state;
+	}
+	public String getDistrict() {
+		return district;
+	}
+	public void setDistrict(String district) {
+		this.district = district;
 	}
 	
 	
