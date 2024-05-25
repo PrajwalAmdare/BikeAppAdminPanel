@@ -1,11 +1,14 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
 import java.util.List;
 import java.util.Optional;
+
+import javax.servlet.ServletContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -46,6 +49,8 @@ public class BikeSellerController {
     @Autowired
     DistrictsMasterRepo districtsMasterRepo;
 
+    @Autowired
+    ServletContext servletContext;
 	
 	
 	
@@ -170,10 +175,20 @@ public class BikeSellerController {
 	    bikeSeller.setDistrict(district);
 	}
 
+	/*
+	 * private String saveFile(MultipartFile image) { String uploadDirectory =
+	 * "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\"; String
+	 * originalFileName = image.getOriginalFilename(); String filePath =
+	 * uploadDirectory + originalFileName;
+	 * 
+	 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
+	 * outputStream.write(image.getBytes()); return originalFileName; } catch
+	 * (IOException e) { e.printStackTrace(); return null; }
+	 */
 	private String saveFile(MultipartFile image) {
-		String uploadDirectory = "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\";
+	    String uploadDirectory = servletContext.getRealPath("/uploads/"); // Get the real path of the project's uploads directory
 	    String originalFileName = image.getOriginalFilename();
-	    String filePath = uploadDirectory + originalFileName;
+	    String filePath = uploadDirectory + File.separator + originalFileName;
 
 	    try (OutputStream outputStream = new FileOutputStream(filePath)) {
 	        outputStream.write(image.getBytes());
@@ -183,6 +198,8 @@ public class BikeSellerController {
 	        return null;
 	    }
 	}
+
+	
 	
 	
 
