@@ -21,10 +21,11 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.BikeSeller;
-
+import com.sellpurchase.bikeDekho.Entities.Districts;
+import com.sellpurchase.bikeDekho.Entities.IndianStates;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
-import com.sellpurchase.bikeDekho.Entities.stateDistrictMaster;
-import com.sellpurchase.bikeDekho.Repo.StateDistrictMasterRepo;
+import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
+import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
@@ -39,8 +40,12 @@ public class BikeSellerController {
 	@Autowired
 	LoginService loginService;
 	
-	@Autowired
-	StateDistrictMasterRepo stateDistrictMasterRepo;
+    @Autowired
+    StateMasterRepo stateMasterRepo;
+    
+    @Autowired
+    DistrictsMasterRepo districtsMasterRepo;
+
 	
 	
 	
@@ -230,18 +235,18 @@ public class BikeSellerController {
 		return data;
 	}
 	 
-	@GetMapping("/getStates")
+	
+	@GetMapping("/getAllState")
 	@ResponseBody
-	public List<stateDistrictMaster> getStates(){
-		return stateDistrictMasterRepo.findAll();
+	public List<IndianStates> getAllState(){
+		List<IndianStates> data = stateMasterRepo.findAll();
+		return data;
 	}
-	
-	
-	@GetMapping("/getDistrictByState")
-	@ResponseBody
-	public List<stateDistrictMaster> getDistrictByState(@RequestBody stateDistrictMaster stateDistrict){
-		return stateDistrictMasterRepo.findBystate(stateDistrict.getState());
-	}
-	
 
+	@GetMapping("/getAllDistrictsByStateId")
+	@ResponseBody
+	public List<Districts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId){
+		List<Districts> data = districtsMasterRepo.findBystateId(stateId);
+		return data;
+	}
 }
