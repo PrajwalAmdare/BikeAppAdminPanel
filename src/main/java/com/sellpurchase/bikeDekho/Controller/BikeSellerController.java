@@ -11,6 +11,7 @@ import java.util.Optional;
 import javax.servlet.ServletContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
@@ -36,6 +37,8 @@ import com.sellpurchase.bikeDekho.Service.LoginService;
 @RestController
 public class BikeSellerController {
 
+	@Value("${upload.directory}")
+    private String uploadDirectory;
 	
 	@Autowired
 	BikeSellerService bikeSellerService;
@@ -175,9 +178,22 @@ public class BikeSellerController {
 	    bikeSeller.setDistrict(district);
 	}
 
+	 private String saveFile(MultipartFile image) {
+	        String originalFileName = image.getOriginalFilename();
+	        String filePath = uploadDirectory + "/" + originalFileName;
+
+	        try (OutputStream outputStream = new FileOutputStream(filePath)) {
+	            outputStream.write(image.getBytes());
+	            return originalFileName;
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	            return null;
+	        }
+	
 	/*
-	 * private String saveFile(MultipartFile image) { String uploadDirectory =
+	 * private String saveFile(MultipartFile image) { //String uploadDirectory =
 	 * "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\"; String
+	 * uploadDirectory = "/usr/local/tomcat9/webapps/BikeApp/uploads"; String
 	 * originalFileName = image.getOriginalFilename(); String filePath =
 	 * uploadDirectory + originalFileName;
 	 * 
@@ -185,32 +201,24 @@ public class BikeSellerController {
 	 * outputStream.write(image.getBytes()); return originalFileName; } catch
 	 * (IOException e) { e.printStackTrace(); return null; }
 	 */
-	private String saveFile(MultipartFile image) {
-	    String uploadDirectory = servletContext.getRealPath("/uploads/"); // Get the real path of the project's uploads directory
-	    String originalFileName = image.getOriginalFilename();
-	    String filePath = uploadDirectory + File.separator + originalFileName;
-
-	    try (OutputStream outputStream = new FileOutputStream(filePath)) {
-	        outputStream.write(image.getBytes());
-	        return originalFileName;
-	    } catch (IOException e) {
-	        e.printStackTrace();
-	        return null;
-	    }
+	
+	/*
+	 * private String saveFile(MultipartFile image) { String uploadDirectory =
+	 * servletContext.getRealPath("/uploads/"); // Get the real path of the
+	 * project's uploads directory String originalFileName =
+	 * image.getOriginalFilename(); String filePath = uploadDirectory +
+	 * File.separator + originalFileName;
+	 * 
+	 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
+	 * outputStream.write(image.getBytes()); return originalFileName; } catch
+	 * (IOException e) { e.printStackTrace(); return null; }
+	 */
 	}
-
-	
-	
-	
 
 	// GET ALL seller DATA
 	
-	
-
-	
 	@GetMapping("/getAllBickSellerData")
-
-	@ResponseBody
+    @ResponseBody
 	public List<BikeSeller> getAllBickSellerData(BikeSeller bikeSeller) {
 		List<BikeSeller> data = bikeSellerService.getAllBickSellerData();
 		
@@ -220,8 +228,7 @@ public class BikeSellerController {
 	// delete seller By ID
 
 	@PostMapping("/deleteBickSellerDataById")
-
-	@ResponseBody
+    @ResponseBody
 	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody BikeSeller bikeSeller) {
 		int i = bikeSellerService.deleteById(bikeSeller.getId());
 		if (i > 0) {
@@ -233,8 +240,7 @@ public class BikeSellerController {
 	// FIND Seller DATA BY ID
 
 	@PostMapping("/findBickSellerDataByIdAPI")
-
-	@ResponseBody
+    @ResponseBody
 	public List<BikeSeller> findBickSellerDataByIdAPI(@RequestBody BikeSeller bikeSeller) {
 		System.out.println("id: " + bikeSeller.getId());
 		List<BikeSeller> data1 = bikeSellerService.findBickSellerDataByIdAPI(bikeSeller.getId());
@@ -244,8 +250,7 @@ public class BikeSellerController {
 	}
 
 	@GetMapping("/getBikeEnquiryDetailsById")
-
-	@ResponseBody
+    @ResponseBody
 	public List<BikeSeller> getBikeEnquiryDetailsById(@RequestParam("id") Long id) {
 		List<BikeSeller> data = bikeSellerService.findBickSellerDataByIdAPI(id);
 		
