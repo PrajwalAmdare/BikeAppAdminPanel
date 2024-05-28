@@ -18,16 +18,16 @@ $(document).ready(function() {
 			success: function(data) {
 				var j = 1;
 				const tableData1 = data.map(function(value) {
-					const bike1imagePreview = value.bike1imagePreview ? `data:image/jpg;base64,${value.bike1imagePreview}` : '';
-					const bike2imagePreview = value.bike2imagePreview ? `data:image/jpg;base64,${value.bike2imagePreview}` : '';
-					const bike3imagePreview = value.bike3imagePreview ? `data:image/jpg;base64,${value.bike3imagePreview}` : '';
-					const bike4imagePreview = value.bike4imagePreview ? `data:image/jpg;base64,${value.bike4imagePreview}` : '';
+					const bike1imageUrl = value.bike1imageName ? `/uploads/${value.bike1imageName}` : '';
+					const bike2imageUrl = value.bike2imageName ? `/uploads/${value.bike2imageName}` : '';
+					const bike3imageUrl = value.bike3imageName ? `/uploads/${value.bike3imageName}` : '';
+					const bike4imageUrl = value.bike4imageName ? `/uploads/${value.bike4imageName}` : '';
 					return (
 						`<tr style="text-align: center">
                             <td>${j++}</td>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-                                    <img src="${bike2imagePreview}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                    <img src="${bike2imageUrl}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                                     <label>${value.brand} ${value.models}</label>
                                 </div>
                             </td>
@@ -53,24 +53,8 @@ $(document).ready(function() {
 		});
 	}
 	populateEnquiryDetails();
-
-/*	$(document).on("click", ".view-details", function() {
-		$("#bike1imagePreview").attr("src", $(this).data("bike1imagePreview"));
-		$("#veriant").text($(this).data("veriant"));
-		$("#insurance").text($(this).data("insurance"));
-		$("#vehicalNo").text($(this).data("vehicleno"));
-		$("#drivenKms").text($(this).data("kms"));
-		$("#brand").text($(this).data("brand"));
-		$("#models").text($(this).data("models"));
-		$("#price").text($(this).data("price"));
-		$("#colour").text($(this).data("colour"));
-		$("#year").text($(this).data("year"));
-		$("#sellername").text($(this).data("sellername"));
-		$("#phoneNo").text($(this).data("phonenumber"));
-		$("#email").text($(this).data("email"));
-		$("#location").text($(this).data("location"));
-	});*/
 });
+
 
 function searchByColumn(columnIndex, inputId) {
     var input = document.getElementById(inputId);
