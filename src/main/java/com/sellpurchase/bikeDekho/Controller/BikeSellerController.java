@@ -33,202 +33,213 @@ import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
-
 @RestController
 public class BikeSellerController {
 
 	@Value("${upload.directory}")
-    private String uploadDirectory;
-	
+	private String uploadDirectory;
+
 	@Autowired
 	BikeSellerService bikeSellerService;
-	
+
 	@Autowired
 	LoginService loginService;
-	
-    @Autowired
-    StateMasterRepo stateMasterRepo;
-    
-    @Autowired
-    DistrictsMasterRepo districtsMasterRepo;
 
-    @Autowired
-    ServletContext servletContext;
-	
-	
-	
+	@Autowired
+	StateMasterRepo stateMasterRepo;
+
+	@Autowired
+	DistrictsMasterRepo districtsMasterRepo;
+
+	@Autowired
+	ServletContext servletContext;
+
 	// SAVE OR UPDATE seller DATA
 	@PostMapping("/saveORupdateBikeSeller")
 	public ResponseEntity<ApiResponse<BikeSeller>> saveORupdateBikeSeller(
-	    @RequestParam(name = "id", required = false) Optional<Long> id,
-	    @RequestParam(name = "sellername", required = false) String sellername,
-	    @RequestParam(name = "brand", required = false) String brand,
-	    @RequestParam(name = "year", required = false) String year,
-	    @RequestParam(name = "models", required = false) String models,
-	    @RequestParam(name = "veriant", required = false) String veriant,
-	    @RequestParam(name = "drivenKms", required = false) String drivenKms,
-	    @RequestParam(name = "location", required = false) String location,
-	    @RequestParam(name = "phoneNo", required = false) String phoneNo,
-	    @RequestParam(name = "vehicalNo", required = false) String vehicalNo,
-	    @RequestParam(name = "price", required = false) String price,
-	    @RequestParam(name = "colour", required = false) String colour,
-	    @RequestParam(name = "email", required = false) String email,
-	    @RequestParam(name = "insurance", required = false) String insurance,
-	    @RequestParam(name = "password", required = false) String password,
-	    @RequestParam(name = "fuel", required = false) String fuel,
-	    @RequestParam(name = "noOfOwner", required = false) String noOfOwner,
-	    @RequestParam(name = "rto", required = false) String rto,
-	    @RequestParam(name = "state", required = false) String state,
-	    @RequestParam(name = "district", required = false) String district,
-	    @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
-	    @RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
-	    @RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
-	    @RequestParam(name = "bike4image", required = false) MultipartFile bike4image,
-	    Model model
-	    ) throws IOException {
+			@RequestParam(name = "id", required = false) Optional<Long> id,
+			@RequestParam(name = "sellername", required = false) String sellername,
+			@RequestParam(name = "brand", required = false) String brand,
+			@RequestParam(name = "year", required = false) String year,
+			@RequestParam(name = "models", required = false) String models,
+			@RequestParam(name = "veriant", required = false) String veriant,
+			@RequestParam(name = "drivenKms", required = false) String drivenKms,
+			@RequestParam(name = "location", required = false) String location,
+			@RequestParam(name = "phoneNo", required = false) String phoneNo,
+			@RequestParam(name = "vehicalNo", required = false) String vehicalNo,
+			@RequestParam(name = "price", required = false) String price,
+			@RequestParam(name = "colour", required = false) String colour,
+			@RequestParam(name = "email", required = false) String email,
+			@RequestParam(name = "insurance", required = false) String insurance,
+			@RequestParam(name = "password", required = false) String password,
+			@RequestParam(name = "fuel", required = false) String fuel,
+			@RequestParam(name = "noOfOwner", required = false) String noOfOwner,
+			@RequestParam(name = "rto", required = false) String rto,
+			@RequestParam(name = "state", required = false) String state,
+			@RequestParam(name = "district", required = false) String district,
+			@RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
+			@RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
+			@RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
+			@RequestParam(name = "bike4image", required = false) MultipartFile bike4image, Model model)
+			throws IOException {
 
-	    ApiResponse<BikeSeller> response;
-	    LoginModel loginModel = new LoginModel();
-	    
-	    // Check if the email already exists in BikeBuyer service
-	    if (bikeSellerService.findSellerByEmail(email) != null) {
-	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.", null);
-	        return ResponseEntity.badRequest().body(response);
-	    }
+		ApiResponse<BikeSeller> response;
+		LoginModel loginModel = new LoginModel();
 
-	    BikeSeller bikeSeller;
-	    if (id.isPresent() && id.get() > 0) {
-	        bikeSeller = bikeSellerService.findBikeById(id.get());
-	        if (bikeSeller == null) {
-	            response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Bike not found", null);
-	            return ResponseEntity.badRequest().body(response);
-	        }
-	    } else {
-	        bikeSeller = new BikeSeller();
-	    }
+		// Check if the email already exists in BikeBuyer service
+		if (bikeSellerService.findSellerByEmail(email) != null) {
+			response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.",
+					null);
+			return ResponseEntity.badRequest().body(response);
+		}
 
-	    setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo, price, colour, email, insurance, password,fuel,noOfOwner,rto,state,district);
-	    setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
+		BikeSeller bikeSeller;
+		if (id.isPresent() && id.get() > 0) {
+			bikeSeller = bikeSellerService.findBikeById(id.get());
+			if (bikeSeller == null) {
+				response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Bike not found", null);
+				return ResponseEntity.badRequest().body(response);
+			}
+		} else {
+			bikeSeller = new BikeSeller();
+		}
 
-	    // Update LoginModel
-	    loginModel.setEmail(email);
-	    loginModel.setPassword(password);
+		setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo,
+				price, colour, email, insurance, password, fuel, noOfOwner, rto, state, district);
+		setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
 
-	    bikeSellerService.saveBikeSeller(bikeSeller);
-	    loginService.saveOrUpdateLogin(loginModel);
+		// Update LoginModel
+		loginModel.setEmail(email);
+		loginModel.setPassword(password);
 
-	    response = new ApiResponse<>(HttpStatus.OK, id.isPresent() ? "Bike data updated successfully" : "Bike Data saved successfully", bikeSeller);
-	    return ResponseEntity.status(response.getStatus()).body(response);
+		bikeSellerService.saveBikeSeller(bikeSeller);
+		loginService.saveOrUpdateLogin(loginModel);
+
+		response = new ApiResponse<>(HttpStatus.OK,
+				id.isPresent() ? "Bike data updated successfully" : "Bike Data saved successfully", bikeSeller);
+		return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
-	private void setBikeImage(BikeSeller bikeSeller, MultipartFile bike1image, MultipartFile bike2image, MultipartFile bike3image, MultipartFile bike4image) throws IOException {
-	    if (bike1image != null && !bike1image.isEmpty()) {
-	        String bike1imageName = saveFile(bike1image);
-	        if (bike1imageName != null) {
-	            bikeSeller.setBike1imageName(bike1imageName);
-	           
-	        }
-	    }
-	    
-	    if (bike2image != null && !bike2image.isEmpty()) {
-	        String bike2imageName = saveFile(bike2image);
-	        if (bike2imageName != null) {
-	            bikeSeller.setBike2imageName(bike2imageName);
-	           
-	        }
-	    }
-	    
-	    if (bike3image != null && !bike3image.isEmpty()) {
-	        String bike3imageName = saveFile(bike3image);
-	        if (bike3imageName != null) {
-	            bikeSeller.setBike3imageName(bike3imageName);
-	            
-	        }
-	    }
-	    
-	    if (bike4image != null && !bike4image.isEmpty()) {
-	        String bike4imageName = saveFile(bike4image);
-	        if (bike4imageName != null) {
-	            bikeSeller.setBike4imageName(bike4imageName);
-	           
-	        }
-	    }
+	private void setBikeImage(BikeSeller bikeSeller, MultipartFile bike1image, MultipartFile bike2image,
+			MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+		if (bike1image != null && !bike1image.isEmpty()) {
+			String bike1imageName = saveFile(bike1image);
+			if (bike1imageName != null) {
+				bikeSeller.setBike1imageName(bike1imageName);
+
+			}
+		}
+
+		if (bike2image != null && !bike2image.isEmpty()) {
+			String bike2imageName = saveFile(bike2image);
+			if (bike2imageName != null) {
+				bikeSeller.setBike2imageName(bike2imageName);
+
+			}
+		}
+
+		if (bike3image != null && !bike3image.isEmpty()) {
+			String bike3imageName = saveFile(bike3image);
+			if (bike3imageName != null) {
+				bikeSeller.setBike3imageName(bike3imageName);
+
+			}
+		}
+
+		if (bike4image != null && !bike4image.isEmpty()) {
+			String bike4imageName = saveFile(bike4image);
+			if (bike4imageName != null) {
+				bikeSeller.setBike4imageName(bike4imageName);
+
+			}
+		}
 	}
 
-	private void setBikeDetails(BikeSeller bikeSeller, String sellername, String brand, String year, String models, String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price, String colour, String email, String insurance, String password,
-			String fuel,String noOfOwner,String rto,String state,String district) {
-	    bikeSeller.setSellername(sellername);
-	    bikeSeller.setBrand(brand);
-	    bikeSeller.setYear(year);
-	    bikeSeller.setModels(models);
-	    bikeSeller.setVeriant(veriant);
-	    bikeSeller.setDrivenKms(drivenKms);
-	    bikeSeller.setLocation(location);
-	    bikeSeller.setPhoneNo(phoneNo);
-	    bikeSeller.setVehicalNo(vehicalNo);
-	    bikeSeller.setPrice(price);
-	    bikeSeller.setColour(colour);
-	    bikeSeller.setEmail(email);
-	    bikeSeller.setPassword(password);
-	    bikeSeller.setInsurance(insurance);
-	    bikeSeller.setFuel(fuel);
-	    bikeSeller.setNoOfOwner(noOfOwner);
-	    bikeSeller.setRto(rto);
-	    bikeSeller.setState(state);
-	    bikeSeller.setDistrict(district);
+	private void setBikeDetails(BikeSeller bikeSeller, String sellername, String brand, String year, String models,
+			String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price,
+			String colour, String email, String insurance, String password, String fuel, String noOfOwner, String rto,
+			String state, String district) {
+		bikeSeller.setSellername(sellername);
+		bikeSeller.setBrand(brand);
+		bikeSeller.setYear(year);
+		bikeSeller.setModels(models);
+		bikeSeller.setVeriant(veriant);
+		bikeSeller.setDrivenKms(drivenKms);
+		bikeSeller.setLocation(location);
+		bikeSeller.setPhoneNo(phoneNo);
+		bikeSeller.setVehicalNo(vehicalNo);
+		bikeSeller.setPrice(price);
+		bikeSeller.setColour(colour);
+		bikeSeller.setEmail(email);
+		bikeSeller.setPassword(password);
+		bikeSeller.setInsurance(insurance);
+		bikeSeller.setFuel(fuel);
+		bikeSeller.setNoOfOwner(noOfOwner);
+		bikeSeller.setRto(rto);
+		bikeSeller.setState(state);
+		bikeSeller.setDistrict(district);
 	}
 
-	 private String saveFile(MultipartFile image) {
-	        String originalFileName = image.getOriginalFilename();
-	        String filePath = uploadDirectory + "/" + originalFileName;
+	private String saveFile(MultipartFile image) {
+		String originalFileName = image.getOriginalFilename();
+		String filePath = uploadDirectory + "/" + originalFileName;
 
-	        try (OutputStream outputStream = new FileOutputStream(filePath)) {
-	            outputStream.write(image.getBytes());
-	            return originalFileName;
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            return null;
-	        }
-	
-	/*
-	 * private String saveFile(MultipartFile image) { //String uploadDirectory =
-	 * "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\"; String
-	 * uploadDirectory = "/usr/local/tomcat9/webapps/BikeApp/uploads"; String
-	 * originalFileName = image.getOriginalFilename(); String filePath =
-	 * uploadDirectory + originalFileName;
-	 * 
-	 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
-	 * outputStream.write(image.getBytes()); return originalFileName; } catch
-	 * (IOException e) { e.printStackTrace(); return null; }
-	 */
-	
-	/*
-	 * private String saveFile(MultipartFile image) { String uploadDirectory =
-	 * servletContext.getRealPath("/uploads/"); // Get the real path of the
-	 * project's uploads directory String originalFileName =
-	 * image.getOriginalFilename(); String filePath = uploadDirectory +
-	 * File.separator + originalFileName;
-	 * 
-	 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
-	 * outputStream.write(image.getBytes()); return originalFileName; } catch
-	 * (IOException e) { e.printStackTrace(); return null; }
-	 */
+		try (OutputStream outputStream = new FileOutputStream(filePath)) {
+			outputStream.write(image.getBytes());
+			return originalFileName;
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
+
+		/*
+		 * private String saveFile(MultipartFile image) { //String uploadDirectory =
+		 * "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\"; String
+		 * uploadDirectory = "/usr/local/tomcat9/webapps/BikeApp/uploads"; String
+		 * originalFileName = image.getOriginalFilename(); String filePath =
+		 * uploadDirectory + originalFileName;
+		 * 
+		 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
+		 * outputStream.write(image.getBytes()); return originalFileName; } catch
+		 * (IOException e) { e.printStackTrace(); return null; }
+		 */
+
+		/*
+		 * private String saveFile(MultipartFile image) { String uploadDirectory =
+		 * servletContext.getRealPath("/uploads/"); // Get the real path of the
+		 * project's uploads directory String originalFileName =
+		 * image.getOriginalFilename(); String filePath = uploadDirectory +
+		 * File.separator + originalFileName;
+		 * 
+		 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
+		 * outputStream.write(image.getBytes()); return originalFileName; } catch
+		 * (IOException e) { e.printStackTrace(); return null; }
+		 */
 	}
 
 	// GET ALL seller DATA
-	
+
 	@GetMapping("/getAllBickSellerData")
-    @ResponseBody
+	@ResponseBody
 	public List<BikeSeller> getAllBickSellerData(BikeSeller bikeSeller) {
 		List<BikeSeller> data = bikeSellerService.getAllBickSellerData();
-		
+
 		return data;
+	}
+
+	@GetMapping("/filterBikes")
+	public List<BikeSeller> filterBikes(@RequestParam(required = false) String brand,
+			@RequestParam(required = false) String year, @RequestParam(required = false) String price,
+			@RequestParam(required = false) String fuel, @RequestParam(required = false) String models,
+			@RequestParam(required = false) String veriant, @RequestParam(required = false) String colour,
+			@RequestParam(required = false) String noOfOwner, @RequestParam(required = false) String drivenKms) {
+		return bikeSellerService.filterBikes(brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms);
 	}
 
 	// delete seller By ID
 
 	@PostMapping("/deleteBickSellerDataById")
-    @ResponseBody
+	@ResponseBody
 	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody BikeSeller bikeSeller) {
 		int i = bikeSellerService.deleteById(bikeSeller.getId());
 		if (i > 0) {
@@ -240,34 +251,33 @@ public class BikeSellerController {
 	// FIND Seller DATA BY ID
 
 	@PostMapping("/findBickSellerDataByIdAPI")
-    @ResponseBody
+	@ResponseBody
 	public List<BikeSeller> findBickSellerDataByIdAPI(@RequestBody BikeSeller bikeSeller) {
 		System.out.println("id: " + bikeSeller.getId());
 		List<BikeSeller> data1 = bikeSellerService.findBickSellerDataByIdAPI(bikeSeller.getId());
 		System.out.println("data1:" + data1);
-		
+
 		return data1;
 	}
 
 	@GetMapping("/getBikeEnquiryDetailsById")
-    @ResponseBody
+	@ResponseBody
 	public List<BikeSeller> getBikeEnquiryDetailsById(@RequestParam("id") Long id) {
 		List<BikeSeller> data = bikeSellerService.findBickSellerDataByIdAPI(id);
-		
+
 		return data;
 	}
-	 
-	
+
 	@GetMapping("/getAllState")
 	@ResponseBody
-	public List<IndianStates> getAllState(){
+	public List<IndianStates> getAllState() {
 		List<IndianStates> data = stateMasterRepo.findAll();
 		return data;
 	}
 
 	@GetMapping("/getAllDistrictsByStateId")
 	@ResponseBody
-	public List<Districts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId){
+	public List<Districts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId) {
 		List<Districts> data = districtsMasterRepo.findBystateId(stateId);
 		return data;
 	}
