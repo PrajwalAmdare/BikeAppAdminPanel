@@ -58,4 +58,48 @@ public class BikeSellerService {
 		bikeSellerRepo.save(bikeSellerUser);
 	}
 
+	public List<BikeSeller> filterBikes(String brand, String year, String price, String fuel, String models, String veriant, String colour, String noOfOwner, String drivenKms) {
+		// TODO Auto-generated method stub
+		 List<BikeSeller> users = bikeSellerRepo.findAll();
+
+	        if (brand != null) {
+	            users = users.stream().filter(user -> user.getBrand().toLowerCase().contains(brand.toLowerCase())).toList();
+	        }
+
+	        if (year != null) {
+	            users = users.stream().filter(user -> user.getYear().toLowerCase().contains(year.toLowerCase())).toList();
+	        }
+
+	        if (price != null) {
+	            users = users.stream().filter(user -> user.getPrice().toLowerCase().contains(price.toLowerCase())).toList();
+	        }
+
+	        if (fuel != null) {
+	            users = users.stream().filter(user -> user.getFuel().toLowerCase().contains(fuel.toLowerCase())).toList();
+	        }
+	        
+	        if (models != null) {
+	            users = users.stream().filter(user -> user.getModels().toLowerCase().contains(models.toLowerCase())).toList();
+	        }
+	        
+	        if (veriant != null) {
+	            users = users.stream().filter(user -> user.getVeriant().toLowerCase().contains(veriant.toLowerCase())).toList();
+	        }
+	        
+	        if (colour != null) {
+	            users = users.stream().filter(user -> user.getColour().toLowerCase().contains(colour.toLowerCase())).toList();
+	        }
+	        
+	        if (noOfOwner != null) {
+	            users = users.stream().filter(user -> user.getNoOfOwner().toLowerCase().contains(noOfOwner.toLowerCase())).toList();
+	        }
+	        
+	        if (drivenKms != null) {
+	            users = users.stream().filter(user -> user.getDrivenKms().toLowerCase().contains(drivenKms.toLowerCase())).toList();
+	        }
+
+	        return users;
+	    }
+	
+
 }
