@@ -60,4 +60,5 @@ public class BikeBuyerService {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(user);
 	}
+
 }

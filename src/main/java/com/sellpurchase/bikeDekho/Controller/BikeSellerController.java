@@ -235,6 +235,12 @@ public class BikeSellerController {
 			@RequestParam(required = false) String noOfOwner, @RequestParam(required = false) String drivenKms) {
 		return bikeSellerService.filterBikes(brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms);
 	}
+	
+	
+	@GetMapping("/searchBikes")
+    public List<BikeSeller> searchBikes(@RequestParam(required = false) String search) {
+        return bikeSellerService.searchBikes(search);
+    }
 
 	// delete seller By ID
 

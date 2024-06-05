@@ -23,6 +23,7 @@ public class BikeBuyer {
 	
 	
 
+	@Transient
 	private String otp;
 	
 	

@@ -5,58 +5,54 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
-import javax.persistence.JoinColumn;
-import javax.validation.constraints.NotNull;
+
 
 @Entity
 public class FavoriteBike {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "buyerId", nullable = false)
-    private BikeBuyer bikeBuyer;
+    private BikeBuyer buyer;
 
     @ManyToOne
-    @JoinColumn(name = "sellerId", nullable = false)
-    private BikeSeller bikeSeller;
+    private BikeSeller seller;
 
-   
-    private String bikeModel;
+    private boolean status;
 
-    // Getters and Setters
+	public Long getId() {
+		return id;
+	}
 
-    public Long getId() {
-        return id;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	public BikeBuyer getBuyer() {
+		return buyer;
+	}
 
-    public BikeBuyer getBikeBuyer() {
-        return bikeBuyer;
-    }
+	public void setBuyer(BikeBuyer buyer) {
+		this.buyer = buyer;
+	}
 
-    public void setBikeBuyer(BikeBuyer bikeBuyer) {
-        this.bikeBuyer = bikeBuyer;
-    }
+	public BikeSeller getSeller() {
+		return seller;
+	}
 
-    public BikeSeller getBikeSeller() {
-        return bikeSeller;
-    }
+	public void setSeller(BikeSeller seller) {
+		this.seller = seller;
+	}
 
-    public void setBikeSeller(BikeSeller bikeSeller) {
-        this.bikeSeller = bikeSeller;
-    }
+	public boolean isStatus() {
+		return status;
+	}
 
-    public String getBikeModel() {
-        return bikeModel;
-    }
+	public void setStatus(boolean status) {
+		this.status = status;
+	}
 
-    public void setBikeModel(String bikeModel) {
-        this.bikeModel = bikeModel;
-    }
+
+    
 }
