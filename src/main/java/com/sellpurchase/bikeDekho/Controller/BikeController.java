@@ -1,14 +1,23 @@
 package com.sellpurchase.bikeDekho.Controller;
 
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
+import com.sellpurchase.bikeDekho.Entities.BikeSeller;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
+import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
+import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
+import com.sellpurchase.bikeDekho.Repo.FavouriteBikeRepo;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
 import com.sellpurchase.bikeDekho.Service.BikeService;
@@ -29,8 +38,13 @@ public class BikeController {
     BikeBuyerService bikeBuyerService;
     
     @Autowired
-    private BikeService bikeService;
+    BikeService bikeService;
     
+    @Autowired
+    BikeBuyerRepo buyerRepository;
+    
+    @Autowired
+    FavouriteBikeRepo favouriteBikeRepo;
     
     
     @PostMapping("/LikeBike")
@@ -39,14 +53,9 @@ public class BikeController {
         ApiResponse<String> apiResponse = new ApiResponse<>(HttpStatus.OK, response, null);
         return ResponseEntity.ok(apiResponse);
     }
+    
 
-    
-    
-    @GetMapping("/getAllBikesWithFavoriteStatus")
-    public ResponseEntity<List<BikeWithFavoriteStatus>> getAllSellersWithFavoriteStatus(@RequestParam Long buyerId) {
-        List<BikeWithFavoriteStatus> sellersWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
-        return ResponseEntity.ok(sellersWithStatus);
-    }
+
     
     @PostMapping("/DislikeBike")
     public ResponseEntity<ApiResponse<String>> removeFromFavorites(@RequestParam Long buyerId, @RequestParam Long sellerId) {

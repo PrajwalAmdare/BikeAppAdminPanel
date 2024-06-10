@@ -4,9 +4,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import javax.servlet.ServletContext;
 
@@ -24,13 +29,16 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.CustomBikeResponse;
 import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.Districts;
 import com.sellpurchase.bikeDekho.Entities.IndianStates;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
+import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
@@ -53,6 +61,9 @@ public class BikeSellerController {
 
 	@Autowired
 	ServletContext servletContext;
+
+	@Autowired
+	BikeService bikeService;
 
 	// SAVE OR UPDATE seller DATA
 	@PostMapping("/saveORupdateBikeSeller")
@@ -192,29 +203,6 @@ public class BikeSellerController {
 			return null;
 		}
 
-		/*
-		 * private String saveFile(MultipartFile image) { //String uploadDirectory =
-		 * "D:\\Eclipse\\BikeDekho\\src\\main\\webapp\\uploads\\"; String
-		 * uploadDirectory = "/usr/local/tomcat9/webapps/BikeApp/uploads"; String
-		 * originalFileName = image.getOriginalFilename(); String filePath =
-		 * uploadDirectory + originalFileName;
-		 * 
-		 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
-		 * outputStream.write(image.getBytes()); return originalFileName; } catch
-		 * (IOException e) { e.printStackTrace(); return null; }
-		 */
-
-		/*
-		 * private String saveFile(MultipartFile image) { String uploadDirectory =
-		 * servletContext.getRealPath("/uploads/"); // Get the real path of the
-		 * project's uploads directory String originalFileName =
-		 * image.getOriginalFilename(); String filePath = uploadDirectory +
-		 * File.separator + originalFileName;
-		 * 
-		 * try (OutputStream outputStream = new FileOutputStream(filePath)) {
-		 * outputStream.write(image.getBytes()); return originalFileName; } catch
-		 * (IOException e) { e.printStackTrace(); return null; }
-		 */
 	}
 
 	// GET ALL seller DATA
@@ -236,12 +224,95 @@ public class BikeSellerController {
 		return bikeSellerService.filterBikes(brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms);
 	}
 	
-	
-	@GetMapping("/searchBikes")
-    public List<BikeSeller> searchBikes(@RequestParam(required = false) String search) {
-        return bikeSellerService.searchBikes(search);
-    }
+	//**
 
+	@GetMapping("/filterBikesWithFavoriteStatus")
+	public ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>> filterBikesWithFavoriteStatus(
+	        @RequestParam Long buyerId,
+	        @RequestParam(required = false) String brand,
+	        @RequestParam(required = false) String year, 
+	        @RequestParam(required = false) String price,
+	        @RequestParam(required = false) String fuel, 
+	        @RequestParam(required = false) String models,
+	        @RequestParam(required = false) String veriant, 
+	        @RequestParam(required = false) String colour,
+	        @RequestParam(required = false) String noOfOwner, 
+	        @RequestParam(required = false) String drivenKms) {
+	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.filterBikesWithFavoriteStatus(buyerId, brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms);
+	    
+	    // Constructing the response map
+	    Map<String, List<BikeWithFavoriteStatus>> response = new LinkedHashMap<>();
+	    response.put("seller1", bikesWithStatus);
+	    
+	    return ResponseEntity.ok(response);
+	}
+
+//**
+	@GetMapping("/searchBikesWithFavoriteStatus")
+	public ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>> searchBikesWithFavoriteStatus(
+	        @RequestParam(required = false) String search, @RequestParam Long buyerId) {
+
+	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.searchBikesWithFavoriteStatus(search, buyerId);
+
+	    // Constructing the response map
+	    Map<String, List<BikeWithFavoriteStatus>> response = new LinkedHashMap<>();
+	    response.put("seller1", bikesWithStatus);
+
+	    return ResponseEntity.ok(response);
+	}
+
+	//**
+	@GetMapping("/getAllSellersWithFavoriteStatus")
+	public ResponseEntity<Map<String, List<Map<String, Object>>>> getAllSellersWithFavoriteStatus(@RequestParam Long buyerId) {
+	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
+
+	    // Constructing the response map
+	    Map<String, List<Map<String, Object>>> response = new LinkedHashMap<>();
+	    List<Map<String, Object>> bikeList = new ArrayList<>();
+
+	    // Grouping bikes by seller name and then creating seller keys
+	    for (BikeWithFavoriteStatus bikeWithStatus : bikesWithStatus) {
+	        Map<String, Object> bikeMap = new LinkedHashMap<>();
+	        bikeMap.put("seller", bikeWithStatus.getSeller());
+	        bikeMap.put("favoriteStatus", bikeWithStatus.isFavoriteStatus());
+	        bikeList.add(bikeMap);
+	    }
+
+	    // Adding bike list to the response map with a single key "seller1"
+	    response.put("seller1", bikeList);
+
+	    return ResponseEntity.ok(response);
+	}
+
+
+	
+	
+	 @GetMapping("/getFavoriteBikesByBuyerId")
+	    public ResponseEntity<List<BikeSeller>> getFavoriteSellers(@RequestParam Long buyerId) {
+
+	        List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
+
+	        // Filter out the sellers whose bikes are marked as favorites
+	        Set<Long> favoriteSellerIds = new HashSet<>();
+	        for (BikeWithFavoriteStatus bike : bikesWithStatus) {
+	            if (bike.isFavoriteStatus()) {
+	                favoriteSellerIds.add(bike.getSeller().getId());
+	            }
+	        }
+
+	        // Fetch details of the favorite sellers
+	        List<BikeSeller> favoriteSellers = new ArrayList<>();
+	        for (Long sellerId : favoriteSellerIds) {
+	        	List<BikeSeller> seller = bikeSellerService.findBickSellerDataByIdAPI(sellerId);
+	            if (seller != null) {
+	                favoriteSellers.add(seller.get(0));
+	            }
+	        }
+
+	        return ResponseEntity.ok(favoriteSellers);
+	    }
+
+	 
 	// delete seller By ID
 
 	@PostMapping("/deleteBickSellerDataById")

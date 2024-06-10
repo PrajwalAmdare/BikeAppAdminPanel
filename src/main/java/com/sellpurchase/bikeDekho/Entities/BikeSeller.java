@@ -193,6 +193,11 @@ public class BikeSeller {
 	public void setDistrict(String district) {
 		this.district = district;
 	}
+	public Object toMap() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 	
 	
 }

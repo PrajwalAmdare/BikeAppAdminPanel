@@ -735,7 +735,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/LikeBike?buyerId=1&sellerId=6",
+							"raw": "http://103.38.50.113:8080/BikeApp/LikeBike?buyerId=1&sellerId=4",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -755,7 +755,7 @@
 								},
 								{
 									"key": "sellerId",
-									"value": "6"
+									"value": "4"
 								}
 							]
 						}
@@ -768,7 +768,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllBikesWithFavoriteStatus?buyerId=1",
+							"raw": "http://103.38.50.113:8080/BikeApp/getAllSellersWithFavoriteStatus?buyerId=1",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -779,7 +779,7 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"getAllBikesWithFavoriteStatus"
+								"getAllSellersWithFavoriteStatus"
 							],
 							"query": [
 								{
@@ -835,7 +835,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/searchBikes?search=RED",
+							"raw": "http://103.38.50.113:8080/BikeApp/searchBikesWithFavoriteStatus?search=Hero&buyerId=1",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -846,12 +846,16 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"searchBikes"
+								"searchBikesWithFavoriteStatus"
 							],
 							"query": [
 								{
 									"key": "search",
-									"value": "RED"
+									"value": "Hero"
+								},
+								{
+									"key": "buyerId",
+									"value": "1"
 								}
 							]
 						}
@@ -864,7 +868,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/filterBikes?brand=Honda&models=&veriant&year=2019&price&fuel&colour&noOfOwner&drivenKms=50000",
+							"raw": "http://103.38.50.113:8080/BikeApp/filterBikesWithFavoriteStatus?brand=&models=&veriant&year&price&fuel&colour=Blue&noOfOwner&drivenKms&buyerId=1",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -875,12 +879,12 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"filterBikes"
+								"filterBikesWithFavoriteStatus"
 							],
 							"query": [
 								{
 									"key": "brand",
-									"value": "Honda"
+									"value": ""
 								},
 								{
 									"key": "models",
@@ -892,7 +896,7 @@
 								},
 								{
 									"key": "year",
-									"value": "2019"
+									"value": null
 								},
 								{
 									"key": "price",
@@ -904,7 +908,7 @@
 								},
 								{
 									"key": "colour",
-									"value": null
+									"value": "Blue"
 								},
 								{
 									"key": "noOfOwner",
@@ -912,7 +916,11 @@
 								},
 								{
 									"key": "drivenKms",
-									"value": "50000"
+									"value": null
+								},
+								{
+									"key": "buyerId",
+									"value": "1"
 								}
 							]
 						}

@@ -25,6 +25,8 @@ public class BikeWithFavoriteStatus {
 		this.favoriteStatus = favoriteStatus;
 	}
 
+	
+
     
     
 }
