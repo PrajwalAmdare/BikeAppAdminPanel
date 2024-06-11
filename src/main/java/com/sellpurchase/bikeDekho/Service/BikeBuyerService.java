@@ -14,8 +14,8 @@ public class BikeBuyerService {
 	@Autowired
 	BikeBuyerRepo bikeBuyerRepo ;
 
-	public void buyerRegister(BikeBuyer bikeBuyer) {
-		bikeBuyerRepo.save(bikeBuyer);
+	public BikeBuyer buyerRegister(BikeBuyer bikeBuyer) {
+		return bikeBuyerRepo.save(bikeBuyer);
 		
 	}
 

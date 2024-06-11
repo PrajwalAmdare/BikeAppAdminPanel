@@ -65,70 +65,71 @@ public class BikeSellerController {
 	@Autowired
 	BikeService bikeService;
 
-	// SAVE OR UPDATE seller DATA
 	@PostMapping("/saveORupdateBikeSeller")
 	public ResponseEntity<ApiResponse<BikeSeller>> saveORupdateBikeSeller(
-			@RequestParam(name = "id", required = false) Optional<Long> id,
-			@RequestParam(name = "sellername", required = false) String sellername,
-			@RequestParam(name = "brand", required = false) String brand,
-			@RequestParam(name = "year", required = false) String year,
-			@RequestParam(name = "models", required = false) String models,
-			@RequestParam(name = "veriant", required = false) String veriant,
-			@RequestParam(name = "drivenKms", required = false) String drivenKms,
-			@RequestParam(name = "location", required = false) String location,
-			@RequestParam(name = "phoneNo", required = false) String phoneNo,
-			@RequestParam(name = "vehicalNo", required = false) String vehicalNo,
-			@RequestParam(name = "price", required = false) String price,
-			@RequestParam(name = "colour", required = false) String colour,
-			@RequestParam(name = "email", required = false) String email,
-			@RequestParam(name = "insurance", required = false) String insurance,
-			@RequestParam(name = "password", required = false) String password,
-			@RequestParam(name = "fuel", required = false) String fuel,
-			@RequestParam(name = "noOfOwner", required = false) String noOfOwner,
-			@RequestParam(name = "rto", required = false) String rto,
-			@RequestParam(name = "state", required = false) String state,
-			@RequestParam(name = "district", required = false) String district,
-			@RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
-			@RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
-			@RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
-			@RequestParam(name = "bike4image", required = false) MultipartFile bike4image, Model model)
-			throws IOException {
+	        @RequestParam(name = "id", required = false) Optional<Long> id,
+	        @RequestParam(name = "sellername", required = false) String sellername,
+	        @RequestParam(name = "brand", required = false) String brand,
+	        @RequestParam(name = "year", required = false) String year,
+	        @RequestParam(name = "models", required = false) String models,
+	        @RequestParam(name = "veriant", required = false) String veriant,
+	        @RequestParam(name = "drivenKms", required = false) String drivenKms,
+	        @RequestParam(name = "location", required = false) String location,
+	        @RequestParam(name = "phoneNo", required = false) String phoneNo,
+	        @RequestParam(name = "vehicalNo", required = false) String vehicalNo,
+	        @RequestParam(name = "price", required = false) String price,
+	        @RequestParam(name = "colour", required = false) String colour,
+	        @RequestParam(name = "email", required = false) String email,
+	        @RequestParam(name = "insurance", required = false) String insurance,
+	        @RequestParam(name = "password", required = false) String password,
+	        @RequestParam(name = "fuel", required = false) String fuel,
+	        @RequestParam(name = "noOfOwner", required = false) String noOfOwner,
+	        @RequestParam(name = "rto", required = false) String rto,
+	        @RequestParam(name = "state", required = false) String state,
+	        @RequestParam(name = "district", required = false) String district,
+	        @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
+	        @RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
+	        @RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
+	        @RequestParam(name = "bike4image", required = false) MultipartFile bike4image, Model model)
+	        throws IOException {
 
-		ApiResponse<BikeSeller> response;
-		LoginModel loginModel = new LoginModel();
+	    ApiResponse<BikeSeller> response;
 
-		// Check if the email already exists in BikeBuyer service
-		if (bikeSellerService.findSellerByEmail(email) != null) {
-			response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.",
-					null);
-			return ResponseEntity.badRequest().body(response);
-		}
+	    // Check if the email already exists in BikeSeller service
+	    if (bikeSellerService.findSellerByEmail(email) != null) {
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Seller registration failed: Email already exists.", null);
+	        return ResponseEntity.badRequest().body(response);
+	    }
 
-		BikeSeller bikeSeller;
-		if (id.isPresent() && id.get() > 0) {
-			bikeSeller = bikeSellerService.findBikeById(id.get());
-			if (bikeSeller == null) {
-				response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Bike not found", null);
-				return ResponseEntity.badRequest().body(response);
-			}
-		} else {
-			bikeSeller = new BikeSeller();
-		}
+	    BikeSeller bikeSeller;
+	    if (id.isPresent() && id.get() > 0) {
+	        bikeSeller = bikeSellerService.findBikeById(id.get());
+	        if (bikeSeller == null) {
+	            response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Bike not found", null);
+	            return ResponseEntity.badRequest().body(response);
+	        }
+	    } else {
+	        bikeSeller = new BikeSeller();
+	    }
 
-		setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo,
-				price, colour, email, insurance, password, fuel, noOfOwner, rto, state, district);
-		setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
+	    setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo,
+	            price, colour, email, insurance, password, fuel, noOfOwner, rto, state, district);
+	    setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
 
-		// Update LoginModel
-		loginModel.setEmail(email);
-		loginModel.setPassword(password);
+	    // Save the BikeSeller first
+	    BikeSeller savedSeller = bikeSellerService.saveBikeSeller(bikeSeller);
 
-		bikeSellerService.saveBikeSeller(bikeSeller);
-		loginService.saveOrUpdateLogin(loginModel);
+	    // Update LoginModel
+	    LoginModel loginModel = new LoginModel();
+	    loginModel.setEmail(email);
+	    loginModel.setPassword(password);
+	    loginModel.setSeller(savedSeller);  // Set the reference to the saved BikeSeller
 
-		response = new ApiResponse<>(HttpStatus.OK,
-				id.isPresent() ? "Bike data updated successfully" : "Bike Data saved successfully", bikeSeller);
-		return ResponseEntity.status(response.getStatus()).body(response);
+	    loginService.saveOrUpdateLogin(loginModel);
+
+	    response = new ApiResponse<>(HttpStatus.OK,
+	            id.isPresent() ? "Bike data updated successfully" : "Bike Data saved successfully", savedSeller);
+	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
 	private void setBikeImage(BikeSeller bikeSeller, MultipartFile bike1image, MultipartFile bike2image,

@@ -47,26 +47,36 @@ public class LoginController {
 	    LoginModel loginResult = loginService.findByEmail(email);
 
 	    if (loginResult == null) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", "Email not found", email, null, null));
+	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", "Email not found", email, null, null, null));
 	    } else {
 	        if (loginResult.getPassword().equals(password)) {
-	            int id = loginResult.getId();
-	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", email, password, id));
+	            Long buyerId = loginResult.getBuyer() != null ? loginResult.getBuyer().getId() : null;
+	            Long sellerId = loginResult.getSeller() != null ? loginResult.getSeller().getId() : null;
+
+	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", email, password, buyerId, sellerId));
 	        } else {
-	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", email, null, null));
+	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", email, null, null, null));
 	        }
 	    }
 	}
 
-	private Map<String, Object> createResponse(String status, String message, String email, String password, Integer id) {
+	private Map<String, Object> createResponse(String status, String message, String email, String password, Long buyerId, Long sellerId) {
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("status", status);
 	    response.put("message", message);
 	    response.put("email", email);
-	    response.put("password", password);
-	    response.put("id", id);
+	    if (password != null) {
+	        response.put("password", password);
+	    }
+	    if (buyerId != null) {
+	        response.put("buyerId", buyerId);
+	    }
+	    if (sellerId != null) {
+	        response.put("sellerId", sellerId);
+	    }
 	    return response;
 	}
+
 
 
     // forgot password

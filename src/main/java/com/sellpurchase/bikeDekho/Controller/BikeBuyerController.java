@@ -36,27 +36,35 @@ public class BikeBuyerController {
 
 	    String email = bikeBuyer.getEmail();
 	    String password = bikeBuyer.getPassword();
-	    
+
 	    // Check if the email already exists in BikeBuyer service
 	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
 
-	    LoginModel login = new LoginModel();
-	    login.setEmail(email);
-	    login.setPassword(password);
-
 	    try {
-	        this.loginService.addBuyerLogin(login);
-	        this.bikeBuyerService.buyerRegister(bikeBuyer);
-	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", bikeBuyer);
+	        // Save the BikeBuyer first
+	        BikeBuyer savedBuyer = bikeBuyerService.buyerRegister(bikeBuyer);
+
+	        // Create and set LoginModel
+	        LoginModel login = new LoginModel();
+	        login.setEmail(email);
+	        login.setPassword(password);
+	        login.setBuyer(savedBuyer);  // Set the reference to the saved BikeBuyer
+
+	        // Save the LoginModel
+	        loginService.addBuyerLogin(login);
+
+	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", savedBuyer);
 	        return ResponseEntity.ok(response);
 	    } catch (Exception e) {
 	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Buyer registration failed.", bikeBuyer);
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
 	    }
 	}
+
+
 
 	
 	@GetMapping("/findAllBuyersData")
