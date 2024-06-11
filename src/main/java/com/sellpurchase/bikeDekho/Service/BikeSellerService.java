@@ -26,9 +26,8 @@ public class BikeSellerService {
 		return bickOptional.orElse(null);
 	}
 
-	public void saveBikeSeller(BikeSeller bikeSeller) {
-		// TODO Auto-generated method stub
-		bikeSellerRepo.save(bikeSeller);
+	public BikeSeller saveBikeSeller(BikeSeller bikeSeller) {
+		return bikeSellerRepo.save(bikeSeller);
 	}
 
 	public List<BikeSeller> getAllBickSellerData() {

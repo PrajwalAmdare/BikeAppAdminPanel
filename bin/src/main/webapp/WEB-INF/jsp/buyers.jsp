@@ -4,8 +4,10 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
-<link rel="stylesheet" href="css/admin.css">
+<title>Buyers</title>
+<link rel="stylesheet" type="text/css"
+	href="css/admin.css">
+
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -22,6 +24,10 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
 	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
 	crossorigin="anonymous"></script>
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
 </head>
 <style>
 @charset "ISO-8859-1";
@@ -477,10 +483,9 @@ body {
 	}
 }
 
-.Container {
+.container1 {
 	width: 100%;
 	height: 100%;
-	margin-top: 50px
 }
 
 .container2 {
@@ -572,173 +577,95 @@ body {
 .cards:active {
 	border: 3px solid #0274be;
 }
+
+.iconmag {
+	position: absolute;
+	top: 12.5rem;
+	right: 2.5rem;
+}
 </style>
-<body>
+<body onload="getAllBuyersData();">
 	<jsp:include page="sidenav.jsp"></jsp:include>
 	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
 		<main>
-            <div class="Container">
-                <h1 style="margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
-                    BUYERS</h1>
-                <div class='TableContainer'>
-                    <div class="tablestyle">
-                        <table class='MainTable'>
-                            <thead class='tableheading'>
-                                <tr>
-                                    <th>Sr No</th>
-                                    <th>Full Name</th>
-                                    <th>Date of Birth</th>
-                                    <th>Email Id</th>
-                                    <th>Mobile No</th>
-                                    <th>Location</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class='tablebody'>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Prajwal Amdare</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td><a><i class="fa-regular fa-pen-to-square"
-                                                style="color: #12e068; padding-right: 10px; font-size: 18px; margin-top: 20px"></i></a> <a><i
-                                                class="fa-solid fa-trash" style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: center; margin-top: 20px">
-                    <button
-                        style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-                </div>
-            </div>
-        </main>
+			<div class="container1">
+				<h1
+					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
+					BUYERS</h1>
+				<div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+					<div style="margin-left: 20px;">
+						<h6 style="display: inline-block; font-size: 14px">Records</h6>
+						<select
+							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+						</select>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Buyer" id="searchName"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(1, 'searchName');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By dob" id="searchDob"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(2, 'searchDob');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Email" id="searchEmail"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(3, 'searchEmail');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+					<div style="margin-right: 20px;">
+						<div style="display: inline;">
+							<input type="text" placeholder="Search By Mobile" id="searchMobile"
+								style="background: none; border: none; outline: none; border-bottom: 2px solid grey; padding: 12px;"
+								oninput="searchByColumn(4, 'searchMobile');"> <span
+								class="fa-solid fa-magnifying-glass iconmag"></span>
+						</div>
+					</div>
+					
+				</div>
+				<div class='TableContainer'>
+					<div class="tablestyle">
+						<table class='MainTable'>
+							<thead class='tableheading'>
+								<tr>
+									<th>Sr No</th>
+									<th>Buyer Name</th>
+									<th>DOB</th>
+									<th>Email Id</th>
+									<th>Mobile No</th>
+									<th>Location</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody class='tablebody'  id="tableBodyBuyer">
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</main>
 	</section>
+	<script src="js/adminscript.js"></script>
+	<script src="js/buyer.js"></script>
 </body>
-<script>
-	// Sidebar DropDown
-
-	const sidebar = document.getElementById("sidebar")
-
-
-	sidebar.addEventListener('mouseleave', function () {
-	  if (this.classList.contains('hide')) {
-	    allDropDown.forEach(item => {
-	      const a = item.parentElement.querySelector('a:first-child');
-	      a.classList.remove('active')
-	      item.classList.remove('show')
-	    })
-	  }
-	})
-
-
-	const profile = document.querySelector('.navcont .profile');
-	const imgProf = profile.querySelector('.profimg')
-	const dropdownProfile = profile.querySelector('.profile-link')
-
-	imgProf.addEventListener('click', function (e) {
-	  e.stopPropagation(); // Prevent the click event from propagating to the window
-	  dropdownProfile.classList.toggle('show');
-	  // Hide the message dropdown if it's open
-	  const message = document.querySelector('.navcont .message');
-	  const dropdownMsg = message.querySelector('.msg-link');
-	  if (dropdownMsg.classList.contains('show')) {
-	    dropdownMsg.classList.remove('show');
-	  }
-	});
-
-
-
-	// Sidebar Collaspse
-	const toggleSidebar = document.querySelector('.navcont .toggle-sidebar');
-
-	toggleSidebar.addEventListener('click', function () {
-	  sidebar.classList.toggle('hide')
-	})
-
-
-
-	// tabs switch toggle
-
-	const allLinks = document.querySelectorAll(".tabs a")
-
-	allLinks.forEach((elem) => {
-	  elem.addEventListener("click", function () {
-	    const hrefLinkClick = elem.href;
-
-	    allLinks.forEach((link) => {
-	      if (link.href == hrefLinkClick) {
-	        link.classList.add("active")
-	      } else {
-	        link.classList.remove("active")
-	      }
-	    })
-	  })
-	})
-
-
-	// Scroll navbar box shadow
-	var navbar = document.querySelector('.navcont');
-
-	// Function to toggle the 'scrolled' class based on scroll position
-	function toggleNavbarShadow() {
-	  if (window.scrollY > 0) {
-	    navbar.classList.add('scrolled');
-	  } else {
-	    navbar.classList.remove('scrolled');
-	  }
-	}
-
-	// Add scroll event listener to window
-	window.addEventListener('scroll', toggleNavbarShadow);
-
-	// Initial check in case the page is already scrolled when loaded
-	toggleNavbarShadow();
-
-
-
-
-	// view image from image upload
-
-	const dropArea = document.getElementById("drop-area");
-	const inputFile = document.getElementById("input-file");
-	const imgView = document.getElementById("img-view");
-
-
-	inputFile.addEventListener("change", uploadImage);
-
-	function uploadImage(){
-	  let imgLink = URL.createObjectURL(inputFile.files[0]);
-	  imgView.style.backgroundImage = `url(${imgLink})`
-	  imgView.textContent = "";
-	  imgView.style.border = 0
-	}
-
-	dropArea.addEventListener("dragover", function(e){
-	  e.preventDefault()
-	})
-
-	dropArea.addEventListener("drop", function(e){
-	  e.preventDefault()
-	  inputFile.files = e.dataTransfer.files;
-	  uploadImage()
-	})
-	function changeImage(newImageSrc, selectedThumbnail) {
-	  var galleryId = selectedThumbnail.closest('.image-gallery').id;
-	  var bigImage = document.getElementById(galleryId).querySelector('.big-image img');
-	  bigImage.src = newImageSrc;
-
-	  var thumbnails = document.getElementById(galleryId).querySelectorAll('.thumbnail');
-	  thumbnails.forEach(function(thumbnail) {
-	    thumbnail.classList.remove('selected');
-	  });
-
-	  selectedThumbnail.classList.add('selected');
-	}
-
-	</script>
 </html>
