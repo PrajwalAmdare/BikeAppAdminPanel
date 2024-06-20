@@ -30,7 +30,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Dto.CustomBikeResponse;
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.Districts;
 import com.sellpurchase.bikeDekho.Entities.IndianStates;
@@ -66,7 +66,7 @@ public class BikeSellerController {
 	BikeService bikeService;
 
 	@PostMapping("/saveORupdateBikeSeller")
-	public ResponseEntity<ApiResponse<BikeSeller>> saveORupdateBikeSeller(
+	public ResponseEntity<ApiResponse<Addbike>> saveORupdateBikeSeller(
 	        @RequestParam(name = "id", required = false) Optional<Long> id,
 	        @RequestParam(name = "sellername", required = false) String sellername,
 	        @RequestParam(name = "brand", required = false) String brand,
@@ -93,7 +93,7 @@ public class BikeSellerController {
 	        @RequestParam(name = "bike4image", required = false) MultipartFile bike4image, Model model)
 	        throws IOException {
 
-	    ApiResponse<BikeSeller> response;
+	    ApiResponse<Addbike> response;
 
 	    // Check if the email already exists in BikeSeller service
 	    if (bikeSellerService.findSellerByEmail(email) != null) {
@@ -101,7 +101,7 @@ public class BikeSellerController {
 	        return ResponseEntity.badRequest().body(response);
 	    }
 
-	    BikeSeller bikeSeller;
+	    Addbike bikeSeller;
 	    if (id.isPresent() && id.get() > 0) {
 	        bikeSeller = bikeSellerService.findBikeById(id.get());
 	        if (bikeSeller == null) {
@@ -109,7 +109,7 @@ public class BikeSellerController {
 	            return ResponseEntity.badRequest().body(response);
 	        }
 	    } else {
-	        bikeSeller = new BikeSeller();
+	        bikeSeller = new Addbike();
 	    }
 
 	    setBikeDetails(bikeSeller, sellername, brand, year, models, veriant, drivenKms, location, phoneNo, vehicalNo,
@@ -117,7 +117,7 @@ public class BikeSellerController {
 	    setBikeImage(bikeSeller, bike1image, bike2image, bike3image, bike4image);
 
 	    // Save the BikeSeller first
-	    BikeSeller savedSeller = bikeSellerService.saveBikeSeller(bikeSeller);
+	    Addbike savedSeller = bikeSellerService.saveBikeSeller(bikeSeller);
 
 	    // Update LoginModel
 	    LoginModel loginModel = new LoginModel();
@@ -132,7 +132,7 @@ public class BikeSellerController {
 	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
-	private void setBikeImage(BikeSeller bikeSeller, MultipartFile bike1image, MultipartFile bike2image,
+	private void setBikeImage(Addbike bikeSeller, MultipartFile bike1image, MultipartFile bike2image,
 			MultipartFile bike3image, MultipartFile bike4image) throws IOException {
 		if (bike1image != null && !bike1image.isEmpty()) {
 			String bike1imageName = saveFile(bike1image);
@@ -167,7 +167,7 @@ public class BikeSellerController {
 		}
 	}
 
-	private void setBikeDetails(BikeSeller bikeSeller, String sellername, String brand, String year, String models,
+	private void setBikeDetails(Addbike bikeSeller, String sellername, String brand, String year, String models,
 			String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price,
 			String colour, String email, String insurance, String password, String fuel, String noOfOwner, String rto,
 			String state, String district) {
@@ -210,14 +210,14 @@ public class BikeSellerController {
 
 	@GetMapping("/getAllBickSellerData")
 	@ResponseBody
-	public List<BikeSeller> getAllBickSellerData(BikeSeller bikeSeller) {
-		List<BikeSeller> data = bikeSellerService.getAllBickSellerData();
+	public List<Addbike> getAllBickSellerData(Addbike bikeSeller) {
+		List<Addbike> data = bikeSellerService.getAllBickSellerData();
 
 		return data;
 	}
 
 	@GetMapping("/filterBikes")
-	public List<BikeSeller> filterBikes(@RequestParam(required = false) String brand,
+	public List<Addbike> filterBikes(@RequestParam(required = false) String brand,
 			@RequestParam(required = false) String year, @RequestParam(required = false) String price,
 			@RequestParam(required = false) String fuel, @RequestParam(required = false) String models,
 			@RequestParam(required = false) String veriant, @RequestParam(required = false) String colour,
@@ -286,39 +286,14 @@ public class BikeSellerController {
 	}
 
 
-	
-	
-	 @GetMapping("/getFavoriteBikesByBuyerId")
-	    public ResponseEntity<List<BikeSeller>> getFavoriteSellers(@RequestParam Long buyerId) {
 
-	        List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
-
-	        // Filter out the sellers whose bikes are marked as favorites
-	        Set<Long> favoriteSellerIds = new HashSet<>();
-	        for (BikeWithFavoriteStatus bike : bikesWithStatus) {
-	            if (bike.isFavoriteStatus()) {
-	                favoriteSellerIds.add(bike.getSeller().getId());
-	            }
-	        }
-
-	        // Fetch details of the favorite sellers
-	        List<BikeSeller> favoriteSellers = new ArrayList<>();
-	        for (Long sellerId : favoriteSellerIds) {
-	        	List<BikeSeller> seller = bikeSellerService.findBickSellerDataByIdAPI(sellerId);
-	            if (seller != null) {
-	                favoriteSellers.add(seller.get(0));
-	            }
-	        }
-
-	        return ResponseEntity.ok(favoriteSellers);
-	    }
 
 	 
 	// delete seller By ID
 
 	@PostMapping("/deleteBickSellerDataById")
 	@ResponseBody
-	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody BikeSeller bikeSeller) {
+	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody Addbike bikeSeller) {
 		int i = bikeSellerService.deleteById(bikeSeller.getId());
 		if (i > 0) {
 			return ResponseEntity.ok("Data Deleted Successfully!!");
@@ -330,9 +305,9 @@ public class BikeSellerController {
 
 	@PostMapping("/findBickSellerDataByIdAPI")
 	@ResponseBody
-	public List<BikeSeller> findBickSellerDataByIdAPI(@RequestBody BikeSeller bikeSeller) {
+	public List<Addbike> findBickSellerDataByIdAPI(@RequestBody Addbike bikeSeller) {
 		System.out.println("id: " + bikeSeller.getId());
-		List<BikeSeller> data1 = bikeSellerService.findBickSellerDataByIdAPI(bikeSeller.getId());
+		List<Addbike> data1 = bikeSellerService.findBickSellerDataByIdAPI(bikeSeller.getId());
 		System.out.println("data1:" + data1);
 
 		return data1;
@@ -340,8 +315,8 @@ public class BikeSellerController {
 
 	@GetMapping("/getBikeEnquiryDetailsById")
 	@ResponseBody
-	public List<BikeSeller> getBikeEnquiryDetailsById(@RequestParam("id") Long id) {
-		List<BikeSeller> data = bikeSellerService.findBickSellerDataByIdAPI(id);
+	public List<Addbike> getBikeEnquiryDetailsById(@RequestParam("id") Long id) {
+		List<Addbike> data = bikeSellerService.findBickSellerDataByIdAPI(id);
 
 		return data;
 	}

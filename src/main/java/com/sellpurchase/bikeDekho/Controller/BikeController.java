@@ -1,6 +1,7 @@
 package com.sellpurchase.bikeDekho.Controller;
 
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -12,8 +13,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
@@ -54,7 +55,30 @@ public class BikeController {
         return ResponseEntity.ok(apiResponse);
     }
     
+    @GetMapping("/getFavoriteBikesByBuyerId")
+    public ResponseEntity<List<Addbike>> getFavoriteSellers(@RequestParam Long buyerId) {
 
+        List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
+
+        // Filter out the sellers whose bikes are marked as favorites
+        Set<Long> favoriteSellerIds = new HashSet<>();
+        for (BikeWithFavoriteStatus bike : bikesWithStatus) {
+            if (bike.isFavoriteStatus()) {
+                favoriteSellerIds.add(bike.getSeller().getId());
+            }
+        }
+
+        // Fetch details of the favorite sellers
+        List<Addbike> favoriteSellers = new ArrayList<>();
+        for (Long sellerId : favoriteSellerIds) {
+        	List<Addbike> seller = bikeSellerService.findBickSellerDataByIdAPI(sellerId);
+            if (seller != null) {
+                favoriteSellers.add(seller.get(0));
+            }
+        }
+
+        return ResponseEntity.ok(favoriteSellers);
+    }
 
     
     @PostMapping("/DislikeBike")

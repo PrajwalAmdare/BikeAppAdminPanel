@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
@@ -27,8 +27,8 @@ public class BikeBuyerController {
 	LoginService loginService;
 	
 	@PostMapping("/buyerRegister")
-	public ResponseEntity<ApiResponse<BikeBuyer>> buyerRegister(@RequestBody BikeBuyer bikeBuyer) {
-	    ApiResponse<BikeBuyer> response;
+	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration bikeBuyer) {
+	    ApiResponse<UserRegistration> response;
 	    if (bikeBuyer == null) {
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Invalid request body.", null);
 	        return ResponseEntity.badRequest().body(response);
@@ -45,7 +45,7 @@ public class BikeBuyerController {
 
 	    try {
 	        // Save the BikeBuyer first
-	        BikeBuyer savedBuyer = bikeBuyerService.buyerRegister(bikeBuyer);
+	        UserRegistration savedBuyer = bikeBuyerService.buyerRegister(bikeBuyer);
 
 	        // Create and set LoginModel
 	        LoginModel login = new LoginModel();
@@ -68,13 +68,13 @@ public class BikeBuyerController {
 
 	
 	@GetMapping("/findAllBuyersData")
-	public List<BikeBuyer> getAllBuyer(BikeBuyer bikeBuyer) {
-		List<BikeBuyer> data = bikeBuyerService.findAllBuyers();
+	public List<UserRegistration> getAllBuyer(UserRegistration bikeBuyer) {
+		List<UserRegistration> data = bikeBuyerService.findAllBuyers();
 		return data;
 	}
 
 	@PostMapping("/deleteBuyer")
-	public ResponseEntity<String> deleteBuyer(@RequestBody BikeBuyer bikeBuyer) {
+	public ResponseEntity<String> deleteBuyer(@RequestBody UserRegistration bikeBuyer) {
 		int i = bikeBuyerService.deleteBuyer(bikeBuyer.getId());
 		if (i > 0) {
 			return ResponseEntity.ok("Data Deleted Successfully!!");

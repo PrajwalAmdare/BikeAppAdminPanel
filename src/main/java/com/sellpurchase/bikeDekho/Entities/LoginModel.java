@@ -19,11 +19,11 @@ public class LoginModel {
 
     @ManyToOne
     @JoinColumn(name = "buyer_id", referencedColumnName = "id")
-    private BikeBuyer buyer;
+    private UserRegistration buyer;
 
     @ManyToOne
     @JoinColumn(name = "seller_id", referencedColumnName = "id")
-    private BikeSeller seller;
+    private Addbike seller;
 
     // Getters and setters
     public int getId() {
@@ -58,19 +58,19 @@ public class LoginModel {
         this.otp = otp;
     }
 
-    public BikeBuyer getBuyer() {
+    public UserRegistration getBuyer() {
         return buyer;
     }
 
-    public void setBuyer(BikeBuyer buyer) {
+    public void setBuyer(UserRegistration buyer) {
         this.buyer = buyer;
     }
 
-    public BikeSeller getSeller() {
+    public Addbike getSeller() {
         return seller;
     }
 
-    public void setSeller(BikeSeller seller) {
+    public void setSeller(Addbike seller) {
         this.seller = seller;
     }
 }

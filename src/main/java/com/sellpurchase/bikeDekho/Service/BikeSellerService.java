@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.stream.Stream;
 
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Repo.BikeSellerRepo;
 
 @Service
@@ -17,20 +17,20 @@ public class BikeSellerService {
 	@Autowired
 	BikeSellerRepo bikeSellerRepo;
 
-	public BikeSeller findBikeById(Long id) {
+	public Addbike findBikeById(Long id) {
 		if (id == null || id <= 0) {
 			throw new IllegalArgumentException("Invalid product ID");
 		}
 
-		Optional<BikeSeller> bickOptional = bikeSellerRepo.findById(id);
+		Optional<Addbike> bickOptional = bikeSellerRepo.findById(id);
 		return bickOptional.orElse(null);
 	}
 
-	public BikeSeller saveBikeSeller(BikeSeller bikeSeller) {
+	public Addbike saveBikeSeller(Addbike bikeSeller) {
 		return bikeSellerRepo.save(bikeSeller);
 	}
 
-	public List<BikeSeller> getAllBickSellerData() {
+	public List<Addbike> getAllBickSellerData() {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.findAll();
 	}
@@ -40,7 +40,7 @@ public class BikeSellerService {
 		return bikeSellerRepo.deleteByid(id);
 	}
 
-	public List<BikeSeller> findBickSellerDataByIdAPI(Long id) {
+	public List<Addbike> findBickSellerDataByIdAPI(Long id) {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.findByid(id);
 	}
@@ -50,26 +50,26 @@ public class BikeSellerService {
 		return bikeSellerRepo.countById();
 	}
 
-	public BikeSeller findSellerByEmail(String email) {
+	public Addbike findSellerByEmail(String email) {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.findByemail(email);
 	}
 
-	public void savePasswordOfSeller(BikeSeller bikeSellerUser) {
+	public void savePasswordOfSeller(Addbike bikeSellerUser) {
 		// TODO Auto-generated method stub
 		bikeSellerRepo.save(bikeSellerUser);
 	}
 	
-	public List<BikeSeller> getAllSellerBikes() {
+	public List<Addbike> getAllSellerBikes() {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.findAll();
 	}
 
-	public List<BikeSeller> filterBikes(String brand, String year, String price, String fuel, String models,
+	public List<Addbike> filterBikes(String brand, String year, String price, String fuel, String models,
 			String veriant, String colour, String noOfOwner, String drivenKms) {
-		List<BikeSeller> bikes = bikeSellerRepo.findAll();
+		List<Addbike> bikes = bikeSellerRepo.findAll();
 
-		Stream<BikeSeller> bikeStream = bikes.stream();
+		Stream<Addbike> bikeStream = bikes.stream();
 
 		if (brand != null && !brand.trim().isEmpty()) {
 			bikeStream = bikeStream.filter(bike -> bike.getBrand().equalsIgnoreCase(brand.trim()));
@@ -110,8 +110,8 @@ public class BikeSellerService {
 		return bikeStream.collect(Collectors.toList());
 	}
 
-	public List<BikeSeller> searchBikes(String search) {
-		List<BikeSeller> bikes = bikeSellerRepo.findAll();
+	public List<Addbike> searchBikes(String search) {
+		List<Addbike> bikes = bikeSellerRepo.findAll();
 
 		if (search == null || search.trim().isEmpty()) {
 			return bikes;

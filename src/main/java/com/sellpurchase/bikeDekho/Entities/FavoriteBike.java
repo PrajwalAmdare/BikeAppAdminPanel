@@ -6,7 +6,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 
-
 @Entity
 public class FavoriteBike {
     @Id
@@ -14,45 +13,42 @@ public class FavoriteBike {
     private Long id;
 
     @ManyToOne
-    private BikeBuyer buyer;
+    private UserRegistration userRegistration;
 
     @ManyToOne
-    private BikeSeller seller;
+    private Addbike addbike;
 
     private boolean status;
 
-	public Long getId() {
-		return id;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public BikeBuyer getBuyer() {
-		return buyer;
-	}
+    public UserRegistration getUserRegistration() {
+        return userRegistration;
+    }
 
-	public void setBuyer(BikeBuyer buyer) {
-		this.buyer = buyer;
-	}
+    public void setUserRegistration(UserRegistration userRegistration) {
+        this.userRegistration = userRegistration;
+    }
 
-	public BikeSeller getSeller() {
-		return seller;
-	}
+    public Addbike getAddbike() {
+        return addbike;
+    }
 
-	public void setSeller(BikeSeller seller) {
-		this.seller = seller;
-	}
+    public void setAddbike(Addbike addbike) {
+        this.addbike = addbike;
+    }
 
-	public boolean isStatus() {
-		return status;
-	}
+    public boolean isStatus() {
+        return status;
+    }
 
-	public void setStatus(boolean status) {
-		this.status = status;
-	}
-
-
-    
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
 }

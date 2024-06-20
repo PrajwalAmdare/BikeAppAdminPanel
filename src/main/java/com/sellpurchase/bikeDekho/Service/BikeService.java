@@ -3,12 +3,13 @@ package com.sellpurchase.bikeDekho.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
@@ -31,15 +32,15 @@ public class BikeService {
 	BikeSellerService bikeSellerService;
 
 	public String addBikeToFavorites(Long buyerId, Long sellerId) {
-		Optional<BikeBuyer> buyerOptional = buyerRepository.findById(buyerId);
-		Optional<BikeSeller> sellerOptional = sellerRepository.findById(sellerId);
+		Optional<UserRegistration> buyerOptional = buyerRepository.findById(buyerId);
+		Optional<Addbike> sellerOptional = sellerRepository.findById(sellerId);
 
 		if (!buyerOptional.isPresent() || !sellerOptional.isPresent()) {
-			return "Invalid buyer or seller ID.";
+			return "Invalid user or bike ID.";
 		}
 
-		BikeBuyer buyer = buyerOptional.get();
-		BikeSeller seller = sellerOptional.get();
+		UserRegistration buyer = buyerOptional.get();
+		Addbike seller = sellerOptional.get();
 
 		// Check if the bike is already a favorite
 		Optional<FavoriteBike> existingFavorite = favouriteBikeRepo.findByBuyerAndSeller(buyer, seller);
@@ -56,16 +57,17 @@ public class BikeService {
 
 		return "Seller added to favorites successfully.";
 	}
+	
 
 	public List<BikeWithFavoriteStatus> getAllSellersWithFavoriteStatus(Long buyerId) {
 		List<BikeWithFavoriteStatus> sellersWithStatus = new ArrayList<>();
 
 		// Fetch all sellers
-		List<BikeSeller> sellers = sellerRepository.findAll();
+		List<Addbike> sellers = sellerRepository.findAll();
 
 		// Iterate through each seller and check if it's in favorites for the given
 		// buyer
-		for (BikeSeller seller : sellers) {
+		for (Addbike seller : sellers) {
 			boolean isFavorite = isSellerInFavoritesForBuyer(seller, buyerId);
 			sellersWithStatus.add(new BikeWithFavoriteStatus(seller, isFavorite));
 		}
@@ -73,21 +75,21 @@ public class BikeService {
 		return sellersWithStatus;
 	}
 
-	private boolean isSellerInFavoritesForBuyer(BikeSeller seller, Long buyerId) {
+	private boolean isSellerInFavoritesForBuyer(Addbike seller, Long buyerId) {
 		// Check if the seller is in favorites for the given buyer
 		return favouriteBikeRepo.existsBySellerIdAndBuyerId(seller.getId(), buyerId);
 	}
 
 	public String removeBikeFromFavorites(Long buyerId, Long sellerId) {
-		Optional<BikeBuyer> buyerOptional = buyerRepository.findById(buyerId);
-		Optional<BikeSeller> sellerOptional = sellerRepository.findById(sellerId);
+		Optional<UserRegistration> buyerOptional = buyerRepository.findById(buyerId);
+		Optional<Addbike> sellerOptional = sellerRepository.findById(sellerId);
 
 		if (!buyerOptional.isPresent() || !sellerOptional.isPresent()) {
 			return "Invalid buyer or seller ID.";
 		}
 
-		BikeBuyer buyer = buyerOptional.get();
-		BikeSeller seller = sellerOptional.get();
+		UserRegistration buyer = buyerOptional.get();
+		Addbike seller = sellerOptional.get();
 
 		// Get the favorite status for the buyer and the specified seller
 		Optional<FavoriteBike> favoriteStatusOptional = favouriteBikeRepo.findByBuyerAndSeller(buyer, seller);
@@ -106,11 +108,11 @@ public class BikeService {
 		List<BikeWithFavoriteStatus> bikesWithStatus = new ArrayList<>();
 
 		// Search for bikes
-		List<BikeSeller> sellers = bikeSellerService.searchBikes(search);
+		List<Addbike> sellers = bikeSellerService.searchBikes(search);
 
 		// Iterate through each seller and check if it's in favorites for the given
 		// buyer
-		for (BikeSeller seller : sellers) {
+		for (Addbike seller : sellers) {
 			boolean isFavorite = isSellerInFavoritesForBuyer(seller, buyerId);
 			bikesWithStatus.add(new BikeWithFavoriteStatus(seller, isFavorite));
 		}
@@ -124,11 +126,11 @@ public class BikeService {
 		List<BikeWithFavoriteStatus> bikesWithStatus = new ArrayList<>();
 
 // Filter bikes
-		List<BikeSeller> sellers = bikeSellerService.filterBikes(brand, year, price, fuel, models, veriant, colour,
+		List<Addbike> sellers = bikeSellerService.filterBikes(brand, year, price, fuel, models, veriant, colour,
 				noOfOwner, drivenKms);
 
 // Iterate through each seller and check if it's in favorites for the given buyer
-		for (BikeSeller seller : sellers) {
+		for (Addbike seller : sellers) {
 			boolean isFavorite = isSellerInFavoritesForBuyer(seller, buyerId);
 			bikesWithStatus.add(new BikeWithFavoriteStatus(seller, isFavorite));
 		}

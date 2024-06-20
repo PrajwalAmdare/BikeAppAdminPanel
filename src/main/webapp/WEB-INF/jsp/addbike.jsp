@@ -342,7 +342,7 @@ body {
 							 <div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">
 									State</label> <select id="state" name="state"
-									required="required"
+									required="required" onchange="getDistrictAccordingToState();"
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 									<option value="">Select State</option>
 									
@@ -351,8 +351,8 @@ body {
 							</div>
 							 <div style="display: flex; flex-direction: column;">
 								<label style="font-size: 13px; margin-bottom: 7px">
-									District</label> <select id="district" name="district"
-									required="required"
+									District</label> <select id="district" name="district" 
+									required="required" 
 									style="padding: 10px; border-radius: 5px; border: 1px solid #bfb8b8">
 									<option value="">Select District</option>
 									
@@ -430,34 +430,7 @@ body {
 						</div>
 					</form>
 				</div>
-				<!-- <div class='TableContainer'>
-					<div class="tablestyle">
-						<table class='MainTable'>
-							<thead class='tableheading'>
-								<tr>
-									<th>Sr No</th>
-									<th>Brand</th>
-									<th>Model</th>
-									<th>Action</th>
-								</tr>
-							</thead>
-							<tbody class='tablebody' id="">
-								<tr>
-									<td>1</td>
-									<td></td>
-									<td></td>
-									<td><a><i class="fa-solid fa-trash"
-											style="color: #eb070f; font-size: 18px; margin-top: 20px"></i></a></td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</div> -->
-				<!-- <div
-					style="display: flex; justify-content: center; margin-top: 20px">
-					<button
-						style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-				</div> -->
+			
 			</div>
 		</main>
 	</section>

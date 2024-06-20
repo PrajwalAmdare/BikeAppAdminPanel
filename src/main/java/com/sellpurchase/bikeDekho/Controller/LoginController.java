@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
@@ -164,8 +164,8 @@ public class LoginController {
             loginModelUser.setOtp(null);
             loginService.saveLoginModelUser(loginModelUser);
 
-            BikeBuyer bikeBuyerUser = bikeBuyerService.findBuyerByEmail(email);
-            BikeSeller bikeSellerUser = bikeSellerService.findSellerByEmail(email);
+            UserRegistration bikeBuyerUser = bikeBuyerService.findBuyerByEmail(email);
+            Addbike bikeSellerUser = bikeSellerService.findSellerByEmail(email);
 
             if (bikeBuyerUser != null) {
                 bikeBuyerUser.setPassword(newPassword);

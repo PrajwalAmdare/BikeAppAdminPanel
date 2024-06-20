@@ -40,6 +40,11 @@ $(document).ready(function() {
         formData.append("price", $('#price').val());
         formData.append("colour", $('#colour').val());
         formData.append("email", $('#email').val());
+        formData.append("fuel", $('#fuel').val());
+        formData.append("noOfOwner", $('#noOfOwner').val());
+        formData.append("rto", $('#rto').val());
+        formData.append("state", $('#state').val());
+        formData.append("district", $('#district').val());
        
         formData.append("insurance", $('#insurance').val());
         formData.append("bike1image", $('#bike1image')[0].files[0]);
@@ -96,7 +101,7 @@ function getModelAccordingToBrand(){
 	var brandName = $("#brand").val();
 	//alert(brandName);
 	
-	$.get("/getModelByBrand",
+	$.get("getModelByBrand",
 	       {brand: brandName}, 
 	       function(data){
 					var modelDrpdwon = $("#models");
@@ -112,7 +117,7 @@ function getVariantAccordingToModel(){
 	var modelName = $("#models").val();
 	//alert(modelName);
 	
-	$.get("/getVariantByModel",
+	$.get("getVariantByModel",
 	       {model: modelName}, 
 	       function(data){
 					var variantDrpdwon = $("#veriant");
@@ -120,6 +125,54 @@ function getVariantAccordingToModel(){
 					variantDrpdwon.append('<option value="">Select Variant</option>');
 					$.each(data,function(index,veriant){
 						variantDrpdwon.append("<option value='"+veriant.veriant+"'>" +veriant.veriant+ "</option>");	
+					});
+				});
+}
+
+
+
+//state
+
+
+// get all brand in dropdown
+$(document).ready(function() {
+	//alert("hello");
+    $.ajax({
+		 		type: "GET",
+		 		url: "getAllState",
+		 		contentType: "application/json",
+		 		
+		 		asynch: false,
+		 		success: function(data){
+		 			
+		 			var state ="";
+		 			
+		 			 for (var i = 0; i < data.length; i++) {
+		 				state += "<option value = '" + data[i].stateId + "'>" + data[i].stateName + " </option>";
+					} 
+
+		 			$("#state").append(state); 
+		 			 
+		 			
+		 		},
+		 		error: function(){
+		 			alert("data not fetch");
+		 		}
+	 });
+});
+
+function getDistrictAccordingToState(){
+	var stateId = $("#state").val();
+	//alert(stateId);
+	
+	$.get("getAllDistrictsByStateId",
+	       {stateId: stateId}, 
+	       function(data){
+					var modelDrpdwon = $("#district");
+					modelDrpdwon.empty();
+					modelDrpdwon.append('<option value="">Select District</option>');
+					$.each(data,function(index,model){
+						modelDrpdwon.append("<option value='"+model.districtName+"'>" +model.districtName+ "</option>");	
 					});
 				});
 }

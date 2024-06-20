@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.sellpurchase.bikeDekho.Entities.BikeBuyer;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
 
 @Service
@@ -14,12 +14,12 @@ public class BikeBuyerService {
 	@Autowired
 	BikeBuyerRepo bikeBuyerRepo ;
 
-	public BikeBuyer buyerRegister(BikeBuyer bikeBuyer) {
+	public UserRegistration buyerRegister(UserRegistration bikeBuyer) {
 		return bikeBuyerRepo.save(bikeBuyer);
 		
 	}
 
-	public List<BikeBuyer> findAllBuyers() {
+	public List<UserRegistration> findAllBuyers() {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findAll();
 	}
@@ -29,12 +29,12 @@ public class BikeBuyerService {
 		return bikeBuyerRepo.deleteByid(id);
 	}
 
-	public BikeBuyer findById(Long id) {
+	public UserRegistration findById(Long id) {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findByid(id);
 	}
 
-	public void updateRegisteredBuyer(BikeBuyer bikeBuyer) {
+	public void updateRegisteredBuyer(UserRegistration bikeBuyer) {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(bikeBuyer);
 	}
@@ -44,19 +44,19 @@ public class BikeBuyerService {
 		return bikeBuyerRepo.countById();
 	}
 
-	public BikeBuyer findBuyerByEmail(String email) {
+	public UserRegistration findBuyerByEmail(String email) {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findByemail(email);
 	}
 
 
 
-	public void updateBuyerPassword(BikeBuyer user) {
+	public void updateBuyerPassword(UserRegistration user) {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(user);
 	}
 
-	public void savePasswordOfBuyer(BikeBuyer user) {
+	public void savePasswordOfBuyer(UserRegistration user) {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(user);
 	}

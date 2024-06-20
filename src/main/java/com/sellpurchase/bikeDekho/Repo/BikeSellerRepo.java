@@ -9,20 +9,20 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import com.sellpurchase.bikeDekho.Entities.BikeSeller;
+import com.sellpurchase.bikeDekho.Entities.Addbike;
 
 @Repository
-public interface BikeSellerRepo extends JpaRepository<BikeSeller, Long> {
+public interface BikeSellerRepo extends JpaRepository<Addbike, Long> {
 
-	Optional<BikeSeller> findById(Long id);
+	Optional<Addbike> findById(Long id);
 
 	@Transactional
 	int deleteByid(Long id);
 
-	List<BikeSeller> findByid(Long id);
+	List<Addbike> findByid(Long id);
 	
 	@Query(value = "select count(id) from bike_seller" ,nativeQuery = true)
 	int countById();
 
-	BikeSeller findByemail(String email);
+	Addbike findByemail(String email);
 }
