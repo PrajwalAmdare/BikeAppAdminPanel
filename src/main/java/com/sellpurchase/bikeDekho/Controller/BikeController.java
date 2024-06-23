@@ -18,10 +18,8 @@ import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
-import com.sellpurchase.bikeDekho.Repo.FavouriteBikeRepo;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
-import com.sellpurchase.bikeDekho.Service.BikeService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,23 +30,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class BikeController {
 	
-	@Autowired
+	/*@Autowired
     BikeSellerService bikeSellerService;
 
     @Autowired
-    BikeBuyerService bikeBuyerService;
+    BikeBuyerService bikeBuyerService;*/
+	/*
+	 * @Autowired BikeService bikeService;
+	 */
     
-    @Autowired
-    BikeService bikeService;
+   /* @Autowired
+    BikeBuyerRepo buyerRepository;*/
     
-    @Autowired
-    BikeBuyerRepo buyerRepository;
-    
-    @Autowired
-    FavouriteBikeRepo favouriteBikeRepo;
+	/*
+	 * @Autowired FavouriteBikeRepo favouriteBikeRepo;
+	 */
     
     
-    @PostMapping("/LikeBike")
+   /* @PostMapping("/LikeBike")
     public ResponseEntity<ApiResponse<String>> addToFavorites(@RequestParam Long buyerId, @RequestParam Long sellerId) {
         String response = bikeService.addBikeToFavorites(buyerId, sellerId);
         ApiResponse<String> apiResponse = new ApiResponse<>(HttpStatus.OK, response, null);
@@ -88,5 +87,5 @@ public class BikeController {
         return ResponseEntity.ok(apiResponse);
     }
     
-
+*/
 }

@@ -8,6 +8,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 
 @Entity
+
 public class LoginModel {
 
     @Id
@@ -15,15 +16,12 @@ public class LoginModel {
     private int id;
     private String email;
     private String password;
+    private String mobileNo;
     private String otp;
 
     @ManyToOne
-    @JoinColumn(name = "buyer_id", referencedColumnName = "id")
-    private UserRegistration buyer;
-
-    @ManyToOne
-    @JoinColumn(name = "seller_id", referencedColumnName = "id")
-    private Addbike seller;
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    private UserRegistration user;
 
     // Getters and setters
     public int getId() {
@@ -50,6 +48,14 @@ public class LoginModel {
         this.password = password;
     }
 
+    public String getMobileNo() {
+        return mobileNo;
+    }
+
+    public void setMobileNo(String mobileNo) {
+        this.mobileNo = mobileNo;
+    }
+
     public String getOtp() {
         return otp;
     }
@@ -58,19 +64,15 @@ public class LoginModel {
         this.otp = otp;
     }
 
-    public UserRegistration getBuyer() {
-        return buyer;
+    public UserRegistration getUser() {
+        return user;
     }
 
-    public void setBuyer(UserRegistration buyer) {
-        this.buyer = buyer;
-    }
-
-    public Addbike getSeller() {
-        return seller;
-    }
-
-    public void setSeller(Addbike seller) {
-        this.seller = seller;
+    public void setUser(UserRegistration user) {
+        this.user = user;
     }
 }
+
+
+  
+
