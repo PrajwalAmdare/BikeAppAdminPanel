@@ -14,11 +14,12 @@ public class BikeBuyerService {
 	@Autowired
 	BikeBuyerRepo bikeBuyerRepo ;
 
-	public UserRegistration buyerRegister(UserRegistration bikeBuyer) {
-		return bikeBuyerRepo.save(bikeBuyer);
-		
-	}
+	
 
+	public UserRegistration userRegister(UserRegistration userRegistration) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.save(userRegistration);
+	}
 	public List<UserRegistration> findAllBuyers() {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findAll();
@@ -60,5 +61,7 @@ public class BikeBuyerService {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(user);
 	}
+
+	
 
 }

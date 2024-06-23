@@ -3,12 +3,14 @@ package com.sellpurchase.bikeDekho.Controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.Addbike;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
@@ -20,6 +22,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -40,42 +43,49 @@ public class LoginController {
 	
 	@PostMapping("/loginAction")
 	public ResponseEntity<Map<String, Object>> checkLogin(@RequestBody LoginModel login, HttpServletRequest req, HttpServletResponse res) throws IOException {
-
 	    String email = login.getEmail();
+	    String mobileNo = login.getMobileNo();
 	    String password = login.getPassword();
 
-	    LoginModel loginResult = loginService.findByEmail(email);
+	    LoginModel loginResult = null;
+	    String notFoundMessage = "Email or Mobile number not found";
+
+	    // Check login by email
+	    if (email != null && !email.isEmpty()) {
+	        loginResult = loginService.findByEmail(email);
+	        notFoundMessage = "Email not found";
+	    } 
+	    
+	    // Check login by mobile number only if loginResult is still null
+	    if (loginResult == null && mobileNo != null && !mobileNo.isEmpty()) {
+	        loginResult = loginService.findByMobileNo(mobileNo);
+	        notFoundMessage = "Mobile number not found";
+	    }
 
 	    if (loginResult == null) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", "Email not found", email, null, null, null));
+	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", notFoundMessage, null, null));
 	    } else {
 	        if (loginResult.getPassword().equals(password)) {
-	            Long buyerId = loginResult.getBuyer() != null ? loginResult.getBuyer().getId() : null;
-	            Long sellerId = loginResult.getSeller() != null ? loginResult.getSeller().getId() : null;
+	            UserRegistration userRegistration = loginResult.getUser();
+	            long userId = userRegistration != null ? userRegistration.getId() : 0;
 
-	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", email, password, buyerId, sellerId));
+	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", userId, userRegistration));
 	        } else {
-	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", email, null, null, null));
+	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", null, null));
 	        }
 	    }
 	}
 
-	private Map<String, Object> createResponse(String status, String message, String email, String password, Long buyerId, Long sellerId) {
+	private Map<String, Object> createResponse(String status, String message, Long userId, UserRegistration userRegistration) {
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("status", status);
 	    response.put("message", message);
-	    response.put("email", email);
-	    if (password != null) {
-	        response.put("password", password);
-	    }
-	    if (buyerId != null) {
-	        response.put("buyerId", buyerId);
-	    }
-	    if (sellerId != null) {
-	        response.put("sellerId", sellerId);
-	    }
+	    response.put("userId", userId);
+	    response.put("userRegistration", userRegistration);
 	    return response;
 	}
+
+
 
 
 
@@ -197,6 +207,11 @@ public class LoginController {
     }
 
 
-      
+    @GetMapping("/findAllLoginData")
+	public List<LoginModel> getAllBuyer(LoginModel loginModel) {
+		List<LoginModel> data = loginService.findAllLoginData();
+		return data;
+	}
+
 }
 

@@ -26,16 +26,17 @@ public class BikeBuyerController {
 	@Autowired
 	LoginService loginService;
 	
-	@PostMapping("/buyerRegister")
-	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration bikeBuyer) {
+	@PostMapping("/userRegister")
+	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration userRegistration) {
 	    ApiResponse<UserRegistration> response;
-	    if (bikeBuyer == null) {
+	    if (userRegistration == null) {
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Invalid request body.", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
 
-	    String email = bikeBuyer.getEmail();
-	    String password = bikeBuyer.getPassword();
+	    String email = userRegistration.getEmail();
+	    String password = userRegistration.getPassword();
+	    String mobileNo = userRegistration.getMobileNo();
 
 	    // Check if the email already exists in BikeBuyer service
 	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
@@ -44,25 +45,27 @@ public class BikeBuyerController {
 	    }
 
 	    try {
-	        // Save the BikeBuyer first
-	        UserRegistration savedBuyer = bikeBuyerService.buyerRegister(bikeBuyer);
+	        // Save the UserRegistration first
+	        UserRegistration savedUser = bikeBuyerService.userRegister(userRegistration);
 
 	        // Create and set LoginModel
 	        LoginModel login = new LoginModel();
 	        login.setEmail(email);
 	        login.setPassword(password);
-	        login.setBuyer(savedBuyer);  // Set the reference to the saved BikeBuyer
+	        login.setMobileNo(mobileNo);
+	        login.setUser(savedUser);  // Set the reference to the saved UserRegistration
 
 	        // Save the LoginModel
 	        loginService.addBuyerLogin(login);
 
-	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", savedBuyer);
+	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", savedUser);
 	        return ResponseEntity.ok(response);
 	    } catch (Exception e) {
-	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Buyer registration failed.", bikeBuyer);
+	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Buyer registration failed.", userRegistration);
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
 	    }
 	}
+
 
 
 

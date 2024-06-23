@@ -10,4 +10,6 @@ public interface LoginRepo extends JpaRepository<LoginModel, Integer>{
 
 	LoginModel findByemail(String email);
 
+	LoginModel findBymobileNo(String mobileNo);
+
 }

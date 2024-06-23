@@ -38,7 +38,6 @@ import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeSellerService;
-import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
@@ -62,8 +61,9 @@ public class BikeSellerController {
 	@Autowired
 	ServletContext servletContext;
 
-	@Autowired
-	BikeService bikeService;
+	/*
+	 * @Autowired BikeService bikeService;
+	 */
 
 	@PostMapping("/saveORupdateBikeSeller")
 	public ResponseEntity<ApiResponse<Addbike>> saveORupdateBikeSeller(
@@ -123,7 +123,7 @@ public class BikeSellerController {
 	    LoginModel loginModel = new LoginModel();
 	    loginModel.setEmail(email);
 	    loginModel.setPassword(password);
-	    loginModel.setSeller(savedSeller);  // Set the reference to the saved BikeSeller
+	    //loginModel.setSeller(savedSeller);  // Set the reference to the saved BikeSeller
 
 	    loginService.saveOrUpdateLogin(loginModel);
 
@@ -171,7 +171,7 @@ public class BikeSellerController {
 			String veriant, String drivenKms, String location, String phoneNo, String vehicalNo, String price,
 			String colour, String email, String insurance, String password, String fuel, String noOfOwner, String rto,
 			String state, String district) {
-		bikeSeller.setSellername(sellername);
+		
 		bikeSeller.setBrand(brand);
 		bikeSeller.setYear(year);
 		bikeSeller.setModels(models);
@@ -227,65 +227,80 @@ public class BikeSellerController {
 	
 	//**
 
-	@GetMapping("/filterBikesWithFavoriteStatus")
-	public ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>> filterBikesWithFavoriteStatus(
-	        @RequestParam Long buyerId,
-	        @RequestParam(required = false) String brand,
-	        @RequestParam(required = false) String year, 
-	        @RequestParam(required = false) String price,
-	        @RequestParam(required = false) String fuel, 
-	        @RequestParam(required = false) String models,
-	        @RequestParam(required = false) String veriant, 
-	        @RequestParam(required = false) String colour,
-	        @RequestParam(required = false) String noOfOwner, 
-	        @RequestParam(required = false) String drivenKms) {
-	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.filterBikesWithFavoriteStatus(buyerId, brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms);
-	    
-	    // Constructing the response map
-	    Map<String, List<BikeWithFavoriteStatus>> response = new LinkedHashMap<>();
-	    response.put("seller1", bikesWithStatus);
-	    
-	    return ResponseEntity.ok(response);
-	}
+	/*
+	 * @GetMapping("/filterBikesWithFavoriteStatus") public
+	 * ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>>
+	 * filterBikesWithFavoriteStatus(
+	 * 
+	 * @RequestParam Long buyerId,
+	 * 
+	 * @RequestParam(required = false) String brand,
+	 * 
+	 * @RequestParam(required = false) String year,
+	 * 
+	 * @RequestParam(required = false) String price,
+	 * 
+	 * @RequestParam(required = false) String fuel,
+	 * 
+	 * @RequestParam(required = false) String models,
+	 * 
+	 * @RequestParam(required = false) String veriant,
+	 * 
+	 * @RequestParam(required = false) String colour,
+	 * 
+	 * @RequestParam(required = false) String noOfOwner,
+	 * 
+	 * @RequestParam(required = false) String drivenKms) {
+	 * List<BikeWithFavoriteStatus> bikesWithStatus =
+	 * bikeService.filterBikesWithFavoriteStatus(buyerId, brand, year, price, fuel,
+	 * models, veriant, colour, noOfOwner, drivenKms);
+	 * 
+	 * // Constructing the response map Map<String, List<BikeWithFavoriteStatus>>
+	 * response = new LinkedHashMap<>(); response.put("seller1", bikesWithStatus);
+	 * 
+	 * return ResponseEntity.ok(response); }
+	 */
 
 //**
-	@GetMapping("/searchBikesWithFavoriteStatus")
-	public ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>> searchBikesWithFavoriteStatus(
-	        @RequestParam(required = false) String search, @RequestParam Long buyerId) {
-
-	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.searchBikesWithFavoriteStatus(search, buyerId);
-
-	    // Constructing the response map
-	    Map<String, List<BikeWithFavoriteStatus>> response = new LinkedHashMap<>();
-	    response.put("seller1", bikesWithStatus);
-
-	    return ResponseEntity.ok(response);
-	}
-
+	/*
+	 * @GetMapping("/searchBikesWithFavoriteStatus") public
+	 * ResponseEntity<Map<String, List<BikeWithFavoriteStatus>>>
+	 * searchBikesWithFavoriteStatus(
+	 * 
+	 * @RequestParam(required = false) String search, @RequestParam Long buyerId) {
+	 * 
+	 * List<BikeWithFavoriteStatus> bikesWithStatus =
+	 * bikeService.searchBikesWithFavoriteStatus(search, buyerId);
+	 * 
+	 * // Constructing the response map Map<String, List<BikeWithFavoriteStatus>>
+	 * response = new LinkedHashMap<>(); response.put("seller1", bikesWithStatus);
+	 * 
+	 * return ResponseEntity.ok(response); }
+	 */
 	//**
-	@GetMapping("/getAllSellersWithFavoriteStatus")
-	public ResponseEntity<Map<String, List<Map<String, Object>>>> getAllSellersWithFavoriteStatus(@RequestParam Long buyerId) {
-	    List<BikeWithFavoriteStatus> bikesWithStatus = bikeService.getAllSellersWithFavoriteStatus(buyerId);
-
-	    // Constructing the response map
-	    Map<String, List<Map<String, Object>>> response = new LinkedHashMap<>();
-	    List<Map<String, Object>> bikeList = new ArrayList<>();
-
-	    // Grouping bikes by seller name and then creating seller keys
-	    for (BikeWithFavoriteStatus bikeWithStatus : bikesWithStatus) {
-	        Map<String, Object> bikeMap = new LinkedHashMap<>();
-	        bikeMap.put("seller", bikeWithStatus.getSeller());
-	        bikeMap.put("favoriteStatus", bikeWithStatus.isFavoriteStatus());
-	        bikeList.add(bikeMap);
-	    }
-
-	    // Adding bike list to the response map with a single key "seller1"
-	    response.put("seller1", bikeList);
-
-	    return ResponseEntity.ok(response);
-	}
-
-
+	/*
+	 * @GetMapping("/getAllSellersWithFavoriteStatus") public
+	 * ResponseEntity<Map<String, List<Map<String, Object>>>>
+	 * getAllSellersWithFavoriteStatus(@RequestParam Long buyerId) {
+	 * List<BikeWithFavoriteStatus> bikesWithStatus =
+	 * bikeService.getAllSellersWithFavoriteStatus(buyerId);
+	 * 
+	 * // Constructing the response map Map<String, List<Map<String, Object>>>
+	 * response = new LinkedHashMap<>(); List<Map<String, Object>> bikeList = new
+	 * ArrayList<>();
+	 * 
+	 * // Grouping bikes by seller name and then creating seller keys for
+	 * (BikeWithFavoriteStatus bikeWithStatus : bikesWithStatus) { Map<String,
+	 * Object> bikeMap = new LinkedHashMap<>(); bikeMap.put("seller",
+	 * bikeWithStatus.getSeller()); bikeMap.put("favoriteStatus",
+	 * bikeWithStatus.isFavoriteStatus()); bikeList.add(bikeMap); }
+	 * 
+	 * // Adding bike list to the response map with a single key "seller1"
+	 * response.put("seller1", bikeList);
+	 * 
+	 * return ResponseEntity.ok(response); }
+	 * 
+	 */
 
 
 	 

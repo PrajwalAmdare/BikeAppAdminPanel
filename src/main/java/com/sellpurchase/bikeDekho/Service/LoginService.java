@@ -1,5 +1,7 @@
 package com.sellpurchase.bikeDekho.Service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +38,16 @@ public class LoginService {
 		// TODO Auto-generated method stub
 		user.setOtp(otp);
 		loginRepo.save(user);
+	}
+
+	public LoginModel findByMobileNo(String mobileNo) {
+		// TODO Auto-generated method stub
+		return loginRepo.findBymobileNo(mobileNo);
+	}
+
+	public List<LoginModel> findAllLoginData() {
+		// TODO Auto-generated method stub
+		return loginRepo.findAll();
 	}
 
 	
