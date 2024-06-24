@@ -14,14 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
-import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
+import com.sellpurchase.bikeDekho.Service.UserService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
-public class BikeBuyerController {
+public class UserController {
 
 	@Autowired
-	BikeBuyerService bikeBuyerService;
+	UserService bikeBuyerService;
 	
 	@Autowired
 	LoginService loginService;
@@ -30,7 +30,7 @@ public class BikeBuyerController {
 	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration userRegistration) {
 	    ApiResponse<UserRegistration> response;
 	    if (userRegistration == null) {
-	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Invalid request body.", null);
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User registration failed: Invalid request body.", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
 
@@ -40,7 +40,7 @@ public class BikeBuyerController {
 
 	    // Check if the email already exists in BikeBuyer service
 	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
-	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Buyer registration failed: Email already exists.", null);
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User registration failed: Email already exists.", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
 

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 
 @Repository
-public interface BikeBuyerRepo extends JpaRepository<UserRegistration, Long> {
+public interface UserRepo extends JpaRepository<UserRegistration, Long> {
 
 
 	

@@ -12,14 +12,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Entities.Addbike;
+import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.BikeWithFavoriteStatus;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
-import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
-import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
-import com.sellpurchase.bikeDekho.Service.BikeSellerService;
+import com.sellpurchase.bikeDekho.Repo.UserRepo;
+import com.sellpurchase.bikeDekho.Service.BikeService;
+import com.sellpurchase.bikeDekho.Service.FevBikeService;
+import com.sellpurchase.bikeDekho.Service.UserService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +30,64 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController
-public class BikeController {
+public class FevBikeController {
+	
+	
+	
+	@Autowired
+	FevBikeService fevBikeService;
+	
+	
+	
+    @PostMapping("/LikeBike")
+    public ResponseEntity<ApiResponse<String>> addFavoriteBike(
+            @RequestParam Long userId,
+            @RequestParam Long bikeId) {
+
+        ApiResponse<String> response;
+
+        try {
+        	fevBikeService.addFavoriteBike(userId, bikeId);
+            response = new ApiResponse<>(HttpStatus.OK, "Bike added to favorites successfully", null);
+            return ResponseEntity.ok().body(response);
+        } catch (Exception e) {
+            response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to add bike to favorites", null);
+            return ResponseEntity.status(response.getStatus()).body(response);
+        }
+    }
+
+
+    
+    @GetMapping("/getFavoriteBikesByBuyerId")
+    public ResponseEntity<List<AddBikeDTO>> getAllBikesWithLikeStatus(@RequestParam(name = "userId") Long userId) {
+        List<AddBikeDTO> bikesWithStatus = fevBikeService.getFavoriteBikesByBuyerId(userId);
+        return ResponseEntity.ok().body(bikesWithStatus);
+    }
+    
+
+    // Endpoint to remove a bike from favorites (dislike)
+    @PostMapping("/DislikeBike")
+    public ResponseEntity<ApiResponse<String>> removeFavoriteBike(
+            @RequestParam(name = "userId") Long userId,
+            @RequestParam(name = "bikeId") Long bikeId) {
+
+        ApiResponse<String> response;
+
+        try {
+        	fevBikeService.removeFavoriteBike(userId, bikeId);
+            response = new ApiResponse<>(HttpStatus.OK, "Bike removed from favorites successfully", null);
+            return ResponseEntity.ok().body(response);
+        } catch (Exception e) {
+            response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to remove bike from favorites", null);
+            return ResponseEntity.status(response.getStatus()).body(response);
+        }
+    }
+	
+	
+	
+	
+	
+	
 	
 	/*@Autowired
     BikeSellerService bikeSellerService;

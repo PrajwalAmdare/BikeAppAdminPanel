@@ -5,17 +5,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.sellpurchase.bikeDekho.Service.BikeBuyerService;
-import com.sellpurchase.bikeDekho.Service.BikeSellerService;
+import com.sellpurchase.bikeDekho.Service.UserService;
+import com.sellpurchase.bikeDekho.Service.BikeService;
 
 @Controller
 public class JSPController {
 	
 	@Autowired
-	BikeBuyerService bikeBuyerService;
+	UserService bikeBuyerService;
 
 	@Autowired
-	BikeSellerService bikeSellerService;
+	BikeService bikeSellerService;
 	
 	@GetMapping("/home")
 	public String getIndex(Model model) {

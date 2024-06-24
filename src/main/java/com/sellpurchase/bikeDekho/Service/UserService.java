@@ -6,13 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Repo.BikeBuyerRepo;
+import com.sellpurchase.bikeDekho.Repo.UserRepo;
 
 @Service
-public class BikeBuyerService {
+public class UserService {
 
 	@Autowired
-	BikeBuyerRepo bikeBuyerRepo ;
+	UserRepo bikeBuyerRepo ;
 
 	
 
@@ -60,6 +60,10 @@ public class BikeBuyerService {
 	public void savePasswordOfBuyer(UserRegistration user) {
 		// TODO Auto-generated method stub
 		bikeBuyerRepo.save(user);
+	}
+	public UserRegistration findUserById(Long userId) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findByid(userId);
 	}
 
 	

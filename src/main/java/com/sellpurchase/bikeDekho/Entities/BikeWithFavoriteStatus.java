@@ -1,19 +1,19 @@
 package com.sellpurchase.bikeDekho.Entities;
 
 public class BikeWithFavoriteStatus {
-    private Addbike seller;
+    private AddBike seller;
     private boolean favoriteStatus;
 
-    public BikeWithFavoriteStatus(Addbike seller, boolean favoriteStatus) {
+    public BikeWithFavoriteStatus(AddBike seller, boolean favoriteStatus) {
         this.seller = seller;
         this.favoriteStatus = favoriteStatus;
     }
 
-	public Addbike getSeller() {
+	public AddBike getSeller() {
 		return seller;
 	}
 
-	public void setSeller(Addbike seller) {
+	public void setSeller(AddBike seller) {
 		this.seller = seller;
 	}
 

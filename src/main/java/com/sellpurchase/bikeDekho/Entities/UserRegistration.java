@@ -6,6 +6,10 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Transient;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -24,8 +28,10 @@ public class UserRegistration {
     @Transient
     private String otp;
 
-    @OneToMany(mappedBy = "userRegistration")
-    private List<Addbike> bikes;
+    @OneToMany(mappedBy = "user")
+    @JsonManagedReference
+    private List<AddBike> bikes = new ArrayList<>();
+
 
     public Long getId() {
         return id;
@@ -91,11 +97,16 @@ public class UserRegistration {
         this.otp = otp;
     }
 
-    public List<Addbike> getBikes() {
+    public List<AddBike> getBikes() {
         return bikes;
     }
 
-    public void setBikes(List<Addbike> bikes) {
+    public void setBikes(List<AddBike> bikes) {
         this.bikes = bikes;
+    }
+    
+    public void addBike(AddBike bike) {
+        bikes.add(bike);
+        bike.setUser(this); // Bidirectional relationship maintenance
     }
 }

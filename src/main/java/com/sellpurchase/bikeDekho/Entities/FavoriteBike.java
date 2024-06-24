@@ -16,7 +16,7 @@ public class FavoriteBike {
     private UserRegistration userRegistration;
 
     @ManyToOne
-    private Addbike addbike;
+    private AddBike addbike;
 
     private boolean status;
 
@@ -36,11 +36,11 @@ public class FavoriteBike {
         this.userRegistration = userRegistration;
     }
 
-    public Addbike getAddbike() {
+    public AddBike getAddbike() {
         return addbike;
     }
 
-    public void setAddbike(Addbike addbike) {
+    public void setAddbike(AddBike addbike) {
         this.addbike = addbike;
     }
 
@@ -51,4 +51,9 @@ public class FavoriteBike {
     public void setStatus(boolean status) {
         this.status = status;
     }
+
+	public boolean isEmpty() {
+		// TODO Auto-generated method stub
+		return id == null && userRegistration == null && addbike == null;
+	}
 }
