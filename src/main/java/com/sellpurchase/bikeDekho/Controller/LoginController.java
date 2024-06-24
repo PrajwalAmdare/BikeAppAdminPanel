@@ -10,8 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Entities.AddBike;
+
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.UserService;
 import com.sellpurchase.bikeDekho.Service.BikeService;
@@ -22,6 +21,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,7 +33,7 @@ public class LoginController {
 	LoginService loginService;
 	
 	@Autowired
-	UserService bikeBuyerService;
+	UserService userService;
 	
 	@Autowired
 	BikeService bikeSellerService;
@@ -77,7 +77,7 @@ public class LoginController {
 	}
 
 	private Map<String, Object> createResponse(String status, String message, Long userId, UserRegistration userRegistration) {
-	    Map<String, Object> response = new HashMap<>();
+	    Map<String, Object> response = new LinkedHashMap<>();
 	    response.put("status", status);
 	    response.put("message", message);
 	    response.put("userId", userId);
@@ -160,41 +160,43 @@ public class LoginController {
 		}
 
       }
-		/*
-		 * // reset password
-		 * 
-		 * @PostMapping("/resetPassword") public Map<String, String>
-		 * resetPasswordWithOTP(@RequestParam("email") String email,
-		 * 
-		 * @RequestParam("otp") String otp,
-		 * 
-		 * @RequestParam("newPassword") String newPassword) { Map<String, String>
-		 * response = new HashMap<>();
-		 * 
-		 * LoginModel loginModelUser = loginService.findByEmail(email); if
-		 * (loginModelUser != null && otp.equals(loginModelUser.getOtp())) { // Update
-		 * password in LoginModel loginModelUser.setPassword(newPassword);
-		 * loginModelUser.setOtp(null); loginService.saveLoginModelUser(loginModelUser);
-		 * 
-		 * UserRegistration bikeBuyerUser = bikeBuyerService.findBuyerByEmail(email);
-		 * Addbike bikeSellerUser = bikeSellerService.findSellerByEmail(email);
-		 * 
-		 * if (bikeBuyerUser != null) { bikeBuyerUser.setPassword(newPassword);
-		 * bikeBuyerService.savePasswordOfBuyer(bikeBuyerUser); response.put("status",
-		 * "success"); response.put("message",
-		 * "Password reset successfully for BikeBuyer"); response.put("email", email);
-		 * response.put("password", newPassword); return response; } else if
-		 * (bikeSellerUser != null) { bikeSellerUser.setPassword(newPassword);
-		 * bikeSellerService.savePasswordOfSeller(bikeSellerUser);
-		 * response.put("status", "success"); response.put("message",
-		 * "Password reset successfully for BikeSeller"); response.put("email", email);
-		 * response.put("password", newPassword); return response; } else {
-		 * response.put("status", "error"); response.put("message",
-		 * "Associated user not found"); return response; } }
-		 * 
-		 * // If OTP or email does not match response.put("status", "error");
-		 * response.put("message", "Invalid OTP or email"); return response; }
-		 */
+		
+    @PostMapping("/resetPassword")
+    public Map<String, String> resetPasswordWithOTP(@RequestParam("email") String email, 
+                                                    @RequestParam("otp") String otp,
+                                                    @RequestParam("newPassword") String newPassword) {
+        Map<String, String> response = new HashMap<>();
+        
+        LoginModel loginModelUser = loginService.findByEmail(email);
+        if (loginModelUser != null && otp.equals(loginModelUser.getOtp())) {
+            // Update password in LoginModel
+            loginModelUser.setPassword(newPassword);
+            loginModelUser.setOtp(null);
+            loginService.saveLoginModelUser(loginModelUser);
+            
+            UserRegistration userRegister = userService.findBuyerByEmail(email);
+            
+            if (userRegister != null) {
+                userRegister.setPassword(newPassword);
+                userService.savePasswordOfBuyer(userRegister);
+                response.put("status", "success");
+                response.put("message", "Password reset successfully for User");
+                response.put("email", email);
+                response.put("password", newPassword);
+                return response;
+            } else {
+                response.put("status", "error");
+                response.put("message", "Associated user not found");
+                return response;
+            }
+        } else {
+            // If OTP or email does not match
+            response.put("status", "error");
+            response.put("message", "Invalid OTP or email");
+            return response;
+        }
+    }
+
 
 
     @GetMapping("/findAllLoginData")
