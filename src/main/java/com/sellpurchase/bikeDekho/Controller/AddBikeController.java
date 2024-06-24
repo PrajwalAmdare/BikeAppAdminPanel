@@ -133,7 +133,7 @@ public class AddBikeController {
 
 	// delete seller By ID
 
-	@PostMapping("/deleteBickDataById")
+	@PostMapping("/deleteBikeDataById")
 	@ResponseBody
 	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody AddBike bike) {
 		int i = bikeSellerService.deleteById(bike.getId());
@@ -145,7 +145,7 @@ public class AddBikeController {
 
 	// FIND Seller DATA BY ID
 
-	@PostMapping("/findBickDataByIdAPI")
+	@PostMapping("/findBikeDataByIdAPI")
 	@ResponseBody
 	public List<AddBike> findBickSellerDataByIdAPI(@RequestBody AddBike bike) {
 		System.out.println("id: " + bike.getId());

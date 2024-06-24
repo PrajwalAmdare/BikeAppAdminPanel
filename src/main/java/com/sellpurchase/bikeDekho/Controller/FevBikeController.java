@@ -19,7 +19,7 @@ public class FevBikeController {
 	@Autowired
 	FevBikeService fevBikeService;
 
-	@PostMapping("/LikeBike")
+	@PostMapping("/AddToFevByuserIdBikeId")
 	public ResponseEntity<ApiResponse<String>> addFavoriteBike(@RequestParam Long userId, @RequestParam Long bikeId) {
 
 		ApiResponse<String> response;
@@ -35,13 +35,13 @@ public class FevBikeController {
 		}
 	}
 
-	@GetMapping("/getFavoriteBikesByBuyerId")
+	@GetMapping("/getFavoriteBikesByUserId")
 	public ResponseEntity<List<AddBikeDTO>> getAllBikesWithLikeStatus(@RequestParam Long userId) {
 		List<AddBikeDTO> bikesWithStatus = fevBikeService.getFavoriteBikesByBuyerId(userId);
 		return ResponseEntity.ok().body(bikesWithStatus);
 	}
 
-	@PostMapping("/DislikeBike")
+	@PostMapping("/DislikeBikeByuserIdbikeId")
 	public ResponseEntity<ApiResponse<String>> removeFavoriteBike(@RequestParam Long userId,
 			@RequestParam Long bikeId) {
 
@@ -58,7 +58,7 @@ public class FevBikeController {
 		}
 	}
 
-	@GetMapping("/getBikesOfUser")
+	@GetMapping("/getAllAddedBikeByUserId")
 	public ResponseEntity<List<AddBikeDTO>> getBikesByUser(@RequestParam(required = false) Long userId) {
 		List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId);
 		return ResponseEntity.ok().body(bikes);
@@ -76,7 +76,7 @@ public class FevBikeController {
 	        }
 	    }
 
-	@GetMapping("/searchBikes")
+	@GetMapping("/universalSearchOfBikes")
 	public ResponseEntity<List<AddBikeDTO>> searchBikes(@RequestParam(required = false) String search,
 			@RequestParam(required = false) Long userId) {
 
