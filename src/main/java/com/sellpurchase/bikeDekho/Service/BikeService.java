@@ -1,14 +1,18 @@
 package com.sellpurchase.bikeDekho.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.stream.Stream;
 
+import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Repo.BikeRepo;
 
@@ -16,6 +20,9 @@ import com.sellpurchase.bikeDekho.Repo.BikeRepo;
 public class BikeService {
 	@Autowired
 	BikeRepo bikeSellerRepo;
+	
+	@Autowired
+	FevBikeService fevBikeService;
 
 	public AddBike findBikeById(Long id) {
 		if (id == null || id <= 0) {
@@ -59,79 +66,12 @@ public class BikeService {
 		// TODO Auto-generated method stub
 		bikeSellerRepo.save(bikeSellerUser);
 	}
-	
+
 	public List<AddBike> getAllSellerBikes() {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.findAll();
 	}
 
-	public List<AddBike> filterBikes(String brand, String year, String price, String fuel, String models,
-			String veriant, String colour, String noOfOwner, String drivenKms) {
-		List<AddBike> bikes = bikeSellerRepo.findAll();
-
-		Stream<AddBike> bikeStream = bikes.stream();
-
-		if (brand != null && !brand.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getBrand().equalsIgnoreCase(brand.trim()));
-		}
-
-		if (year != null && !year.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getYear().equalsIgnoreCase(year.trim()));
-		}
-
-		if (price != null && !price.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getPrice().equalsIgnoreCase(price.trim()));
-		}
-
-		if (fuel != null && !fuel.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getFuel().equalsIgnoreCase(fuel.trim()));
-		}
-
-		if (models != null && !models.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getModels().equalsIgnoreCase(models.trim()));
-		}
-
-		if (veriant != null && !veriant.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getVeriant().equalsIgnoreCase(veriant.trim()));
-		}
-
-		if (colour != null && !colour.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getColour().equalsIgnoreCase(colour.trim()));
-		}
-
-		if (noOfOwner != null && !noOfOwner.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getNoOfOwner().equalsIgnoreCase(noOfOwner.trim()));
-		}
-
-		if (drivenKms != null && !drivenKms.trim().isEmpty()) {
-			bikeStream = bikeStream.filter(bike -> bike.getDrivenKms().equalsIgnoreCase(drivenKms.trim()));
-		}
-
-		return bikeStream.collect(Collectors.toList());
-	}
-
-	public List<AddBike> searchBikes(String search) {
-		List<AddBike> bikes = bikeSellerRepo.findAll();
-
-		if (search == null || search.trim().isEmpty()) {
-			return bikes;
-		}
-
-		String searchQuery = search.trim().toLowerCase();
-
-		return bikes.stream().filter(bike -> containsIgnoreCase(bike.getBrand(), searchQuery)
-				|| containsIgnoreCase(bike.getYear(), searchQuery) || containsIgnoreCase(bike.getPrice(), searchQuery)
-				|| containsIgnoreCase(bike.getFuel(), searchQuery) || containsIgnoreCase(bike.getModels(), searchQuery)
-				|| containsIgnoreCase(bike.getVeriant(), searchQuery)
-				|| containsIgnoreCase(bike.getColour(), searchQuery)
-				|| containsIgnoreCase(bike.getNoOfOwner(), searchQuery)
-				|| containsIgnoreCase(bike.getDrivenKms(), searchQuery)).collect(Collectors.toList());
-	}
-
-	private boolean containsIgnoreCase(String field, String searchQuery) {
-		return field != null && field.toLowerCase().contains(searchQuery);
-	}
-
-
 	
+
 }

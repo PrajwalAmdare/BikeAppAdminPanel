@@ -7,14 +7,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.UserService;
+import com.sellpurchase.bikeDekho.Service.FevBikeService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
@@ -25,6 +28,9 @@ public class UserController {
 	
 	@Autowired
 	LoginService loginService;
+	
+	@Autowired
+	FevBikeService fevBikeService;
 	
 	@PostMapping("/userRegister")
 	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration userRegistration) {
@@ -65,9 +71,6 @@ public class UserController {
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
 	    }
 	}
-
-
-
 
 	
 	@GetMapping("/findAllBuyersData")
