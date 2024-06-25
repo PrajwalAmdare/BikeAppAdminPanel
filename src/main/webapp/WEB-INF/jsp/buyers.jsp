@@ -2,609 +2,89 @@
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="ISO-8859-1">
-<title>Buyers</title>
-<link rel="stylesheet" type="text/css"
-	href="css/admin.css">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script
+		  src="https://kit.fontawesome.com/ae73087723.js"
+		  crossorigin="anonymous"
+		></script>
+		<link
+		  href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+		  rel="stylesheet"
+		/>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
+		<link
+		  rel="stylesheet"
+		  href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+		  integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+		  crossorigin="anonymous"
+		/>
+		<link
+		  rel="stylesheet"
+		  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+		/>
+		<title>Admin Dashboard</title>
+		<link rel="stylesheet" href="css/admin.css" />
+	  </head>
 
-<script src="https://kit.fontawesome.com/ae73087723.js"
-	crossorigin="anonymous"></script>
-<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-	rel='stylesheet'>
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
-<link rel="stylesheet"
-	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<script
-	src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-	integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-	crossorigin="anonymous"></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-	crossorigin="anonymous"></script>
-
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-</head>
-<style>
-@charset "ISO-8859-1";
-
-@import
-	url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap')
-	;
-
-* {
-	padding: 0;
-	margin: 0;
-	box-sizing: border-box;
-}
-
-a {
-	text-decoration: none;
-}
-
-li {
-	list-style: none;
-}
-
-body {
-	/* background-color: rgb(244, 244, 244); */
-	background-color: #f7f7f7;
-	font-family: 'Poppins', sans-serif;
-}
-
-/* Sidebar CSS */
-#sidebar {
-	position: fixed;
-	max-width: 265px;
-	width: 100%;
-	/* background: #55d0ff; */
-	top: 0;
-	left: 0;
-	height: 100%;
-	overflow-y: auto;
-	scrollbar-width: none;
-	transition: all .3s ease-in-out;
-	z-index: 200;
-	/* margin: .7rem; */
-	/* border-radius: 8px; */
-	background: #0274be;
-}
-
-#sidebar.hide {
-	max-width: 60px;
-}
-
-#sidebar.hide:hover {
-	max-width: 260px;
-}
-
-#sidebar::-webkit-scrollbar {
-	display: none;
-}
-
-#sidebar .brandHead {
-	height: auto;
-	/* box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1); */
-}
-
-#sidebar .brand {
-	font-size: 30px;
-	display: flex;
-	align-items: center;
-	height: 64px;
-	font-weight: 700;
-	color: white;
-	position: sticky;
-	top: 0;
-	left: 0;
-	z-index: 100;
-	/* background: #55d0ff; */
-	transition: all .3s ease;
-	padding: 0 6px;
-}
-
-/* #sidebar .side-profile {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-top: 10px;
-    padding: .2rem;
-    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
-}
-
-#sidebar .side-profile img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-}
-
-#sidebar .avatardetails {
-    margin-top: 15px;
-}
-
-#sidebar .avatardetails h4 {
-    font-size: 14px;
-}
-
-#sidebar .avatardetails p {
-    font-size: 12px;
-    color: #a1a0a0;
-} */
-#sidebar .icon {
-	min-width: 48px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	margin-right: 6px;
-	/* color: #3c3c3c;
-    font-size: 17px; */
-}
-
-#sidebar .icon-right {
-	margin-left: auto;
-	transition: all .3s ease;
-}
-
-#sidebar .side-menu {
-	/* margin: 36px 0; */
-	padding: 0 20px;
-	transition: all .3s ease;
-}
-
-#sidebar.hide .side-menu {
-	padding: 0 6px;
-}
-
-#sidebar .side-menu a {
-	display: flex;
-	align-items: center;
-	font-size: 16px;
-	color: white;
-	padding: 3px 16px 15px 5px;
-	transition: all .3s ease;
-	border-radius: 10px;
-	margin: 10px 0;
-}
-
-#sidebar .side-menu>li>a:hover {
-	background: #13d52d;
-	color: white;
-	padding: 10px;
-}
-
-/* #sidebar .side-menu>li>a.active .icon-right {
-    transform: rotateZ(180deg);
-} */
-#sidebar .side-menu>li>a.active, #sidebar .side-menu>li>a.active:hover {
-	background-color: #f15240;
-	background: #61ce70;
-	color: black;
-}
-
-#sidebar .side-dropdown {
-	padding-left: 48px;
-	max-height: 0;
-	overflow-y: hidden;
-	transition: all .15s ease;
-}
-
-#sidebar .side-dropdown.show {
-	max-height: 1200px;
-	/* transition: all 2s ease-in-out; */
-}
-
-#sidebar .side-dropdown a:hover {
-	/* color: #f15240; */
-	color: rgb(60, 60, 60);
-}
-
-/* Navbar CSS */
-#content {
-	position: relative;
-	width: calc(100% - 265px);
-	left: 265px;
-	transition: all .3s ease;
-}
-
-#sidebar.hide+#content {
-	width: calc(100% - 60px);
-	left: 60px;
-}
-
-.navcont {
-	height: 64px;
-	padding: 0 20px;
-	display: flex;
-	align-items: center;
-	grid-gap: 28px;
-	position: sticky;
-	top: 0;
-	left: 0;
-	z-index: 100;
-	transition: .3s ease-in;
-	background: #0274be;
-	color: white;
-}
-
-.navcont.scrolled {
-	/* box-shadow: 5px 5px 10px #b5b5b5,
-        -5px -5px 10px #ffffff; */
-	box-shadow: 0px 6px 15px -3px rgba(0, 0, 0, 0.1);
-	z-index: 100;
-	background-color: #0274be;
-}
-
-.navcont .toggle-sidebar {
-	font-size: 18px;
-	cursor: pointer;
-	color: #3c3c3c;
-	margin-left: 15px;
-}
-
-.navcont .subnav {
-	max-width: 500px;
-	width: 100%;
-	margin-right: auto;
-}
-
-.navcont .subnav ul li {
-	display: inline-block;
-	position: relative;
-}
-
-.navcont .subnav ul li a {
-	display: block;
-	padding: 10px 15px;
-	/* color: #000000; */
-	text-align: center;
-	font-size: 22px;
-	font-weight: 700;
-}
-
-.navcont .subnav ul li ul.dropdown li {
-	display: block;
-}
-
-.navcont .subnav ul li ul.dropdown {
-	width: 100%;
-	background: #ffffff;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	position: absolute;
-	z-index: 999;
-	display: none;
-	transition: all .8s ease;
-}
-
-.navcont .subnav ul li:hover ul.dropdown {
-	display: block;
-}
-
-.navcont .message {
-	position: relative;
-	cursor: pointer;
-	padding: 1px;
-}
-
-.navcont .message .nav-link .icon {
-	font-size: 18px;
-	color: rgb(74, 74, 74);
-}
-
-.navcont .message .nav-link .badge {
-	position: absolute;
-	top: -8px;
-	right: -8px;
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	/* border: 2px solid #fff; */
-	background: rgb(72, 0, 255);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	color: white;
-	font-size: 11px;
-	font-weight: 700;
-	box-shadow: 5px 5px 10px #b5b5b5, -5px -5px 10px #ffffff;
-}
-
-.navcont .searchbox {
-	width: 250px;
-	display: flex;
-	/* box-shadow: 5px 5px 10px #b5b5b5,
-        -5px -5px 10px #ffffff; */
-	padding: 5px 2px;
-	justify-content: space-between;
-	align-items: center;
-	/* border-radius: 10px; */
-	background: none;
-	border-bottom: 1px solid #3c3c3c;
-}
-
-.navcont .searchbox .searchbar {
-	border: none;
-	margin-left: 5px;
-	outline: none;
-	background: none;
-}
-
-.navcont .searchbox .searchbar::placeholder {
-	color: #b5b5b5;
-}
-
-.navcont .message .msg-link {
-	position: absolute;
-	top: calc(100% + 10px);
-	right: 0;
-	background: #1775F1;
-	padding: 10px 0;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	width: 300px;
-	height: 170px;
-	opacity: 0;
-	pointer-events: none;
-	transition: all .8s ease;
-	overflow-y: scroll;
-}
-
-.navcont .message .msg-link::-webkit-scrollbar {
-	width: 12px;
-}
-
-.navcont .message .msg-link::-webkit-scrollbar-track {
-	background: rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link::-webkit-scrollbar-thumb {
-	background-color: rgb(229, 229, 232);
-	/* color of the scroll thumb */
-	border-radius: 20px;
-	/* roundness of the scroll thumb */
-	border: 3px solid white;
-}
-
-.navcont .message .msg-link .message-title {
-	font-size: 13px;
-	color: #fff;
-	padding-left: 9px;
-	padding-bottom: 9px;
-	border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link .message-text {
-	display: grid;
-	grid-template-columns: 1fr 3fr 1fr;
-	justify-items: center;
-	border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-.navcont .message .msg-link.show {
-	opacity: 1;
-	pointer-events: visible;
-	top: 100%;
-}
-
-.navcont .message .msg-link a {
-	padding: 10px 16px;
-	display: flex;
-	grid-gap: 10px;
-	font-size: 14px;
-	color: #000;
-	align-items: center;
-	transition: all .8s ease;
-}
-
-.navcont .message .msg-link a:hover {
-	background: #F1F0F6;
-}
-
-.navcont .profile {
-	position: relative;
-}
-
-.navcont .profile .profimg {
-	width: 36px;
-	height: 36px;
-	border-radius: 50%;
-	object-fit: cover;
-	cursor: pointer;
-}
-
-.navcont .profile .profile-link {
-	position: absolute;
-	top: calc(100% + 10px);
-	right: 0;
-	background: #fff;
-	padding: 10px 0;
-	box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.1);
-	border-radius: 10px;
-	width: 200px;
-	opacity: 0;
-	pointer-events: none;
-	transition: all .8s ease;
-}
-
-.navcont .profile .profile-link.show {
-	opacity: 1;
-	pointer-events: visible;
-	top: 100%;
-}
-
-.navcont .profile .profile-link a {
-	padding: 10px 16px;
-	display: flex;
-	grid-gap: 25px;
-	font-size: 14px;
-	color: #000;
-	align-items: center;
-	transition: all .8s ease;
-}
-
-.navcont .profile .profile-link a:hover {
-	background: #F1F0F6;
-}
-
-@media screen and (max-width:768px) {
-	#content {
-		position: relative;
-		width: calc(100% - 60px);
-		transition: all .3s ease;
-	}
-	.navcont .nav-link {
-		display: none;
-	}
-	.navcont .searchbox {
-		display: none;
-	}
-	.mainCont .info-box {
-		display: grid;
-		grid-template-columns: 1fr;
-		justify-content: center;
-		align-items: center;
-	}
-	.mainCont .info-box2 {
-		display: grid;
-		grid-template-columns: 1fr;
-		justify-content: center;
-		align-items: center;
-	}
-	.navcont .subnav ul li a {
-		display: none;
-	}
-	.tablestyle {
-		width: 100%;
-		overflow-y: scroll;
-	}
-}
-
-.container1 {
-	width: 100%;
-	height: 100%;
-}
-
-.container2 {
-	display: grid;
-	grid-template-columns: 50% 50%;
-}
-
-.TableContainer {
-	margin-top: 20px;
-	background: #fff;
-	border-radius: 7px;
-	border: 1.5px solid #e8e8e8;
-	padding: 20px;
-	cursor: pointer;
-	overflow: scroll;
-}
-
-.MainTable {
-	border-collapse: collapse;
-	text-align: center;
-	overflow: auto;
-	cursor: pointer;
-	width: 100%;
-}
-
-.image-gallery {
-	display: flex;
-	flex-wrap: wrap;
-}
-
-.big-image {
-	
-}
-
-.thumbnail {
-	width: 100px;
-	margin: 5px;
-	cursor: pointer;
-}
-
-.thumbnail img {
-	width: 100%;
-	border: 3px solid transparent;
-}
-
-.thumbnail.selected img {
-	border-color: #0274be;
-	/* Change border color as needed */
-}
-
-@media screen and (max-width: 1000px) {
-	.container2 {
-		grid-template-columns: 100%;
-	}
-}
-
-.TableContainer::-webkit-scrollbar {
-	width: 20px;
-}
-
-.TableContainer::-webkit-scrollbar-track {
-	background: #f1f1f1;
-}
-
-.TableContainer::-webkit-scrollbar-thumb {
-	background: #888;
-}
-
-.TableContainer::-webkit-scrollbar-thumb:hover {
-	background: #555;
-}
-
-.tableheading th {
-	padding: 1rem;
-	text-transform: capitalize;
-	letter-spacing: 0.1rem;
-	font-size: 0.9rem;
-	font-weight: 600;
-	color: white;
-	background-color: #0274be;
-}
-
-.tablebody {
-	padding: 1rem 1.8rem;
-	font-weight: 500;
-	font-size: 13.5px;
-}
-
-.cards:active {
-	border: 3px solid #0274be;
-}
-
-.iconmag {
-	position: absolute;
-	top: 12.5rem;
-	right: 2.5rem;
-}
-</style>
 <body onload="getAllBuyersData();">
 	<jsp:include page="sidenav.jsp"></jsp:include>
-	<section id="content">
 		<jsp:include page="header.jsp"></jsp:include>
-		<main>
-			<div class="container1">
-				<h1
-					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">REGISTERED
-					BUYERS</h1>
-				<div
-					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
-					<div style="margin-left: 20px;">
-						<h6 style="display: inline-block; font-size: 14px">Records</h6>
-						<select
-							style="padding: 10px; width: 70px; border-radius: 7px; height: 40px">
-							<option>1</option>
-							<option>2</option>
-							<option>3</option>
-						</select>
+		<main id="main" class="main">
+				<div class="pagetitle">
+					<h1>Registered Users</h1>
+					<nav>
+					  <ol class="breadcrumb">
+						<li class="breadcrumb-item">
+						  <a href="/">
+							<i class="bi bi-r-circle"></i>
+						  </a>
+						</li>
+						<li class="breadcrumb-item action">Registered Users</li>
+					  </ol>
+					</nav>
+				  </div>
+				  <div class="row">
+					<div class="col-lg-1">
+						<div class="d-flex flex-column formFields">
+							<label for="exampleFormControlSelect1">Records</label>
+							<select class="form-control selectField" id="exampleFormControlSelect1">
+								<option>1</option>
+								<option>2</option>
+								<option>3</option>
+								<option>4</option>
+								<option>5</option>
+							</select>
+						</div>
 					</div>
-					
+					<div class="col-lg-2">
+						<div class="d-flex flex-column formFields">
+							<label for="">Enter Name</label>
+							<input type="text" name="" id="searchName" placeholder="Search By Buyer" oninput="searchByColumn(1, 'searchName');">
+						</div>
+					</div>
+					<div class="col-lg-2">
+						<div class="d-flex flex-column formFields">
+							<label for="">Enter Name</label>
+							<input type="text" name="" id="searchDob" placeholder="Search By DOB" oninput="searchByColumn(2, 'searchDob');">
+						</div>
+					</div>
+					<div class="col-lg-2">
+						<div class="d-flex flex-column formFields">
+							<label for="">Enter Name</label>
+							<input type="text" name="" id="searchEmail" placeholder="Search By Email" oninput="searchByColumn(3, 'searchEmail');">
+						</div>
+					</div>
+					<div class="col-lg-2">
+						<div class="d-flex flex-column formFields">
+							<label for="">Enter Name</label>
+							<input type="text" name="" id="searchMobile" placeholder="Search By Mobile" oninput="searchByColumn(4, 'searchMobile');">
+						</div>
+					</div>
+				</div>
+				<!-- <div
+					style="display: flex; justify-content: space-between; flex-wrap: wrap;">
 					<div style="margin-right: 20px;">
 						<div style="display: inline;">
 							<input type="text" placeholder="Search By Buyer" id="searchName"
@@ -641,8 +121,8 @@ body {
 						</div>
 					</div>
 					
-				</div>
-				<div class='TableContainer'>
+				</div> -->
+				<!-- <div class='TableContainer'>
 					<div class="tablestyle">
 						<table class='MainTable'>
 							<thead class='tableheading'>
@@ -661,10 +141,36 @@ body {
 							</tbody>
 						</table>
 					</div>
+			</div> -->
+			<div class="dashboard mt-5">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="card recent-sales overflow-auto">
+	
+							<div class="card-body p-0 " style="height: 300px; width: 100%; overflow: auto;">
+	
+								<table class="table table-borderless datatable">
+									<thead class='table-light' style="position: sticky; top: 0; left: 0;">
+										<tr style="font-family: 'Poppins', sans-serif;">
+											<th scope='col'>Sr No</th>
+											<th scope='col'>Buyer Name</th>
+											<th scope='col'>Date of Birth</th>
+											<th scope='col'>Email Id</th>
+											<th scope="col">Mobile No</th>
+											<th scope="col">Location</th>
+											<th scope='col'>Action</th>
+										</tr>
+									</thead>
+									<tbody id="tableBodyBuyer" style="font-family: 'Poppins', sans-serif;">
+	
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</main>
-	</section>
 	<script src="js/adminscript.js"></script>
 	<script src="js/buyer.js"></script>
 </body>

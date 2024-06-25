@@ -1,5 +1,13 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,21 +17,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.LoginModel;
-import com.sellpurchase.bikeDekho.Service.UserService;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.EmailService;
 import com.sellpurchase.bikeDekho.Service.LoginService;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import com.sellpurchase.bikeDekho.Service.UserService;
 
 
 @RestController

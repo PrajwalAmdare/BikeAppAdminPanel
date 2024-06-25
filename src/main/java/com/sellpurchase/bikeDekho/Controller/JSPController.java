@@ -5,8 +5,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.sellpurchase.bikeDekho.Service.UserService;
 import com.sellpurchase.bikeDekho.Service.BikeService;
+import com.sellpurchase.bikeDekho.Service.UserService;
 
 @Controller
 public class JSPController {
@@ -63,6 +63,11 @@ public class JSPController {
 	@GetMapping("/brand")
 	public String getbrand() {
 	    return "brand";
+	}
+
+	@GetMapping("/model")
+	public String getmodel() {
+	    return "model";
 	}
 	
 	@GetMapping("/addbike")

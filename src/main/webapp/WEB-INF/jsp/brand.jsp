@@ -1,38 +1,43 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="ISO-8859-1">
-<title>Add Brand</title>
-<link rel="stylesheet" href="css/admin.css">
-<script src="https://kit.fontawesome.com/ae73087723.js"
-	crossorigin="anonymous"></script>
-<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-	rel='stylesheet'>
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
-<link rel="stylesheet"
-	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<script
-	src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-	integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-	crossorigin="anonymous"></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-	crossorigin="anonymous"></script>
-	
-	<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-</head>
+  <head>
+    <meta charset="ISO-8859-1" />
+    <title>Add Brand</title>
+    <link rel="stylesheet" href="css/admin.css" />
+    <script
+      src="https://kit.fontawesome.com/ae73087723.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+      integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+      crossorigin="anonymous"
+    ></script>
 
-<body>
-	<jsp:include page="sidenav.jsp"></jsp:include>
-	<section id="content">
-		<jsp:include page="header.jsp"></jsp:include>
-		<main>
-			<div class="container1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <jsp:include page="sidenav.jsp"></jsp:include>
+    <jsp:include page="header.jsp"></jsp:include>
+    <main id="main" class="main">
+      <!-- <div class="container1">
 				<h1
 					style="padding-top: 50px; margin-bottom: 30px; text-align: center; font-weight: 600; font-size: 30px">BRAND
 					MASTER</h1>
@@ -80,15 +85,97 @@
 						</table>
 					</div>
 				</div>
-				<!-- <div
-					style="display: flex; justify-content: center; margin-top: 20px">
-					<button
-						style="cursor: pointer; background-color: #13d52d; color: #ffffff; border-radius: 5px; padding: 15px; width: 100px; border: none">Update</button>
-				</div> -->
-			</div>
-		</main>
-	</section>
-	<script src="js/adminscript.js"></script>
+				
+			</div> -->
+      <div class="pagetitle">
+        <h1>Brand Master</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="/">
+                <i class="fa-brands fa-bandcamp"></i>
+              </a>
+            </li>
+            <li class="breadcrumb-item action">Brand Master</li>
+          </ol>
+        </nav>
+      </div>
+      <form id="formid">
+        <div class="row">
+          <!-- <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">Enter Brand</label>
+              <input type="text" name="brand" id="brand" required="required" placeholder="Enter Brand Name" />
+            </div>
+          </div> -->
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label>Fuel Type</label>
+              <select
+                class="form-control selectField"
+                id="fueltype"
+                name="fueltype"
+                required="required"
+              >
+                <option>Select Fuel Type</option>
+                <option>Petrol</option>
+                <option>Electric (EV)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label>Brand</label>
+              <select
+                class="form-control selectField"
+                id="brand"
+                name="brand"
+                required="required"
+              >
+                <option>Select Brand</option>
+                <option>Hero</option>
+                <option>Honda</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-3">
+              <button id="saveBtn" class="btnStyle bg-primary mt-4">Save</button>
+            </div>
+        </div>
+        <div class="dashboard mt-5">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card recent-sales overflow-auto">
+                <div
+                  class="card-body p-0"
+                  style="height: 300px; width: 100%; overflow: auto"
+                >
+                  <table class="table table-borderless datatable">
+                    <thead
+                      class="table-light"
+                      style="position: sticky; top: 0; left: 0"
+                    >
+                      <tr style="font-family: 'Poppins', sans-serif">
+                        <th scope="col">Sr No</th>
+                        <th scope="col">Fuel Type</th>
+                        <th scope="col">Brand</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <!-- <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif;">
+
+								</tbody> -->
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+    <script src="js/adminscript.js"></script>
     <script src="js/master.js"></script>
-</body>
+  </body>
 </html>

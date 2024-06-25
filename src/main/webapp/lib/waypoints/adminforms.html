@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://kit.fontawesome.com/ae73087723.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+
+  <body>
+    <!-- Header / Navbar code -->
+    <header id="header" class="header fixed-top d-flex align-items-center">
+      <!-- Logo Section -->
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="/" class="logo d-flex align-items-center">
+          <span class="d-none d-lg-block">AdminDashboard</span>
+        </a>
+        <i class="bi bi-list toggle-sidebar-btn"></i>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <form
+          action=""
+          method="POST"
+          class="search-form d-flex align-items-center"
+        >
+          <input
+            type="text"
+            name="query"
+            id=""
+            placeholder="Search..."
+            title="Enter Search Keyword"
+          />
+          <button type="submit" title="Search">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Notification -->
+      <nav class="header-nav mx-auto">
+        <ul class="d-flex align-items-center">
+          <li class="dropdown nav-icon">
+            <a class="dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-bell"></i>
+              <span class="badge bg-primary badge-number">4</span>
+            </a>
+            <ul class="dropdown-menu notifications">
+              <li class="dropdown-header">
+                You have 4 new notifications
+                <a>
+                  <span
+                    class="badge rounded-pill bg-primary p-2 ms-2 text-white"
+                    >View all</span
+                  >
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li class="notification-item">
+                <i class="bi bi-exclamation-circle text-warning"></i>
+                <div>
+                  <h4>Lorem Ipsum</h4>
+                  <p>Lorem ipsum dolor sit amet consectetur</p>
+                  <p>30 min. ago</p>
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li class="notification-item">
+                <i class="bi bi-x-circle text-danger"></i>
+                <div>
+                  <h4>At sunt, inventore Labore</h4>
+                  <p>obcaecati porro perferendis veritatis.</p>
+                  <p>1 hr. ago</p>
+                </div>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li class="notification-item">
+                <i class="bi bi-check-circle text-success"></i>
+                <div>
+                  <h4>Sit rerum fuga</h4>
+                  <p>Delectus eaque odio id nostrum</p>
+                  <p>2 hr. ago</p>
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li class="notification-item">
+                <i class="bi bi-info-circle text-primary"></i>
+                <div>
+                  <h4>Sit rerum fuga</h4>
+                  <p>Delectus eaque odio id nostrum</p>
+                  <p>2 hr. ago</p>
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li class="dropdown-footer">
+                <a href="#">Show all notifications</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Sidebar code -->
+    <aside id="sidebar" class="sidebar">
+      <ul class="sidebar-nav" id="sidebar-nav">
+        <li class="nav-item">
+          <a href="#" class="nav-link" style="display: block">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-target="#components-nav"
+            data-bs-toggle="collapse"
+          >
+            <div class="d-flex">
+              <i class="bi bi-menu-button-wide"></i>
+              <span>Documents</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+
+          <ul
+            id="components-nav"
+            class="nav-content collapse"
+            data-bs-parent="#sidebar-nav"
+          >
+            <li>
+              <a href="/customers">
+                <i class="bi bi-circle"></i>
+                <span>Customers</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Suppliers</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Logistic</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-target="#forms-nav"
+            data-bs-toggle="collapse"
+          >
+            <div class="d-flex">
+              <i class="bi bi-journal-text"></i>
+              <span>Forms</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+
+          <ul
+            id="forms-nav"
+            class="nav-content collapse"
+            data-bs-parent="#sidebar-nav"
+          >
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Application Form</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Release Form</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Cancellation Form</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-target="#tables-nav"
+            data-bs-toggle="collapse"
+          >
+            <div class="d-flex">
+              <i class="bi bi-layout-text-window-reverse"></i>
+              <span>Tables</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+
+          <ul
+            id="tables-nav"
+            class="nav-content collapse"
+            data-bs-parent="#sidebar-nav"
+          >
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>General Tables</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Data Tables</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-target="#charts-nav"
+            data-bs-toggle="collapse"
+          >
+            <div class="d-flex">
+              <i class="bi bi-bar-chart"></i>
+              <span>Charts</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+
+          <ul
+            id="charts-nav"
+            class="nav-content collapse"
+            data-bs-parent="#sidebar-nav"
+          >
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Chart.js</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Apex Charts</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-target="#icons-nav"
+            data-bs-toggle="collapse"
+          >
+            <div class="d-flex">
+              <i class="bi bi-gem"></i>
+              <span>Icons</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </a>
+
+          <ul
+            id="icons-nav"
+            class="nav-content collapse"
+            data-bs-parent="#sidebar-nav"
+          >
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Bootstrap Icons</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Remix Icons</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="bi bi-circle"></i>
+                <span>Boxicons</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-heading">Pages</li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link collapsed d-flex justify-content-start">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link collapsed d-flex justify-content-start">
+            <i class="bi bi-envelope"></i>
+            <span>Contact</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link collapsed d-flex justify-content-start">
+            <i class="bi bi-card-list"></i>
+            <span>Register</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main id="main" class="main">
+      <div class="pagetitle">
+        <h1>Add Own Bike</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="/">
+                <i class="bi bi-house-door"></i>
+              </a>
+            </li>
+            <li class="breadcrumb-item action">Add Own Bike</li>
+          </ol>
+        </nav>
+      </div>
+
+      <form>
+        <div class="row">
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="exampleFormControlSelect1">Example Select</label>
+              <select
+                class="form-control selectField"
+                id="exampleFormControlSelect1"
+              >
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">First Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+
+          <div class="col-lg-3 mb-5">
+            <label
+              for=""
+              style="
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 500;
+                margin-bottom: 5px;
+                color: rgb(110, 110, 110);
+              "
+              >Bike First Image</label
+            >
+            <label for="input-file" id="drop-area">
+              <input
+                type="file"
+                accept="image/*"
+                id="input-file"
+                hidden
+                style="background-size: cover; background-repeat: no-repeat"
+              />
+              <div id="img-view">
+                <img src="./upload.jpg" alt="upload_icon" />
+                <p style="font-size: 12px; margin-top: 15px" class="text-muted">
+                  Drag and drop or Choose File to upload the image
+                </p>
+                <br />
+              </div>
+            </label>
+          </div>
+
+          <div class="col-lg-3 mb-5">
+            <label
+              for=""
+              style="
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 500;
+                margin-bottom: 5px;
+                color: rgb(110, 110, 110);
+              "
+              >Bike First Image</label
+            >
+            <label for="input-file" id="drop-area">
+              <input
+                type="file"
+                accept="image/*"
+                id="input-file"
+                hidden
+                style="background-size: cover; background-repeat: no-repeat"
+              />
+              <div id="img-view">
+                <img src="./upload.jpg" alt="upload_icon" />
+                <p style="font-size: 12px; margin-top: 15px" class="text-muted">
+                  Drag and drop or Choose File to upload the image
+                </p>
+                <br />
+              </div>
+            </label>
+          </div>
+
+          <div class="col-lg-3 mb-5">
+            <label
+              for=""
+              style="
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 500;
+                margin-bottom: 5px;
+                color: rgb(110, 110, 110);
+              "
+              >Bike First Image</label
+            >
+            <label for="input-file" id="drop-area">
+              <input
+                type="file"
+                accept="image/*"
+                id="input-file"
+                hidden
+                style="background-size: cover; background-repeat: no-repeat"
+              />
+              <div id="img-view">
+                <img src="./upload.jpg" alt="upload_icon" />
+                <p style="font-size: 12px; margin-top: 15px" class="text-muted">
+                  Drag and drop or Choose File to upload the image
+                </p>
+                <br />
+              </div>
+            </label>
+          </div>
+
+          <div class="col-lg-3 mb-5">
+            <label
+              for=""
+              style="
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 500;
+                margin-bottom: 5px;
+                color: rgb(110, 110, 110);
+              "
+              >Bike First Image</label
+            >
+            <label for="input-file" id="drop-area">
+              <input
+                type="file"
+                accept="image/*"
+                id="input-file"
+                hidden
+                style="background-size: cover; background-repeat: no-repeat"
+              />
+              <div id="img-view">
+                <img src="./upload.jpg" alt="upload_icon" />
+                <p
+                  style="font-size: 12px; margin-top: 15px; font-weight: 500"
+                  class="text-muted"
+                >
+                  Drag and drop or Choose File to upload the image
+                </p>
+                <br />
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 text-center">
+            <button class="btnStyle bg-primary">Save</button>
+          </div>
+        </div>
+      </form>
+
+      <form action="">
+        <div class="row">
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="exampleFormControlSelect1">Records</label>
+              <select
+                class="form-control selectField"
+                id="exampleFormControlSelect1"
+              >
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">Enter Name</label>
+              <input type="text" name="" id="" placeholder="Enter your name" />
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card recent-sales overflow-auto">
+                <div
+                  class="card-body p-0"
+                  style="height: 300px; width: 100%; overflow: auto"
+                >
+                  <table class="table table-borderless datatable">
+                    <thead
+                      class="table-light"
+                      style="position: sticky; top: 0; left: 0"
+                    >
+                      <tr>
+                        <th scope="col">Sr No</th>
+                        <th scope="col">Vehicle</th>
+                        <th scope="col">Buyer</th>
+                        <th scope="col">Seller</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Date of Bike Sold</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          <a href="#">1</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ajay Mehra</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Rahul Gandhi</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">90000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">12-06-2024</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <th scope="row">
+                          <a href="#">2</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Karan Mehta</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ishwar Keskar</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">50000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">28-11-2009</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <a href="#">2</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Karan Mehta</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ishwar Keskar</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">50000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">28-11-2009</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <a href="#">2</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Karan Mehta</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ishwar Keskar</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">50000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">28-11-2009</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <a href="#">2</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Karan Mehta</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ishwar Keskar</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">50000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">28-11-2009</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <a href="#">2</a>
+                        </th>
+                        <td style="color: #c06c84; font-weight: 600">
+                          Royal Enfield Classic 350
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Karan Mehta</a
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="#"
+                            className="text-primary"
+                            style="font-weight: 600"
+                            >Ishwar Keskar</a
+                          >
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">50000</span>
+                        </td>
+                        <td>
+                          <span style="font-weight: 600">28-11-2009</span>
+                        </td>
+                        <td style="font-size: 17px">
+                          <i
+                            class="bi bi-trash-fill px-1"
+                            style="color: red"
+                          ></i>
+                          <i class="bi bi-eye-fill px-1 text-primary"></i>
+                          <i class="bi bi-pen-fill px-1 text-success"></i>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+      integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./adminscript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  </body>
+</html>
