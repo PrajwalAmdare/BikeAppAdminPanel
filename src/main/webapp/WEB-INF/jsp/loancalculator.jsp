@@ -165,7 +165,7 @@
 				</div> -->
 			  </form>
 			</div>
-			<div id="results" class="row p-2 py-3 mt-4 bg-white shadow-sm" style="display: flex; justify-content: space-between; font-family: 'Poppins', sans-serif; border-radius: 5px;">
+			 <div id="results" class="row p-2 py-3 mt-4 bg-white shadow-sm" style="display: flex; justify-content: space-between; font-family: 'Poppins', sans-serif; border-radius: 5px;">
 			  <!-- Display Result -->
 			 
 			  <div style="margin-left: 30px;">

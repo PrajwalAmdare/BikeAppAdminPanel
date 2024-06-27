@@ -32,7 +32,7 @@ pageEncoding="ISO-8859-1"%>
       <!-- Logo Section -->
       <div class="d-flex align-items-center justify-content-between">
         <a href="/" class="logo d-flex align-items-center">
-          <span class="d-none d-lg-block">Bike Selling Purchase</span>
+          <img src="uploads/bikelogo.png"/>
         </a>
         <i class="bi bi-list toggle-sidebar-btn"></i>
       </div>
