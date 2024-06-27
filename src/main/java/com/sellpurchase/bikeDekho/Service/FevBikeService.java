@@ -64,11 +64,11 @@ public class FevBikeService {
 	}
 
 	public List<AddBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
-	    List<AddBike> allBikes = bikeRepo.findAll(); // Retrieve all bikes
+	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBike("Available"); // Retrieve only available bikes
 
 	    List<AddBikeDTO> bikesWithStatus = new ArrayList<>();
 
-	    for (AddBike bike : allBikes) {
+	    for (AddBike bike : availableBikes) {
 	        // Check if the bike is added by the same user
 	        if (!isBikeAddedByUser(bike, userId)) {
 	            boolean isLikedByUser = isBikeLikedByUser(bike, userId);
@@ -204,18 +204,20 @@ public class FevBikeService {
 		}
 	}
 
-	public List<AddBikeDTO> getAllBikesWithLikeStatus(Long userId) {
-        List<AddBike> allBikes = bikeRepo.findAll();
-        List<AddBikeDTO> bikeDTOs = new ArrayList<>();
+	public List<AddBikeDTO> getOnlyLikedBikesByUserId(Long userId) {
+	    List<AddBike> allBikes = bikeRepo.findAll();
+	    List<AddBikeDTO> likedBikeDTOs = new ArrayList<>();
 
-        for (AddBike bike : allBikes) {
-            boolean likedByUser = fevBikeService.isBikeLikedByUser(bike, userId);
-            AddBikeDTO bikeDTO = new AddBikeDTO(bike, likedByUser);
-            bikeDTOs.add(bikeDTO);
-        }
+	    for (AddBike bike : allBikes) {
+	        if (isBikeLikedByUser(bike, userId)) {
+	            AddBikeDTO bikeDTO = new AddBikeDTO(bike, true); // Mark as liked
+	            likedBikeDTOs.add(bikeDTO);
+	        }
+	        
+	    }
 
-        return bikeDTOs;
-    }
+	    return likedBikeDTOs;
+	}
 
   
 

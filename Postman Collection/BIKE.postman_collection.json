@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "8c5adb17-0254-4987-aaae-9337ef92e6b5",
+		"_postman_id": "ac4b4c77-a00f-49f7-a1bb-c63680ea5005",
 		"name": "BIKE",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "33958318"
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "29156448"
 	},
 	"item": [
 		{
@@ -72,21 +72,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllBrand",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"getAllBrand"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/getAllBrand"
 					},
 					"response": []
 				},
@@ -104,86 +90,17 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/addbrand",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"addbrand"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/addbrand"
 					},
 					"response": []
 				}
 			]
 		},
 		{
-			"name": "BIKESELLER",
+			"name": "Add Bike",
 			"item": [
 				{
-					"name": "GET ALL BIKE SELLER DATA",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllBickSellerData",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"getAllBickSellerData"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "GET BIKE SELLER DATA BY ID",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\":\"6\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/findBickSellerDataByIdAPI",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"findBickSellerDataByIdAPI"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "SAVE OR UPDATE BIKE SELLER DATA",
+					"name": "SAVE OR UPDATE BIKE DATA",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -191,53 +108,49 @@
 							"mode": "formdata",
 							"formdata": [
 								{
-									"key": "sellername",
-									"value": "Ashish",
-									"type": "text"
-								},
-								{
 									"key": "brand",
-									"value": "Hero",
+									"value": "Bajaj",
 									"type": "text"
 								},
 								{
 									"key": "year",
-									"value": "2015",
+									"value": "2000",
 									"type": "text"
 								},
 								{
 									"key": "models",
-									"value": "Shine",
+									"value": "Pulsar",
 									"type": "text"
 								},
 								{
 									"key": "veriant",
-									"value": "125",
+									"value": "120",
 									"type": "text"
 								},
 								{
 									"key": "drivenKms",
-									"value": "450000",
+									"value": "25000",
 									"type": "text"
 								},
 								{
 									"key": "location",
-									"value": "Ishwar nagar",
+									"value": "reshimbagh",
 									"type": "text"
 								},
 								{
 									"key": "phoneNo",
 									"value": "7856342109",
-									"type": "text"
+									"type": "text",
+									"disabled": true
 								},
 								{
 									"key": "vehicalNo",
-									"value": "MH-39 EB7890",
+									"value": "MH-39 SV4567",
 									"type": "text"
 								},
 								{
 									"key": "price",
-									"value": "41000",
+									"value": "90000",
 									"type": "text"
 								},
 								{
@@ -247,8 +160,9 @@
 								},
 								{
 									"key": "email",
-									"value": "mishra@gmail.com",
-									"type": "text"
+									"value": "navin@gmail.com",
+									"type": "text",
+									"disabled": true
 								},
 								{
 									"key": "insurance",
@@ -258,27 +172,22 @@
 								{
 									"key": "bike1image",
 									"type": "file",
-									"src": "postman-cloud:///1ef1cb9a-2e0e-4570-ae8f-8669325ccd76"
+									"src": "postman-cloud:///1ef32273-4e68-4290-8ade-349b55b68054"
 								},
 								{
 									"key": "bike2image",
 									"type": "file",
-									"src": "/D:/Download/images.jpg"
+									"src": "postman-cloud:///1ef19c59-dac2-4110-8c9c-2368334fabcc"
 								},
 								{
 									"key": "bike3image",
 									"type": "file",
-									"src": "/D:/Download/website.jpg"
+									"src": "postman-cloud:///1ef32272-7df1-4760-838b-b6fa04309124"
 								},
 								{
 									"key": "bike4image",
 									"type": "file",
-									"src": "/D:/Download/royal350.jpeg"
-								},
-								{
-									"key": "password",
-									"value": "amdare12345",
-									"type": "text"
+									"src": "postman-cloud:///1ef32272-66f8-41d0-8550-44a014136ae0"
 								},
 								{
 									"key": "fuel",
@@ -287,7 +196,7 @@
 								},
 								{
 									"key": "noOfOwner",
-									"value": "1st Ownership",
+									"value": "2nd Ownership",
 									"type": "text"
 								},
 								{
@@ -306,15 +215,29 @@
 									"type": "text"
 								},
 								{
-									"key": "",
-									"value": "",
+									"key": "userId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "id",
+									"value": "12",
 									"type": "text",
 									"disabled": true
 								}
 							]
 						},
+						"url": "http://103.38.50.113:8080/BikeApp/saveORupdateBike"
+					},
+					"response": []
+				},
+				{
+					"name": "GET ALL BIKES WITH FAVOURITE",
+					"request": {
+						"method": "GET",
+						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/saveORupdateBikeSeller",
+							"raw": "http://103.38.50.113:8080/BikeApp/getFavoriteBikesByUserId?userId=6",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -325,16 +248,66 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"saveORupdateBikeSeller"
+								"getFavoriteBikesByUserId"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "6"
+								}
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "DELETE BIKE SELLER DATA BY ID",
+					"name": "GET ALL BIKE ADDED BY USER",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
 					"request": {
-						"method": "POST",
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\":\"6\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://103.38.50.113:8080/BikeApp/getAllAddedBikeByUserId?userId=2",
+							"protocol": "http",
+							"host": [
+								"103",
+								"38",
+								"50",
+								"113"
+							],
+							"port": "8080",
+							"path": [
+								"BikeApp",
+								"getAllAddedBikeByUserId"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET BIKE DATA BY BIKEID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
 						"header": [],
 						"body": {
 							"mode": "raw",
@@ -346,7 +319,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/deleteBickSellerDataById",
+							"raw": "http://103.38.50.113:8080/BikeApp/getBikeDataBybikeId?bikeId=12",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -357,7 +330,13 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"deleteBickSellerDataById"
+								"getBikeDataBybikeId"
+							],
+							"query": [
+								{
+									"key": "bikeId",
+									"value": "12"
+								}
 							]
 						}
 					},
@@ -369,34 +348,29 @@
 			"name": "BIKEBUYER",
 			"item": [
 				{
-					"name": "ADD BUYER",
+					"name": "ADD USER",
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": " {\r\n        \"fullName\": \"yuga\",\r\n        \"email\": \"yugayeskar@gmail.com\",\r\n        \"mobileNo\": \"6146814432\",\r\n        \"address\": \"ishwar nagar\",\r\n        \"dateOfBirth\": \"2000-10-25\",\r\n        \"password\": \"89076\"\r\n}",
+							"raw": " {\r\n        \"fullName\": \"Ashsish\",\r\n        \"email\": \"ashish123@gmail.com\",\r\n        \"mobileNo\": \"5555555555\",\r\n        \"address\": \"narsalal nagar\",\r\n        \"dateOfBirth\": \"1996-07-12\",\r\n        \"password\": \"ashish1234\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/buyerRegister",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"buyerRegister"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/userRegister"
+					},
+					"response": []
+				},
+				{
+					"name": "GET ALL USER DATA",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/findAllUserData"
 					},
 					"response": []
 				},
@@ -414,44 +388,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/deleteBuyer",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"deleteBuyer"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "GET ALL BUYERS DATA",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/findAllBuyersData",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"findAllBuyersData"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/deleteUser"
 					},
 					"response": []
 				}
@@ -465,21 +402,7 @@
 					"request": {
 						"method": "POST",
 						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/saveORupdateBikeSoldData",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"saveORupdateBikeSoldData"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/saveORupdateBikeSoldData"
 					},
 					"response": []
 				},
@@ -488,21 +411,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllBikeSoldData",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"getAllBikeSoldData"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/getAllBikeSoldData"
 					},
 					"response": []
 				},
@@ -520,21 +429,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/deleteBikeSoldDataByid",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"deleteBikeSoldDataByid"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/deleteBikeSoldDataByid"
 					},
 					"response": []
 				}
@@ -550,28 +445,23 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"email\":\"pma@gmail.com\",\r\n    \"password\":\"pass@1234\"\r\n}",
+							"raw": "{\r\n    \"email\" : \"yuga123@gmail.com\",\r\n    \"mobileNo\" : \"8208266380\",\r\n    \"password\":\"yuga1234\"\r\n    \r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/loginAction",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"loginAction"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/loginAction"
+					},
+					"response": []
+				},
+				{
+					"name": "find all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/findAllLoginData"
 					},
 					"response": []
 				}
@@ -586,7 +476,7 @@
 						"method": "POST",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/forgotPassword?email=yeskaryuga@gmail.com",
+							"raw": "http://103.38.50.113:8080/BikeApp/forgotPassword?email=savi@gmail.com",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -602,7 +492,7 @@
 							"query": [
 								{
 									"key": "email",
-									"value": "yeskaryuga@gmail.com"
+									"value": "savi@gmail.com"
 								}
 							]
 						}
@@ -615,7 +505,7 @@
 						"method": "POST",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/resetPassword?email=yeskaryuga@gmail.com&otp=562006&newPassword=pra123",
+							"raw": "http://103.38.50.113:8080/BikeApp/resetPassword?email=savi@gmail.com&otp=303717&newPassword=savi7890",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -631,15 +521,15 @@
 							"query": [
 								{
 									"key": "email",
-									"value": "yeskaryuga@gmail.com"
+									"value": "savi@gmail.com"
 								},
 								{
 									"key": "otp",
-									"value": "562006"
+									"value": "303717"
 								},
 								{
 									"key": "newPassword",
-									"value": "pra123"
+									"value": "savi7890"
 								}
 							]
 						}
@@ -656,21 +546,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllState",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"getAllState"
-							]
-						}
+						"url": "http://103.38.50.113:8080/BikeApp/getAllState"
 					},
 					"response": []
 				},
@@ -721,13 +597,13 @@
 			"name": "Add To Favourite",
 			"item": [
 				{
-					"name": "LikeBike",
+					"name": "Add to favourite",
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"bikeBuyer\": {\r\n        \"id\": 2\r\n    },\r\n    \"bikeSeller\": {\r\n        \"id\": 4\r\n    }\r\n}\r\n",
+							"raw": "{\r\n    \"bikeBuyer\": {\r\n        \"id\": 1\r\n    },\r\n    \"bikeSeller\": {\r\n        \"id\": 3\r\n    }\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -735,7 +611,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/LikeBike?buyerId=1&sellerId=4",
+							"raw": "http://103.38.50.113:8080/BikeApp/AddToFevByuserIdBikeId?userId=6&bikeId=11",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -746,16 +622,16 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"LikeBike"
+								"AddToFevByuserIdBikeId"
 							],
 							"query": [
 								{
-									"key": "buyerId",
-									"value": "1"
+									"key": "userId",
+									"value": "6"
 								},
 								{
-									"key": "sellerId",
-									"value": "4"
+									"key": "bikeId",
+									"value": "11"
 								}
 							]
 						}
@@ -763,41 +639,12 @@
 					"response": []
 				},
 				{
-					"name": "getAllFAvouritesByBuyerId",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/getAllSellersWithFavoriteStatus?buyerId=1",
-							"protocol": "http",
-							"host": [
-								"103",
-								"38",
-								"50",
-								"113"
-							],
-							"port": "8080",
-							"path": [
-								"BikeApp",
-								"getAllSellersWithFavoriteStatus"
-							],
-							"query": [
-								{
-									"key": "buyerId",
-									"value": "1"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "DislikeBike",
+					"name": "dislike bike",
 					"request": {
 						"method": "POST",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/DislikeBike?buyerId=1&sellerId=3",
+							"raw": "http://103.38.50.113:8080/BikeApp/DislikeBikeByuserIdbikeId?userId=3&bikeId=10",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -808,16 +655,16 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"DislikeBike"
+								"DislikeBikeByuserIdbikeId"
 							],
 							"query": [
 								{
-									"key": "buyerId",
-									"value": "1"
+									"key": "userId",
+									"value": "3"
 								},
 								{
-									"key": "sellerId",
-									"value": "3"
+									"key": "bikeId",
+									"value": "10"
 								}
 							]
 						}
@@ -827,15 +674,15 @@
 			]
 		},
 		{
-			"name": "Filter",
+			"name": "FilterBikes",
 			"item": [
 				{
-					"name": "Universal Search",
+					"name": "FILTER ALL BIKES",
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/searchBikesWithFavoriteStatus?search=Hero&buyerId=1",
+							"raw": "http://103.38.50.113:8080/BikeApp/filterBikes?brand=Honda&price=90000&models=Unicon&colour=RED&year=2019&fuel=Petrol&veriant=150&noOfOwner=1st Ownership&drivenKms=5500&userId=2",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -846,16 +693,48 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"searchBikesWithFavoriteStatus"
+								"filterBikes"
 							],
 							"query": [
 								{
-									"key": "search",
-									"value": "Hero"
+									"key": "brand",
+									"value": "Honda"
 								},
 								{
-									"key": "buyerId",
-									"value": "1"
+									"key": "price",
+									"value": "90000"
+								},
+								{
+									"key": "models",
+									"value": "Unicon"
+								},
+								{
+									"key": "colour",
+									"value": "RED"
+								},
+								{
+									"key": "year",
+									"value": "2019"
+								},
+								{
+									"key": "fuel",
+									"value": "Petrol"
+								},
+								{
+									"key": "veriant",
+									"value": "150"
+								},
+								{
+									"key": "noOfOwner",
+									"value": "1st Ownership"
+								},
+								{
+									"key": "drivenKms",
+									"value": "5500"
+								},
+								{
+									"key": "userId",
+									"value": "2"
 								}
 							]
 						}
@@ -863,12 +742,12 @@
 					"response": []
 				},
 				{
-					"name": "Filter Bikes",
+					"name": "UNIVERSAL SEARCH FOR BIKES",
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://103.38.50.113:8080/BikeApp/filterBikesWithFavoriteStatus?brand=&models=&veriant&year&price&fuel&colour=Blue&noOfOwner&drivenKms&buyerId=1",
+							"raw": "http://103.38.50.113:8080/BikeApp/universalSearchOfBikes?search=25000&userId=3",
 							"protocol": "http",
 							"host": [
 								"103",
@@ -879,48 +758,16 @@
 							"port": "8080",
 							"path": [
 								"BikeApp",
-								"filterBikesWithFavoriteStatus"
+								"universalSearchOfBikes"
 							],
 							"query": [
 								{
-									"key": "brand",
-									"value": ""
+									"key": "search",
+									"value": "25000"
 								},
 								{
-									"key": "models",
-									"value": ""
-								},
-								{
-									"key": "veriant",
-									"value": null
-								},
-								{
-									"key": "year",
-									"value": null
-								},
-								{
-									"key": "price",
-									"value": null
-								},
-								{
-									"key": "fuel",
-									"value": null
-								},
-								{
-									"key": "colour",
-									"value": "Blue"
-								},
-								{
-									"key": "noOfOwner",
-									"value": null
-								},
-								{
-									"key": "drivenKms",
-									"value": null
-								},
-								{
-									"key": "buyerId",
-									"value": "1"
+									"key": "userId",
+									"value": "3"
 								}
 							]
 						}

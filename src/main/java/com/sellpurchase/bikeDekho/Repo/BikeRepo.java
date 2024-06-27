@@ -7,6 +7,7 @@ import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.sellpurchase.bikeDekho.Entities.AddBike;
@@ -26,5 +27,7 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 
 	List<AddBike> findByUserId(Long userId);
 
+	 @Query("SELECT b FROM AddBike b WHERE b.statusOfBike = :status")
+	    List<AddBike> findByStatusOfBike(@Param("status") String status);
 	/* Addbike findByemail(String email); */
 }
