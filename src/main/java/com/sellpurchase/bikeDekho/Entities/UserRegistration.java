@@ -7,6 +7,7 @@ import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Transient;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import java.util.ArrayList;
@@ -32,7 +33,9 @@ public class UserRegistration {
     @JsonManagedReference
     private List<AddBike> bikes = new ArrayList<>();
 
-
+    @OneToMany(mappedBy = "userRegistration")
+    @JsonIgnoreProperties("userRegistration")
+    private List<BikeSold> soldBikes = new ArrayList<>();
     public Long getId() {
         return id;
     }
@@ -109,4 +112,14 @@ public class UserRegistration {
         bikes.add(bike);
         bike.setUser(this); // Bidirectional relationship maintenance
     }
+
+	public List<BikeSold> getSoldBikes() {
+		return soldBikes;
+	}
+
+	public void setSoldBikes(List<BikeSold> soldBikes) {
+		this.soldBikes = soldBikes;
+	}
+    
+    
 }

@@ -64,10 +64,10 @@ public class UserController {
 	        // Save the LoginModel
 	        loginService.addBuyerLogin(login);
 
-	        response = new ApiResponse<>(HttpStatus.OK, "Buyer Registered Successfully !!!", savedUser);
+	        response = new ApiResponse<>(HttpStatus.OK, "User Registered Successfully !!!", savedUser);
 	        return ResponseEntity.ok(response);
 	    } catch (Exception e) {
-	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Buyer registration failed.", userRegistration);
+	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "User registration failed.", userRegistration);
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
 	    }
 	}

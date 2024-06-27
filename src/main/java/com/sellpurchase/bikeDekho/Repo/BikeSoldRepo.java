@@ -1,5 +1,7 @@
 package com.sellpurchase.bikeDekho.Repo;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,5 +14,8 @@ public interface BikeSoldRepo extends JpaRepository<BikeSold, Long> {
 
 	@Transactional
 	int deleteByid(Long id);
+
+
+	List<BikeSold> findByUserRegistrationId(Long userId);
 
 }

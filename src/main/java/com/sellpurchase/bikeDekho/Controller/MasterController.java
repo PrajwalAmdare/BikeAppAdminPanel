@@ -43,19 +43,17 @@ public class MasterController {
 			return ResponseEntity.badRequest().body("Data Not Found");
 	}
 	
-	// get model according to brand
-	
-		@GetMapping("/getModelByBrand")
-		public List<BrandMaster> getAllModel(@RequestParam("brand") String brand){
-			List<BrandMaster> data = masterService.findAllModel(brand);
-			return data;
-		}
-		
-		@GetMapping("/getVariantByModel")
-		public List<BrandMaster> getVariant(@RequestParam("model") String model){
-			List<BrandMaster> data = masterService.findAllVeriant(model);
-			return data;
-		}
+	/*
+	 * // get model according to brand
+	 * 
+	 * @GetMapping("/getModelByBrand") public List<BrandMaster>
+	 * getAllModel(@RequestParam("brand") String brand){ List<BrandMaster> data =
+	 * masterService.findAllModel(brand); return data; }
+	 * 
+	 * @GetMapping("/getVariantByModel") public List<BrandMaster>
+	 * getVariant(@RequestParam("model") String model){ List<BrandMaster> data =
+	 * masterService.findAllVeriant(model); return data; }
+	 */
 		
 
 	

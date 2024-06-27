@@ -11,16 +11,11 @@ public class BrandMaster {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	private String fuelType;
 	private String brand;
-	private String model;
-	private String veriant;
 	
-	public String getVeriant() {
-		return veriant;
-	}
-	public void setVeriant(String veriant) {
-		this.veriant = veriant;
-	}
+	
+	
 	public Long getId() {
 		return id;
 	}
@@ -33,12 +28,13 @@ public class BrandMaster {
 	public void setBrand(String brand) {
 		this.brand = brand;
 	}
-	public String getModel() {
-		return model;
+	public String getFuelType() {
+		return fuelType;
 	}
-	public void setModel(String model) {
-		this.model = model;
+	public void setFuelType(String fuelType) {
+		this.fuelType = fuelType;
 	}
+	
 	
 	
 }
