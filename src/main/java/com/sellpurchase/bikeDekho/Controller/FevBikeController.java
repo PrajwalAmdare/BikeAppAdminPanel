@@ -34,13 +34,13 @@ public class FevBikeController {
 		}
 	}
 
-	@GetMapping("/getFavoriteBikesByUserId")
+	@GetMapping("/getAllBikesByUserId") //api for home page of apk
 	public ResponseEntity<List<AddBikeDTO>> getFavoriteBikesByUserId(@RequestParam Long userId) {
 		List<AddBikeDTO> bikesWithStatus = fevBikeService.getFavoriteBikesByBuyerId(userId);
 		return ResponseEntity.ok().body(bikesWithStatus);
 	}
 
-	@GetMapping("/getOnlyLikedBikesByUserId")
+	@GetMapping("/getFavoriteBikesByUserId")
 	public ResponseEntity<List<AddBikeDTO>> getOnlyLikedBikesByUserId(@RequestParam Long userId) {
 	    List<AddBikeDTO> likedBikes = fevBikeService.getOnlyLikedBikesByUserId(userId);
 	    return ResponseEntity.ok().body(likedBikes);
