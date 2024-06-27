@@ -2,11 +2,16 @@ package com.sellpurchase.bikeDekho.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
@@ -26,54 +31,192 @@ public class FevBikeService {
 	@Autowired
 	BikeService bikeService;
 	
+	
 	@Autowired
 	UserRepo userRepo;
 	
 	@Autowired
 	BikeRepo bikeRepo;
+	
+	@Autowired
+	FevBikeService fevBikeService;
 
 
-	public void addFavoriteBike(Long userId, Long bikeId) {
-		UserRegistration user = userRepo.findById(userId).orElse(null);
-		AddBike bike = bikeRepo.findById(bikeId).orElse(null);
+	public void addFavoriteBike(Long userId, Long bikeId) throws Exception {
+        UserRegistration user = userRepo.findById(userId).orElse(null);
+        AddBike bike = bikeRepo.findById(bikeId).orElse(null);
 
-		if (user != null && bike != null) {
-			FavoriteBike favoriteBike = new FavoriteBike();
-			favoriteBike.setUserRegistration(user);
-			favoriteBike.setAddbike(bike);
-			favoriteBike.setStatus(true);
+        if (user != null && bike != null) {
+            List<FavoriteBike> existingFavoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddbikeId(userId, bikeId);
+            if (existingFavoriteBikes.isEmpty()) {
+                FavoriteBike favoriteBike = new FavoriteBike();
+                favoriteBike.setUserRegistration(user);
+                favoriteBike.setAddbike(bike);
+                favoriteBike.setStatus(true);
 
-			fevBikeRepo.save(favoriteBike);
-		}
+                fevBikeRepo.save(favoriteBike);
+            } else {
+                throw new Exception( "Bike ID "+ bikeId +"  is already liked by User ID " + userId);
+            }
+        } else {
+            throw new Exception("User or bike not found");
+        }
 	}
 
 	public List<AddBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
-		List<AddBike> allBikes = bikeRepo.findAll(); // Retrieve all bikes
+	    List<AddBike> allBikes = bikeRepo.findAll(); // Retrieve all bikes
 
-		List<AddBikeDTO> bikesWithStatus = new ArrayList<>();
+	    List<AddBikeDTO> bikesWithStatus = new ArrayList<>();
 
-		for (AddBike bike : allBikes) {
-			boolean isLikedByUser = isBikeLikedByUser(bike, userId);
-			AddBikeDTO bikeDTO = new AddBikeDTO(bike, isLikedByUser); // Create DTO with like status
-			bikesWithStatus.add(bikeDTO);
-		}
+	    for (AddBike bike : allBikes) {
+	        // Check if the bike is added by the same user
+	        if (!isBikeAddedByUser(bike, userId)) {
+	            boolean isLikedByUser = isBikeLikedByUser(bike, userId);
+	            AddBikeDTO bikeDTO = new AddBikeDTO(bike, isLikedByUser); // Create DTO with like status
+	            bikesWithStatus.add(bikeDTO);
+	        }
+	    }
 
-		return bikesWithStatus;
+	    return bikesWithStatus;
 	}
 
 	private boolean isBikeLikedByUser(AddBike bike, Long userId) {
-		FavoriteBike favoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddBikeId(userId, bike.getId());
-		return !favoriteBikes.isEmpty();
+	    List<FavoriteBike> favoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddbikeId(userId, bike.getId());
+	    return favoriteBikes != null && !favoriteBikes.isEmpty();
 	}
 
-	public void removeFavoriteBike(Long userId, Long bikeId) {
-		FavoriteBike favoriteBike = fevBikeRepo.findByUserRegistrationIdAndAddBikeId(userId, bikeId);
-		if (favoriteBike != null) {
-			fevBikeRepo.delete(favoriteBike);
+	private boolean isBikeAddedByUser(AddBike bike, Long userId) {
+	    // Check if the bike is added by the same user
+		return bike.getUser().getId().equals(userId);
+	}
+
+    public void removeFavoriteBike(Long userId, Long bikeId) throws Exception {
+        List<FavoriteBike> favoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddbikeId(userId, bikeId);
+        if (favoriteBikes != null && !favoriteBikes.isEmpty()) {
+            fevBikeRepo.deleteAll(favoriteBikes);
+        } else {
+            throw new Exception(
+                    "Favorite bike association not found for userID " + userId + " and bikeID " + bikeId);
+        }
+    }
+
+    public List<AddBikeDTO> getBikesByUser(Long userId) {
+        List<AddBike> userBikes = bikeRepo.findByUserId(userId);
+
+        return userBikes.stream()
+                .map(bike -> new AddBikeDTO(bike, isBikeLikedByUser(bike, userId)))
+                .collect(Collectors.toList());
+    }
+    
+    public List<AddBikeDTO> filterBikes(String brand, String year, String price, String fuel, String models,
+            String variant, String colour, String noOfOwner, String drivenKms, Long userId) {
+
+        List<AddBike> bikes = bikeRepo.findAll();
+
+        Stream<AddBike> bikeStream = bikes.stream();
+
+        if (brand != null && !brand.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getBrand().equalsIgnoreCase(brand.trim()));
+        }
+
+        if (year != null && !year.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getYear().equalsIgnoreCase(year.trim()));
+        }
+
+        if (price != null && !price.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getPrice().equalsIgnoreCase(price.trim()));
+        }
+
+        if (fuel != null && !fuel.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getFuel().equalsIgnoreCase(fuel.trim()));
+        }
+
+        if (models != null && !models.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getModels().equalsIgnoreCase(models.trim()));
+        }
+
+        if (variant != null && !variant.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getVeriant().equalsIgnoreCase(variant.trim()));
+        }
+
+        if (colour != null && !colour.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getColour().equalsIgnoreCase(colour.trim()));
+        }
+
+        if (noOfOwner != null && !noOfOwner.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getNoOfOwner().equalsIgnoreCase(noOfOwner.trim()));
+        }
+
+        if (drivenKms != null && !drivenKms.trim().isEmpty()) {
+            bikeStream = bikeStream.filter(bike -> bike.getDrivenKms().equalsIgnoreCase(drivenKms.trim()));
+        }
+
+        List<AddBikeDTO> filteredBikes = bikeStream.map(bike -> {
+            boolean likedByUser = isBikeLikedByUser(bike, userId);
+            return new AddBikeDTO(bike, likedByUser);
+        }).collect(Collectors.toList());
+
+        return filteredBikes;
+    }
+
+    public List<AddBikeDTO> searchBikes(String search, Long userId) {
+        List<AddBike> bikes = bikeRepo.findAll();
+
+        String searchQuery = search.trim().toLowerCase();
+
+        List<AddBikeDTO> searchedBikes = bikes.stream()
+                .filter(bike -> containsIgnoreCase(bike.getBrand(), searchQuery)
+                        || containsIgnoreCase(bike.getYear(), searchQuery)
+                        || containsIgnoreCase(bike.getPrice(), searchQuery)
+                        || containsIgnoreCase(bike.getFuel(), searchQuery)
+                        || containsIgnoreCase(bike.getModels(), searchQuery)
+                        || containsIgnoreCase(bike.getVeriant(), searchQuery)
+                        || containsIgnoreCase(bike.getColour(), searchQuery)
+                        || containsIgnoreCase(bike.getNoOfOwner(), searchQuery)
+                        || containsIgnoreCase(bike.getDrivenKms(), searchQuery))
+                .map(bike -> {
+                    boolean likedByUser = isBikeLikedByUser(bike, userId);
+                    return new AddBikeDTO(bike, likedByUser);
+                })
+                .collect(Collectors.toList());
+
+        return searchedBikes;
+    }
+
+    private boolean containsIgnoreCase(String source, String target) {
+        return source != null && source.toLowerCase().contains(target);
+    }
+
+	// Method to get bike by ID and return AddBikeDTO
+	public AddBikeDTO getBikesById(Long id) {
+		Optional<AddBike> bike = bikeRepo.findById(id);
+		return bike.map(b -> new AddBikeDTO(b, false)) // likedByUser set to false for single bike
+				.orElse(null); // Handle if bike not found
+	}
+
+
+	public ApiResponse<AddBike> getBikeById(Long id) {
+		Optional<AddBike> bike = bikeRepo.findById(id);
+		if (bike.isPresent()) {
+			return new ApiResponse<>(HttpStatus.OK, "Bike found", bike.get());
 		} else {
-			throw new RuntimeException(
-					"Favorite bike association not found for user " + userId + " and bike " + bikeId);
+			return new ApiResponse<>(HttpStatus.NOT_FOUND, "Bike not found", null);
 		}
 	}
+
+	public List<AddBikeDTO> getAllBikesWithLikeStatus(Long userId) {
+        List<AddBike> allBikes = bikeRepo.findAll();
+        List<AddBikeDTO> bikeDTOs = new ArrayList<>();
+
+        for (AddBike bike : allBikes) {
+            boolean likedByUser = fevBikeService.isBikeLikedByUser(bike, userId);
+            AddBikeDTO bikeDTO = new AddBikeDTO(bike, likedByUser);
+            bikeDTOs.add(bikeDTO);
+        }
+
+        return bikeDTOs;
+    }
+
+  
 
 }
