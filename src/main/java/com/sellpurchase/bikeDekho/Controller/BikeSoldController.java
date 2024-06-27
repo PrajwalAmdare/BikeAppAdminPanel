@@ -56,6 +56,13 @@ public class BikeSoldController {
 	    }
 	
 
+	 @GetMapping("/getAllBikeSoldData")
+	    public ResponseEntity<List<AddBike>> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
+	        String statusOfBike = "Unavailable";
+	        List<AddBike> bikes = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
+	        return ResponseEntity.ok().body(bikes);
+	    }
+
 	// SAVE OR UPDATE seller DATA
 	/*
 	 * @PostMapping("/saveORupdateBikeSoldData") public ResponseEntity<String>

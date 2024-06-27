@@ -1,0 +1,260 @@
+package com.sellpurchase.bikeDekho.Dto;
+
+import java.util.List;
+
+import com.sellpurchase.bikeDekho.Entities.AddBike;
+
+public class BikeSoldDataResponse {
+    private Long userId;
+    private List<AddBikeDTO> bikes;
+
+    public BikeSoldDataResponse(Long userId, List<AddBikeDTO> bikes) {
+        this.userId = userId;
+        this.bikes = bikes;
+    }
+
+    // Getters and setters
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public List<AddBikeDTO> getBikes() {
+        return bikes;
+    }
+
+    public void setBikes(List<AddBikeDTO> bikes) {
+        this.bikes = bikes;
+    }
+}
+
+class AddBikeData {
+    private Long id;
+    private String brand;
+    private String year;
+    private String models;
+    private String veriant;
+    private String drivenKms;
+    private String location;
+    private String vehicalNo;
+    private String price;
+    private String colour;
+    private String insurance;
+    private String bike1imageName;
+    private String bike2imageName;
+    private String bike3imageName;
+    private String bike4imageName;
+    private String fuel;
+    private String noOfOwner;
+    private String rto;
+    private String state;
+    private String district;
+    private String statusOfBike;
+    private Long userId;
+
+    public AddBikeData(AddBike addBike) {
+        this.id = addBike.getId();
+        this.brand = addBike.getBrand();
+        this.year = addBike.getYear();
+        this.models = addBike.getModels();
+        this.veriant = addBike.getVeriant();
+        this.drivenKms = addBike.getDrivenKms();
+        this.location = addBike.getLocation();
+        this.vehicalNo = addBike.getVehicalNo();
+        this.price = addBike.getPrice();
+        this.colour = addBike.getColour();
+        this.insurance = addBike.getInsurance();
+        this.bike1imageName = addBike.getBike1imageName();
+        this.bike2imageName = addBike.getBike2imageName();
+        this.bike3imageName = addBike.getBike3imageName();
+        this.bike4imageName = addBike.getBike4imageName();
+        this.fuel = addBike.getFuel();
+        this.noOfOwner = addBike.getNoOfOwner();
+        this.rto = addBike.getRto();
+        this.state = addBike.getState();
+        this.district = addBike.getDistrict();
+        this.statusOfBike = addBike.getStatusOfBike();
+        this.userId = addBike.getUser().getId();
+    }
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getBrand() {
+		return brand;
+	}
+
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+
+	public String getYear() {
+		return year;
+	}
+
+	public void setYear(String year) {
+		this.year = year;
+	}
+
+	public String getModels() {
+		return models;
+	}
+
+	public void setModels(String models) {
+		this.models = models;
+	}
+
+	public String getVeriant() {
+		return veriant;
+	}
+
+	public void setVeriant(String veriant) {
+		this.veriant = veriant;
+	}
+
+	public String getDrivenKms() {
+		return drivenKms;
+	}
+
+	public void setDrivenKms(String drivenKms) {
+		this.drivenKms = drivenKms;
+	}
+
+	public String getLocation() {
+		return location;
+	}
+
+	public void setLocation(String location) {
+		this.location = location;
+	}
+
+	public String getVehicalNo() {
+		return vehicalNo;
+	}
+
+	public void setVehicalNo(String vehicalNo) {
+		this.vehicalNo = vehicalNo;
+	}
+
+	public String getPrice() {
+		return price;
+	}
+
+	public void setPrice(String price) {
+		this.price = price;
+	}
+
+	public String getColour() {
+		return colour;
+	}
+
+	public void setColour(String colour) {
+		this.colour = colour;
+	}
+
+	public String getInsurance() {
+		return insurance;
+	}
+
+	public void setInsurance(String insurance) {
+		this.insurance = insurance;
+	}
+
+	public String getBike1imageName() {
+		return bike1imageName;
+	}
+
+	public void setBike1imageName(String bike1imageName) {
+		this.bike1imageName = bike1imageName;
+	}
+
+	public String getBike2imageName() {
+		return bike2imageName;
+	}
+
+	public void setBike2imageName(String bike2imageName) {
+		this.bike2imageName = bike2imageName;
+	}
+
+	public String getBike3imageName() {
+		return bike3imageName;
+	}
+
+	public void setBike3imageName(String bike3imageName) {
+		this.bike3imageName = bike3imageName;
+	}
+
+	public String getBike4imageName() {
+		return bike4imageName;
+	}
+
+	public void setBike4imageName(String bike4imageName) {
+		this.bike4imageName = bike4imageName;
+	}
+
+	public String getFuel() {
+		return fuel;
+	}
+
+	public void setFuel(String fuel) {
+		this.fuel = fuel;
+	}
+
+	public String getNoOfOwner() {
+		return noOfOwner;
+	}
+
+	public void setNoOfOwner(String noOfOwner) {
+		this.noOfOwner = noOfOwner;
+	}
+
+	public String getRto() {
+		return rto;
+	}
+
+	public void setRto(String rto) {
+		this.rto = rto;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public String getDistrict() {
+		return district;
+	}
+
+	public void setDistrict(String district) {
+		this.district = district;
+	}
+
+	public String getStatusOfBike() {
+		return statusOfBike;
+	}
+
+	public void setStatusOfBike(String statusOfBike) {
+		this.statusOfBike = statusOfBike;
+	}
+
+	public Long getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Long userId) {
+		this.userId = userId;
+	}
+
+    
+}

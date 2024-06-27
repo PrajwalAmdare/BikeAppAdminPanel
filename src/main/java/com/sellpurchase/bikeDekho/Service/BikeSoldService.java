@@ -87,6 +87,14 @@ public class BikeSoldService {
 
 	    return bikeDetails;
 	}
+
+
+	  public List<AddBike> getAllBikeSoldData(Long userId, String statusOfBike) {
+	        return bikeRepo.findByUserIdAndStatusOfBike(userId, statusOfBike);
+	    }
+
+
+	
 	
 
 

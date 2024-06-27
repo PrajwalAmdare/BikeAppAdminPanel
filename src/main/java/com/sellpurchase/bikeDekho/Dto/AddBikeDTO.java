@@ -23,6 +23,7 @@ public class AddBikeDTO {
     private String rto;
     private String state;
     private String district;
+    private String statusOfBike;
     
     private Long userId;
     
@@ -49,7 +50,9 @@ public class AddBikeDTO {
         this.rto = bike.getRto();
         this.state = bike.getState();
         this.district = bike.getDistrict();
+        this.statusOfBike = bike.getStatusOfBike();
         this.userId = bike.getUser().getId();
+       
         this.likedByUser = likedByUser;
     }
 
@@ -227,6 +230,14 @@ public class AddBikeDTO {
 
 	public void setLikedByUser(boolean likedByUser) {
 		this.likedByUser = likedByUser;
+	}
+
+	public String getStatusOfBike() {
+		return statusOfBike;
+	}
+
+	public void setStatusOfBike(String statusOfBike) {
+		this.statusOfBike = statusOfBike;
 	}
 
 
