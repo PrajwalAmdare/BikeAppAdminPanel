@@ -1,6 +1,5 @@
 package com.sellpurchase.bikeDekho.Controller;
 
-
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,10 +35,17 @@ public class FevBikeController {
 	}
 
 	@GetMapping("/getFavoriteBikesByUserId")
-	public ResponseEntity<List<AddBikeDTO>> getAllBikesWithLikeStatus(@RequestParam Long userId) {
+	public ResponseEntity<List<AddBikeDTO>> getFavoriteBikesByUserId(@RequestParam Long userId) {
 		List<AddBikeDTO> bikesWithStatus = fevBikeService.getFavoriteBikesByBuyerId(userId);
 		return ResponseEntity.ok().body(bikesWithStatus);
 	}
+
+	@GetMapping("/getOnlyLikedBikesByUserId")
+	public ResponseEntity<List<AddBikeDTO>> getOnlyLikedBikesByUserId(@RequestParam Long userId) {
+	    List<AddBikeDTO> likedBikes = fevBikeService.getOnlyLikedBikesByUserId(userId);
+	    return ResponseEntity.ok().body(likedBikes);
+	}
+
 
 	@PostMapping("/DislikeBikeByuserIdbikeId")
 	public ResponseEntity<ApiResponse<String>> removeFavoriteBike(@RequestParam Long userId,
@@ -63,18 +69,18 @@ public class FevBikeController {
 		List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId);
 		return ResponseEntity.ok().body(bikes);
 	}
-	
-	 @GetMapping("/getBikeDataBybikeId")
-	    public ResponseEntity<AddBikeDTO> getBikeById(@RequestParam Long bikeId) {
-	        // Call service method to retrieve bike by ID
-	        AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
 
-	        if (bikeDTO != null) {
-	            return ResponseEntity.ok(bikeDTO);
-	        } else {
-	            return ResponseEntity.notFound().build();
-	        }
-	    }
+	@GetMapping("/getBikeDataBybikeId")
+	public ResponseEntity<AddBikeDTO> getBikeById(@RequestParam Long bikeId) {
+		// Call service method to retrieve bike by ID
+		AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
+
+		if (bikeDTO != null) {
+			return ResponseEntity.ok(bikeDTO);
+		} else {
+			return ResponseEntity.notFound().build();
+		}
+	}
 
 	@GetMapping("/universalSearchOfBikes")
 	public ResponseEntity<List<AddBikeDTO>> searchBikes(@RequestParam(required = false) String search,
