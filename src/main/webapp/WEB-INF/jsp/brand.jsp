@@ -113,13 +113,13 @@ pageEncoding="ISO-8859-1"%>
               <label>Fuel Type</label>
               <select
                 class="form-control selectField"
-                id="fueltype"
-                name="fueltype"
+                id="fuelType"
+                name="fuelType"
                 required="required"
               >
                 <option>Select Fuel Type</option>
-                <option>Petrol</option>
-                <option>Electric (EV)</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Electric (EV)">Electric (EV)</option>
               </select>
             </div>
           </div>
@@ -193,7 +193,7 @@ pageEncoding="ISO-8859-1"%>
                     <!-- <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif;">
 
 								</tbody> -->
-                    <tbody></tbody>
+                    <tbody id="tablebodydata"></tbody>
                   </table>
                 </div>
               </div>

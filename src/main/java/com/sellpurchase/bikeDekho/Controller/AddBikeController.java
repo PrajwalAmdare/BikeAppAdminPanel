@@ -84,6 +84,8 @@ public class AddBikeController {
 		setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
 
 		// Save or update the bike
+		String statusOfBike = "Available";
+		bike.setStatusOfBike(statusOfBike);
 		AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
 		response = new ApiResponse<>(HttpStatus.OK,

@@ -41,14 +41,12 @@ $(document).ready(function () {
                         <tr>
                             <td>${index + 1}</td>
                             <td style="color: #c06c84; font-weight: 600;">${
-                              value.brand
+                              value.fuelType
                             }</td>
                             <td class='text-primary' style="font-weight: 600;">${
-                              value.model
+                              value.brand
                             }</td>
-                             <td class='text-primary' style="font-weight: 600;">${
-                               value.veriant
-                             }</td>
+                            
                             <td>
                                 <button onclick="deleteBrandById(${
                                   value.id

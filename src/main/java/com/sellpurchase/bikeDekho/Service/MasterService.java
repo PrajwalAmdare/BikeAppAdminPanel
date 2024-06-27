@@ -38,10 +38,10 @@ public class MasterService {
 		return brandMasterRepository.findBybrand(brand);
 	}
 
-	public List<BrandMaster> findAllVeriant(String model) {
-		// TODO Auto-generated method stub
-		return brandMasterRepository.findBymodel(model);
-	}
+	/*
+	 * public List<BrandMaster> findAllVeriant(String model) { // TODO
+	 * Auto-generated method stub return brandMasterRepository.findBymodel(model); }
+	 */
 
 
 }

@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.BikeSold;
 import com.sellpurchase.bikeDekho.Service.BikeSoldService;
 
@@ -27,138 +30,148 @@ public class BikeSoldController {
 
 	@Autowired
 	BikeSoldService bikeSoldService;
+	
+	// save bike purchase/sold data
+	
+	@PostMapping("/addToBikeSold")
+	public ResponseEntity<ApiResponse<String>> addToBikeSold(@RequestParam Long userId, @RequestParam Long bikeId) {
+
+		ApiResponse<String> response;
+
+		try {
+			bikeSoldService.addToBikeSold(userId, bikeId);
+			response = new ApiResponse<>(HttpStatus.OK, "Bike Sold By User", null);
+			return ResponseEntity.ok().body(response);
+		} catch (Exception e) {
+			response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR,
+					"Failed to sell Bike: " + e.getMessage(), null);
+			return ResponseEntity.status(response.getStatus()).body(response);
+		}
+	}
+	
+	 @GetMapping("/getAllBikePurchasedData")
+	    public ResponseEntity<List<AddBike>> getAllBikePurchasedData(@RequestParam(required = false) Long userId) {
+	        List<AddBike> bikes = bikeSoldService.getAllBikeDetailsPurchasedByUser(userId);
+	        return ResponseEntity.ok().body(bikes);
+	    }
+	
 
 	// SAVE OR UPDATE seller DATA
-	@PostMapping("/saveORupdateBikeSoldData")
-	public ResponseEntity<String> saveORupdateBikeSoldData(@RequestParam(name = "id", required = false) Optional<Long> id,
-			@RequestParam(name = "buyerName", required = false) String buyerName,
-			@RequestParam(name = "sellerName", required = false) String sellerName,
-			@RequestParam(name = "buyersDob", required = false) String buyersDob,
-			@RequestParam(name = "buyersEmail", required = false) String buyersEmail,
-			@RequestParam(name = "buyersMobileNo", required = false) String buyersMobileNo,
-			@RequestParam(name = "buyersAddres", required = false) String buyersAddres,
-			@RequestParam(name = "sellerDob", required = false) String sellerDob,
-			@RequestParam(name = "sellerEmail", required = false) String sellerEmail,
-			@RequestParam(name = "sellerMobileNo", required = false) String sellerMobileNo,
-			@RequestParam(name = "sellerAddress", required = false) String sellerAddress,
+	/*
+	 * @PostMapping("/saveORupdateBikeSoldData") public ResponseEntity<String>
+	 * saveORupdateBikeSoldData(@RequestParam(name = "id", required = false)
+	 * Optional<Long> id,
+	 * 
+	 * @RequestParam(name = "buyerName", required = false) String buyerName,
+	 * 
+	 * @RequestParam(name = "sellerName", required = false) String sellerName,
+	 * 
+	 * @RequestParam(name = "buyersDob", required = false) String buyersDob,
+	 * 
+	 * @RequestParam(name = "buyersEmail", required = false) String buyersEmail,
+	 * 
+	 * @RequestParam(name = "buyersMobileNo", required = false) String
+	 * buyersMobileNo,
+	 * 
+	 * @RequestParam(name = "buyersAddres", required = false) String buyersAddres,
+	 * 
+	 * @RequestParam(name = "sellerDob", required = false) String sellerDob,
+	 * 
+	 * @RequestParam(name = "sellerEmail", required = false) String sellerEmail,
+	 * 
+	 * @RequestParam(name = "sellerMobileNo", required = false) String
+	 * sellerMobileNo,
+	 * 
+	 * @RequestParam(name = "sellerAddress", required = false) String sellerAddress,
+	 * 
+	 * @RequestParam(name = "brand", required = false) String brand,
+	 * 
+	 * @RequestParam(name = "variant", required = false) String variant,
+	 * 
+	 * @RequestParam(name = "vehiclePrice", required = false) String vehiclePrice,
+	 * 
+	 * @RequestParam(name = "dateOfBikeSold", required = false) String
+	 * dateOfBikeSold,
+	 * 
+	 * @RequestParam(name = "status", required = false) String status,
+	 * 
+	 * @RequestParam(name = "bikeimage", required = false) MultipartFile
+	 * bikeimage,Model mod) throws IOException {
+	 * 
+	 * if (id.isPresent() && id.get() > 0) { try {
+	 * 
+	 * BikeSold OldID = bikeSoldService.findBikeSoldById(id.get()); if (OldID ==
+	 * null) { return ResponseEntity.badRequest().body("Bike not found"); }
+	 * setBikeDetails(OldID,buyerName,sellerName,buyersDob,buyersEmail,
+	 * buyersMobileNo,buyersAddres,sellerDob,sellerEmail,
+	 * sellerMobileNo,sellerAddress,brand,variant,vehiclePrice,dateOfBikeSold,status
+	 * );
+	 * 
+	 * setBikeImage(OldID, bikeimage);
+	 * 
+	 * bikeSoldService.saveBikeSoldDetails(OldID);
+	 * 
+	 * return ResponseEntity.ok("Bike Sold data updated successfully"); } catch
+	 * (Exception e) { return
+	 * ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	 * .body("Failed to update Bick data: " + e.getMessage()); } } else {
+	 * 
+	 * BikeSold newID = new BikeSold();
+	 * 
+	 * setBikeDetails(newID,buyerName,sellerName,buyersDob,buyersEmail,
+	 * buyersMobileNo,buyersAddres,sellerDob,sellerEmail,
+	 * sellerMobileNo,sellerAddress,brand,variant,vehiclePrice,dateOfBikeSold,status
+	 * );
+	 * 
+	 * setBikeImage(newID, bikeimage);
+	 * 
+	 * bikeSoldService.saveBikeSoldDetails(newID); return
+	 * ResponseEntity.ok("Bike Sold Data saved successfully"); } }
+	 * 
+	 * 
+	 * 
+	 * 
+	 * private void setBikeImage(BikeSold bikeSold, MultipartFile bikeimage) throws
+	 * IOException { // TODO Auto-generated method stub if (bikeimage != null &&
+	 * !bikeimage.isEmpty()) { byte[] bike1imageData = bikeimage.getBytes();
+	 * //bikeSold.setBikeimage(bike1imageData); saveFile(bike1imageData,
+	 * "bike1_image"); } }
+	 */
 
-			@RequestParam(name = "brand", required = false) String brand,
-			@RequestParam(name = "variant", required = false) String variant,
-			@RequestParam(name = "vehiclePrice", required = false) String vehiclePrice,
-			@RequestParam(name = "dateOfBikeSold", required = false) String dateOfBikeSold,
-			@RequestParam(name = "status", required = false) String status,
-			@RequestParam(name = "bikeimage", required = false) MultipartFile bikeimage,Model mod)
-			throws IOException {
-
-		if (id.isPresent() && id.get() > 0) {
-			try {
-
-				BikeSold OldID = bikeSoldService.findBikeSoldById(id.get());
-				if (OldID == null) {
-					return ResponseEntity.badRequest().body("Bike not found");
-				}
-				setBikeDetails(OldID,buyerName,sellerName,buyersDob,buyersEmail,buyersMobileNo,buyersAddres,sellerDob,sellerEmail,
-						sellerMobileNo,sellerAddress,brand,variant,vehiclePrice,dateOfBikeSold,status);
-
-				setBikeImage(OldID, bikeimage);
-
-				bikeSoldService.saveBikeSoldDetails(OldID);
-
-				return ResponseEntity.ok("Bike Sold data updated successfully");
-			} catch (Exception e) {
-				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body("Failed to update Bick data: " + e.getMessage());
-			}
-		} else {
-
-			BikeSold newID = new BikeSold();
-
-			setBikeDetails(newID,buyerName,sellerName,buyersDob,buyersEmail,buyersMobileNo,buyersAddres,sellerDob,sellerEmail,
-					sellerMobileNo,sellerAddress,brand,variant,vehiclePrice,dateOfBikeSold,status);
-
-			setBikeImage(newID, bikeimage);
-
-			bikeSoldService.saveBikeSoldDetails(newID);
-			return ResponseEntity.ok("Bike Sold Data saved successfully");
-		}
-	}
 
 
-
-
-	private void setBikeImage(BikeSold bikeSold, MultipartFile bikeimage) throws IOException {
-		// TODO Auto-generated method stub
-		if (bikeimage != null && !bikeimage.isEmpty()) {
-			byte[] bike1imageData = bikeimage.getBytes();
-			bikeSold.setBikeimage(bike1imageData);
-			saveFile(bike1imageData, "bike1_image");
-		}
-	}
-
-
-
-
-	private void setBikeDetails(BikeSold bikeSold, String buyerName, String sellerName, String buyersDob,
-			String buyersEmail, String buyersMobileNo, String buyersAddres, String sellerDob, String sellerEmail,
-			String sellerMobileNo, String sellerAddress,String brand, String variant, String vehiclePrice,
-			String dateOfBikeSold, String status) {
-
-		bikeSold.setBuyerName(buyerName);
-		bikeSold.setSellerName(sellerName);
-		bikeSold.setBuyersDob(buyersDob);
-		bikeSold.setBuyersEmail(buyersEmail);
-		bikeSold.setBuyersMobileNo(buyersMobileNo);
-		bikeSold.setBuyersAddres(buyersAddres);
-		bikeSold.setSellerDob(sellerDob);
-		bikeSold.setSellerMobileNo(sellerMobileNo);
-		bikeSold.setSellerEmail(sellerEmail);
-		bikeSold.setSellerAddress(sellerAddress);
-
-		bikeSold.setBrand(brand);
-		bikeSold.setVariant(variant);
-		bikeSold.setVehiclePrice(vehiclePrice);
-		bikeSold.setDateOfBikeSold(dateOfBikeSold);
-		bikeSold.setStatus(status);
-	}
-
+	/*
+	 * private void setBikeDetails(BikeSold bikeSold, String buyerName, String
+	 * sellerName, String buyersDob, String buyersEmail, String buyersMobileNo,
+	 * String buyersAddres, String sellerDob, String sellerEmail, String
+	 * sellerMobileNo, String sellerAddress,String brand, String variant, String
+	 * vehiclePrice, String dateOfBikeSold, String status) {
+	 * 
+	 * bikeSold.setBuyerName(buyerName); bikeSold.setSellerName(sellerName);
+	 * bikeSold.setBuyersDob(buyersDob); bikeSold.setBuyersEmail(buyersEmail);
+	 * bikeSold.setBuyersMobileNo(buyersMobileNo);
+	 * bikeSold.setBuyersAddres(buyersAddres); bikeSold.setSellerDob(sellerDob);
+	 * bikeSold.setSellerMobileNo(sellerMobileNo);
+	 * bikeSold.setSellerEmail(sellerEmail);
+	 * bikeSold.setSellerAddress(sellerAddress);
+	 * 
+	 * bikeSold.setBrand(brand); bikeSold.setVariant(variant);
+	 * bikeSold.setVehiclePrice(vehiclePrice);
+	 * bikeSold.setDateOfBikeSold(dateOfBikeSold); bikeSold.setStatus(status);
+	 * 
+	 * }
+	 */
 
 
 
 	// save images
-	private String saveFile(byte[] imageData, String fileNamePrefix) {
-		String uploadDirectory =" /*D:\\Infosai\\Project\\BikeSellPurchesApp\\BikeSellPurchesApp\\sellpurchesapp\\src\\main\\webapp\\uploadFiles*/";
-		String fileName = fileNamePrefix + "_" + System.currentTimeMillis() + ".jpg";
-		String filePath = uploadDirectory + fileName;
-
-		try (OutputStream outputStream = new FileOutputStream(filePath)) {
-			outputStream.write(imageData);
-			return filePath;
-		} catch (IOException e) {
-			e.printStackTrace();
-			return null;
-		}
-	}
+	
 
 	// GET ALL seller DATA
 
 
 
-	@GetMapping("/getAllBikeSoldData")
-	@ResponseBody
-	public List<BikeSold> getAllBikeSoldData(BikeSold bikeSold) {
-		List<BikeSold> data = bikeSoldService.getAllBickSoldData();
-		data.forEach(s -> {
-			byte[] Bike1imageData = s.getBikeimage();
-			if (Bike1imageData != null) {
-				String encodePhoto = Base64.getEncoder().encodeToString(Bike1imageData);
-				s.setBikeimagePreview(encodePhoto);
-			}
-
-
-		});
-		return data;
-	}
-
+	
 	// delete seller By ID
 
 	@PostMapping("/deleteBikeSoldDataByid")

@@ -11,6 +11,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 public class AddBike {
@@ -38,13 +39,21 @@ public class AddBike {
     private String rto;
     private String state;
     private String district;
+    private String statusOfBike;
 
     @ManyToOne
     @JsonBackReference
     private UserRegistration user;
-    
+
     @OneToMany(mappedBy = "addbike")
+    @JsonIgnoreProperties("addbike")
     private List<FavoriteBike> favoriteBikes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "addBike")
+    @JsonIgnoreProperties("addBike")
+    private List<BikeSold> soldBikes = new ArrayList<>();
+
+
 
 
 	public Long getId() {
@@ -214,6 +223,32 @@ public class AddBike {
 	public void setUser(UserRegistration user) {
 		this.user = user;
 	}
+
+	public List<FavoriteBike> getFavoriteBikes() {
+		return favoriteBikes;
+	}
+
+	public void setFavoriteBikes(List<FavoriteBike> favoriteBikes) {
+		this.favoriteBikes = favoriteBikes;
+	}
+
+	public List<BikeSold> getSoldBikes() {
+		return soldBikes;
+	}
+
+	public void setSoldBikes(List<BikeSold> soldBikes) {
+		this.soldBikes = soldBikes;
+	}
+
+	public String getStatusOfBike() {
+		return statusOfBike;
+	}
+
+	public void setStatusOfBike(String statusOfBike) {
+		this.statusOfBike = statusOfBike;
+	}
+
+	
 
 
 }
