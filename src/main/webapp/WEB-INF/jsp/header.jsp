@@ -1,51 +1,61 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="ISO-8859-1">
-<title>Header</title>
-<link rel="stylesheet" href="css/admin.css">
-<script src="https://kit.fontawesome.com/ae73087723.js"
-	crossorigin="anonymous"></script>
-<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-	rel='stylesheet'>
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
-<link rel="stylesheet"
-	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<script
-	src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-	integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-	crossorigin="anonymous"></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-	integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-	crossorigin="anonymous"></script>
-</head>
-<body>
-	<nav class="navcont">
-		<i class="fa-solid fa-bars-staggered toggle-sidebar"></i>
-		<div class="subnav">
-			<ul>
-				<li><a> <label
-						style="font-size: 18px; display: inline-block;">Bike
-							Selling Purchase</label>
-				</a></li>
-			</ul>
-		</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://kit.fontawesome.com/ae73087723.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.46.0/apexcharts.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <header id="header" class="header fixed-top d-flex align-items-center">
+      <!-- Logo Section -->
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="/" class="logo d-flex align-items-center">
+          <span class="d-none d-lg-block">Bike Selling Purchase</span>
+        </a>
+        <i class="bi bi-list toggle-sidebar-btn"></i>
+      </div>
 
-		<div class="profile">
-			<img src="uploads/profile.jpg" class="profimg" alt="profile-photo">
-			<div>
-				<ul class="profile-link">
-					<li
-						style="color: black; text-transform: uppercase; font-size: 10.5px; margin-left: 10px; padding: .4rem; font-weight: 600;">
-						Welcome!</li>
-					<li><a href="#"><i class="fa-solid fa-person-running icon"></i>Logout</a></li>
-				</ul>
-			</div>
-		</div>
-	</nav>
-</body>
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <form
+          action=""
+          method="POST"
+          class="search-form d-flex align-items-center"
+        >
+          <input
+            type="text"
+            name="query"
+            id=""
+            placeholder="Search..."
+            title="Enter Search Keyword"
+          />
+          <button type="submit" title="Search">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </header>
+  </body>
 </html>

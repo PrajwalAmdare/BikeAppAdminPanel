@@ -1,25 +1,33 @@
 function bike1Preview() {
 	bike1imagePreview.src = URL.createObjectURL(event.target.files[0]);
 	bike1imagePreview.style.height = "200px";
-    bike1imagePreview.style.width = "300px";
+    bike1imagePreview.style.width = "100%";
+	bike1imagePreview.style.margin = "0px"
+	bike1imagePreview.style.borderRadius = "20px"
 }
 
 function bike2Preview() {
 	bike2imagePreview.src = URL.createObjectURL(event.target.files[0]);
-	bike2imagePreview.style.height = "200px";
-    bike2imagePreview.style.width = "300px";
+	bike1imagePreview.style.height = "200px";
+    bike1imagePreview.style.width = "100%";
+	bike1imagePreview.style.margin = "0px"
+	bike1imagePreview.style.borderRadius = "20px"
 }
 
 function bike3Preview() {
 	bike3imagePreview.src = URL.createObjectURL(event.target.files[0]);
-	bike3imagePreview.style.height = "200px";
-    bike3imagePreview.style.width = "300px";
+	bike1imagePreview.style.height = "200px";
+    bike1imagePreview.style.width = "100%";
+	bike1imagePreview.style.margin = "0px"
+	bike1imagePreview.style.borderRadius = "20px"
 }
 
 function bike4Preview() {
 	bike4imagePreview.src = URL.createObjectURL(event.target.files[0]);
-	bike4imagePreview.style.height = "200px";
-    bike4imagePreview.style.width = "300px";
+	bike1imagePreview.style.height = "200px";
+    bike1imagePreview.style.width = "100%";
+	bike1imagePreview.style.margin = "0px"
+	bike1imagePreview.style.borderRadius = "20px"
 }
 
 $(document).ready(function() {
