@@ -26,5 +26,8 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 
 	List<AddBike> findByUserId(Long userId);
 
+	List<AddBike> findByUserIdAndStatusOfBike(Long userId, String statusOfBike);
+
+	
 	/* Addbike findByemail(String email); */
 }
