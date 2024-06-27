@@ -9,6 +9,7 @@
 </head>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap');
 
     * {
         margin: 0;
@@ -17,47 +18,31 @@
     }
 
     body {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Nunito', sans-serif;
     }
 
     .container {
         width: 100%;
         height: 100vh;
-        background-image: linear-gradient(rgba(0, 0, 50, 0.8), rgba(0, 0, 50, 0.8)), url(loginBg.jpg);
+        background-image: url(uploads/logobg.jpg);
         background-position: center;
         background-size: cover;
         /* position: relative; */
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
     }
 
     .form-box {
         width: 90%;
         max-width: 450px;
-        background: #fff;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         padding: 50px 60px 70px;
         text-align: center;
         border-radius: 10px;
-    }
-
-    .form-box h1 {
-        font-size: 30px;
-        margin-bottom: 50px;
-        color: #3c00a0;
-        position: relative;
-    }
-
-    .form-box h1::after {
-        content: "";
-        width: 30px;
-        height: 4px;
-        border-radius: 3px;
-        background: #3c00a0;
-        position: absolute;
-        bottom: -12px;
-        left: 50%;
-        transform: translate(-50%);
+        margin-left: 100px;
+        box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
     }
 
     .formHead {
@@ -65,14 +50,11 @@
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        background-image: url(loginbg.png);
-        background-position: center;
-        background-size: cover;
     }
 
     .textfield {
         position: relative;
-        border-bottom: 2px solid #adabad;
+        border-bottom: 1.6px solid #ffffff;
         margin: 20px 0;
         width: 270px;
     }
@@ -85,15 +67,16 @@
         border: none;
         background: none;
         outline: none;
+        color: #adabad;
     }
 
     .inputlabels {
         position: absolute;
         top: 50%;
         left: 5px;
-        color: #adadad;
+        color: #eeeeee;
         transform: translateY(-50%);
-        font-size: 16px;
+        font-size: 14px;
         pointer-events: none;
         transition: .4s;
     }
@@ -105,8 +88,13 @@
         left: 0;
         width: 0%;
         height: 2px;
-        background: #3c00a0;
+        background: #fb7a29;
         transition: .4s;
+    }
+
+    .textfield .inputlabels::before {
+        content: '';
+        color: #fb7a29;
     }
 
     .inputfield:focus~.inputlabels,
@@ -123,7 +111,8 @@
     .enquirybtn {
         width: 120px;
         height: 40px;
-        background-color: #3c00a0;
+        /* background-color: #3c00a0; */
+        background: radial-gradient(circle at 22.4% 21.7%, rgb(4, 189, 228) 0%, rgb(2, 83, 185) 100.2%);
         color: white;
         cursor: pointer;
         border: none;
@@ -134,18 +123,30 @@
         letter-spacing: 1.2px;
     }
 
-    .iconstyles{
+    .iconstyles {
         position: absolute;
         right: 0;
-        font-size: 20px;
+        font-size: 14px;
         cursor: pointer;
         transition: all .5s;
+        color: white;
+    }
+
+    @media screen and (max-width: 768px) {
+        .form-box {
+            margin-left: 0;
+
+        }
+
+        .container {
+            justify-content: center;
+        }
     }
 </style>
 <body>
     <div class="container">
         <div class="form-box">
-            <h1>Login In</h1>
+            <img src="uploads/bikelogo.png" alt="" width="180px">
             <form method="post" action="adminLogin" id="form1">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div class="textfield">
