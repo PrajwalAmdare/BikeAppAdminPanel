@@ -45,6 +45,7 @@ pageEncoding="ISO-8859-1"%>
       border-radius: 5px;
       font-size: 14px;
       color: rgb(110, 110, 110);
+      transition: all 0.8s ease-in-out linear;
     }
 
     .content {
