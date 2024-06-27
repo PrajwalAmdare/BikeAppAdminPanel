@@ -33,6 +33,60 @@ pageEncoding="ISO-8859-1"%>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   </head>
 
+  <style>
+    .select-btn1, .select-btn2, .select-btn3, .select-btn4 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid rgb(224, 224, 224);
+      font-family: "Poppins", sans-serif;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+      color: rgb(110, 110, 110);
+    }
+
+    .content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      display: none;
+      z-index: 999;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 5px;
+    }
+
+    .options {
+      max-height: 200px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .options li {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .options li:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+
   <body>
     <jsp:include page="sidenav.jsp"></jsp:include>
     <jsp:include page="header.jsp"></jsp:include>
@@ -53,18 +107,18 @@ pageEncoding="ISO-8859-1"%>
       <div>
         <form id="formid">
           <div class="row">
-			<div class="col-lg-3">
-				<div class="d-flex flex-column formFields">
-				  <label for="">Enter Vehicle No</label>
-				  <input
-					type="text"
-					name="vehicalNo"
-					id="vehicalNo"
-					required="required"
-					placeholder="Enter Vehicle No"
-				  />
-				</div>
-			  </div>
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields">
+                <label for="">Enter Vehicle No</label>
+                <input
+                  type="text"
+                  name="vehicalNo"
+                  id="vehicalNo"
+                  required="required"
+                  placeholder="Enter Vehicle No"
+                />
+              </div>
+            </div>
 
             <div class="col-lg-3">
               <div class="d-flex flex-column formFields">
@@ -81,6 +135,127 @@ pageEncoding="ISO-8859-1"%>
 
             <div class="col-lg-3">
               <div class="d-flex flex-column formFields">
+                <label for="">Enter Color</label>
+                <input
+                  type="text"
+                  name="colour"
+                  id="colour"
+                  required="required"
+                  placeholder="Enter Color"
+                />
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields">
+                <label for="">Enter Price</label>
+                <input
+                  type="text"
+                  name="price"
+                  id="price"
+                  required="required"
+                  placeholder="Enter Price"
+                />
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+                <label>Fuel Type</label>
+                <div class="position-relative">
+                  <div class="select-btn1">
+                    <span>Select Item</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                  <div class="content">
+                    <div class="search">
+                      <input type="text" class="m-0" />
+                    </div>
+                    <ul class="options">
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+                <label>Brand</label>
+                <div class="position-relative">
+                  <div class="select-btn2">
+                    <span>Select Brand</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                  <div class="content">
+                    <div class="search">
+                      <input type="text" class="m-0" />
+                    </div>
+                    <ul class="options">
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+                <label>Model</label>
+                <div class="position-relative">
+                  <div class="select-btn3">
+                    <span>Select Model</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                  <div class="content">
+                    <div class="search">
+                      <input type="text" class="m-0" />
+                    </div>
+                    <ul class="options">
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+                <label>Variant</label>
+                <div class="position-relative">
+                  <div class="select-btn4">
+                    <span>Select Variant</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                  <div class="content">
+                    <div class="search">
+                      <input type="text" class="m-0" />
+                    </div>
+                    <ul class="options">
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                      <li>apple</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div
+                class="d-flex flex-column formFields"
+                style="margin-bottom: 30px"
+              >
                 <label>Brand</label>
                 <select
                   class="form-control selectField"
@@ -95,7 +270,10 @@ pageEncoding="ISO-8859-1"%>
             </div>
 
             <div class="col-lg-3">
-              <div class="d-flex flex-column formFields">
+              <div
+                class="d-flex flex-column formFields"
+                style="margin-bottom: 30px"
+              >
                 <label>Model</label>
                 <select
                   class="form-control selectField"
@@ -110,7 +288,10 @@ pageEncoding="ISO-8859-1"%>
             </div>
 
             <div class="col-lg-3">
-              <div class="d-flex flex-column formFields">
+              <div
+                class="d-flex flex-column formFields"
+                style="margin-bottom: 30px"
+              >
                 <label>Variant</label>
                 <select
                   class="form-control selectField"
@@ -121,19 +302,6 @@ pageEncoding="ISO-8859-1"%>
                 >
                   <option>Select Variant</option>
                 </select>
-              </div>
-            </div>
-
-            <div class="col-lg-3">
-              <div class="d-flex flex-column formFields">
-                <label for="">Enter Color</label>
-                <input
-                  type="text"
-                  name="colour"
-                  id="colour"
-                  required="required"
-                  placeholder="Enter Color"
-                />
               </div>
             </div>
 
@@ -159,19 +327,6 @@ pageEncoding="ISO-8859-1"%>
                   id="drivenKms"
                   required="required"
                   placeholder="Enter Driven Kilometers"
-                />
-              </div>
-            </div>
-
-            <div class="col-lg-3">
-              <div class="d-flex flex-column formFields">
-                <label for="">Enter Price</label>
-                <input
-                  type="text"
-                  name="price"
-                  id="price"
-                  required="required"
-                  placeholder="Enter Price"
                 />
               </div>
             </div>
@@ -420,5 +575,25 @@ pageEncoding="ISO-8859-1"%>
     </main>
     <script src="js/adminscript.js"></script>
     <script src="js/addbike.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        $(".select-btn1").click(function () {
+          $(".content").toggle();
+        });
+
+        $(".select-btn2").click(function () {
+          $(".content").toggle();
+        });
+
+        $(".select-btn3").click(function () {
+          $(".content").toggle();
+        });
+
+        $(".select-btn4").click(function () {
+          $(".content").toggle();
+        });
+      });
+    </script>
   </body>
 </html>

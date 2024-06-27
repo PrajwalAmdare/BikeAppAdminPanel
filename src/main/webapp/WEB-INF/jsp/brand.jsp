@@ -124,13 +124,12 @@ pageEncoding="ISO-8859-1"%>
             </div>
           </div>
 
-          <div class="col-lg-3">
+          <!-- <div class="col-lg-3">
             <div class="d-flex flex-column formFields">
               <label>Brand</label>
               <select
                 class="form-control selectField"
-                id="brand"
-                name="brand"
+                
                 required="required"
               >
                 <option>Select Brand</option>
@@ -138,12 +137,40 @@ pageEncoding="ISO-8859-1"%>
                 <option>Honda</option>
               </select>
             </div>
+          </div> -->
+
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <label for="">Enter Brand</label>
+              <input
+                type="text"
+                id="brand"
+                name="brand"
+                required="required"
+                placeholder="Enter Brand"
+              />
+            </div>
           </div>
           <div class="col-lg-3">
               <button id="saveBtn" class="btnStyle bg-primary mt-4">Save</button>
             </div>
         </div>
-        <div class="dashboard mt-5">
+
+        <div class="row mt-5">
+          <div class="col-lg-3">
+            <div class="d-flex flex-column formFields">
+              <!-- <label for="">Enter Brand</label> -->
+              <input
+                type="text"
+                id=""
+                name=""
+                required="required"
+                placeholder="Search..."
+              />
+            </div>
+          </div>
+        </div>
+        <div class="dashboard">
           <div class="row">
             <div class="col-lg-12">
               <div class="card recent-sales overflow-auto">
