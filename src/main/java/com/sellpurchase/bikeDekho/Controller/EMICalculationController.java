@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Service.EMICalculationService;
@@ -16,17 +17,22 @@ public class EMICalculationController {
 	 @Autowired
 	    private EMICalculationService emiCalculationService;
 
-	    @PostMapping("/computeFlateEMI")
-	    public ResponseEntity<?> computeEMI(@RequestBody EMIRequest emiRequest) {
-	        if (emiRequest.getDownPayment() > emiRequest.getPrincipal()) {
+	 @PostMapping("/computeFlatEMI")
+	    public ResponseEntity<?> computeFlatEMI(
+	            @RequestParam double principal,
+	            @RequestParam double annualRate,
+	            @RequestParam int termMonths,
+	            @RequestParam double downPayment
+	    ) {
+	        if (downPayment > principal) {
 	            return new ResponseEntity<>("Down Payment cannot be greater than the Principal amount.", HttpStatus.BAD_REQUEST);
 	        }
 	        
 	        EMIResult result = emiCalculationService.computeFlatEMI(
-	                emiRequest.getPrincipal(),
-	                emiRequest.getAnnualRate(),
-	                emiRequest.getTermMonths(),
-	                emiRequest.getDownPayment()
+	                principal,
+	                annualRate,
+	                termMonths,
+	                downPayment
 	        );
 	        
 	        return new ResponseEntity<>(result, HttpStatus.OK);
