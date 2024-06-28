@@ -19,11 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 
-import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.EmailService;
-import com.sellpurchase.bikeDekho.Service.LoginService;
 import com.sellpurchase.bikeDekho.Service.UserService;
 
 import javax.servlet.http.HttpServletRequest;
@@ -38,9 +36,9 @@ import java.util.Map;
 @RestController
 public class LoginController {
 
-	@Autowired
-	LoginService loginService;
-	
+	/*
+	 * @Autowired LoginService loginService;
+	 */	
 	@Autowired
 	UserService userService;
 	
@@ -51,37 +49,31 @@ public class LoginController {
 	EmailService emailService;
 	
 	@PostMapping("/loginAction")
-	public ResponseEntity<Map<String, Object>> checkLogin(@RequestBody LoginModel login, HttpServletRequest req, HttpServletResponse res) throws IOException {
+	public ResponseEntity<Map<String, Object>> checkLogin(@RequestBody UserRegistration login, HttpServletRequest req, HttpServletResponse res) throws IOException {
 	    String email = login.getEmail();
 	    String mobileNo = login.getMobileNo();
 	    String password = login.getPassword();
 
-	    LoginModel loginResult = null;
+	    UserRegistration loginResult = null;
 	    String notFoundMessage = "Email or Mobile number not found";
 
-	    // Check login by email
 	    if (email != null && !email.isEmpty()) {
-	        loginResult = loginService.findByEmail(email);
+	        loginResult = userService.findByEmail(email);
 	        notFoundMessage = "Email not found";
-	    } 
-	    
-	    // Check login by mobile number only if loginResult is still null
+	    }
+
 	    if (loginResult == null && mobileNo != null && !mobileNo.isEmpty()) {
-	        loginResult = loginService.findByMobileNo(mobileNo);
+	        loginResult = userService.findByMobileNo(mobileNo);
 	        notFoundMessage = "Mobile number not found";
 	    }
 
 	    if (loginResult == null) {
 	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", notFoundMessage, null, null));
+	    } else if (loginResult.getPassword().equals(password)) {
+	        long userId = loginResult.getId();
+	        return ResponseEntity.ok().body(createResponse("success", "Login Successful", userId, loginResult));
 	    } else {
-	        if (loginResult.getPassword().equals(password)) {
-	            UserRegistration userRegistration = loginResult.getUser();
-	            long userId = userRegistration != null ? userRegistration.getId() : 0;
-
-	            return ResponseEntity.ok().body(createResponse("success", "Login Successful", userId, userRegistration));
-	        } else {
-	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", null, null));
-	        }
+	        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", null, null));
 	    }
 	}
 
@@ -102,7 +94,7 @@ public class LoginController {
     
     @PostMapping("/forgotPassword")
     public ResponseEntity<ForgotPasswordResponse> forgotPassword(@RequestParam("email") String email) {
-        LoginModel user = loginService.findByEmail(email);
+    	UserRegistration user = userService.findByEmail(email);
         if (user == null) {
             return ResponseEntity.badRequest().body(new ForgotPasswordResponse("error", "User not found", null, null));
         }
@@ -112,7 +104,7 @@ public class LoginController {
         String subject = "Forgot Password OTP";
         String text = "Your OTP is: " + otp;
         
-        loginService.saveOtpForLogin(user, otp);
+        userService.saveOtpForLogin(user, otp);
         emailService.sendEmail(email, subject, text);
          
         ForgotPasswordResponse response = new ForgotPasswordResponse("success", "OTP sent successfully", email, otp);
@@ -176,41 +168,31 @@ public class LoginController {
                                                     @RequestParam("newPassword") String newPassword) {
         Map<String, String> response = new HashMap<>();
         
-        LoginModel loginModelUser = loginService.findByEmail(email);
-        if (loginModelUser != null && otp.equals(loginModelUser.getOtp())) {
-            // Update password in LoginModel
-            loginModelUser.setPassword(newPassword);
-            loginModelUser.setOtp(null);
-            loginService.saveLoginModelUser(loginModelUser);
+        UserRegistration user = userService.findByEmail(email);
+        if (user != null && otp.equals(user.getOtp())) {
+            // Update password and clear OTP in UserRegistration
+            user.setPassword(newPassword);
+            user.setOtp(null);
+            userService.saveandUpdateUserRegistartion(user);
             
-            UserRegistration userRegister = userService.findBuyerByEmail(email);
-            
-            if (userRegister != null) {
-                userRegister.setPassword(newPassword);
-                userService.savePasswordOfBuyer(userRegister);
-                response.put("status", "success");
-                response.put("message", "Password reset successfully for User");
-                response.put("email", email);
-                response.put("password", newPassword);
-                return response;
-            } else {
-                response.put("status", "error");
-                response.put("message", "Associated user not found");
-                return response;
-            }
+            response.put("status", "success");
+            response.put("message", "Password reset successfully");
+            response.put("email", email);
+            response.put("password", newPassword);
         } else {
             // If OTP or email does not match
             response.put("status", "error");
             response.put("message", "Invalid OTP or email");
-            return response;
         }
+        
+        return response;
     }
 
 
 
     @GetMapping("/findAllLoginData")
-	public List<LoginModel> getAllBuyer(LoginModel loginModel) {
-		List<LoginModel> data = loginService.findAllLoginData();
+	public List<UserRegistration> getAllBuyer(UserRegistration userRegistration) {
+		List<UserRegistration> data = userService.findAllLoginData();
 		return data;
 	}
 

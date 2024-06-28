@@ -3,11 +3,14 @@ package com.sellpurchase.bikeDekho.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.hibernate.hql.spi.id.cte.CteValuesListBulkIdStrategy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
+import com.sellpurchase.bikeDekho.Dto.BikeSoldDataResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.BikeSold;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
@@ -89,9 +92,13 @@ public class BikeSoldService {
 	}
 
 
-	  public List<AddBike> getAllBikeSoldData(Long userId, String statusOfBike) {
-	        return bikeRepo.findByUserIdAndStatusOfBike(userId, statusOfBike);
-	    }
+	public BikeSoldDataResponse getAllBikeSoldData(Long userId, String statusOfBike) {
+        List<AddBike> bikes = bikeRepo.findByUserIdAndStatusOfBike(userId, statusOfBike);
+        List<AddBikeDTO> bikeDataList = bikes.stream()
+                                             .map(bike -> new AddBikeDTO(bike, false)) // Adjust the likedByUser flag as needed
+                                             .collect(Collectors.toList());
+        return new BikeSoldDataResponse(userId, bikeDataList);
+    }
 
 
 	

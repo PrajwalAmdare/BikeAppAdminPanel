@@ -22,5 +22,7 @@ public interface UserRepo extends JpaRepository<UserRegistration, Long> {
 	int countById();
 
 	UserRegistration findByemail(String email);
+	
+	UserRegistration findBymobileNo(String mobileNo);
 
 }
