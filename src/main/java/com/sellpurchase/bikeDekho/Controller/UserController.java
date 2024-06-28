@@ -15,10 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Entities.LoginModel;
 import com.sellpurchase.bikeDekho.Service.UserService;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
-import com.sellpurchase.bikeDekho.Service.LoginService;
 
 @RestController
 public class UserController {
@@ -26,8 +24,7 @@ public class UserController {
 	@Autowired
 	UserService bikeBuyerService;
 	
-	@Autowired
-	LoginService loginService;
+	
 	
 	@Autowired
 	FevBikeService fevBikeService;
@@ -41,8 +38,10 @@ public class UserController {
 	    }
 
 	    String email = userRegistration.getEmail();
-	    String password = userRegistration.getPassword();
-	    String mobileNo = userRegistration.getMobileNo();
+		/*
+		 * String password = userRegistration.getPassword(); String mobileNo =
+		 * userRegistration.getMobileNo();
+		 */
 
 	    // Check if the email already exists in BikeBuyer service
 	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
@@ -54,15 +53,14 @@ public class UserController {
 	        // Save the UserRegistration first
 	        UserRegistration savedUser = bikeBuyerService.userRegister(userRegistration);
 
-	        // Create and set LoginModel
-	        LoginModel login = new LoginModel();
-	        login.setEmail(email);
-	        login.setPassword(password);
-	        login.setMobileNo(mobileNo);
-	        login.setUser(savedUser);  // Set the reference to the saved UserRegistration
-
-	        // Save the LoginModel
-	        loginService.addBuyerLogin(login);
+			/*
+			 * // Create and set LoginModel LoginModel login = new LoginModel();
+			 * login.setEmail(email); login.setPassword(password);
+			 * login.setMobileNo(mobileNo); login.setUser(savedUser); // Set the reference
+			 * to the saved UserRegistration
+			 * 
+			 * // Save the LoginModel loginService.addBuyerLogin(login);
+			 */
 
 	        response = new ApiResponse<>(HttpStatus.OK, "User Registered Successfully !!!", savedUser);
 	        return ResponseEntity.ok(response);

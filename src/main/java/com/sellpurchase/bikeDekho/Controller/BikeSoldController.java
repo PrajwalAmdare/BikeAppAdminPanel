@@ -21,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.BikeSoldDataResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.BikeSold;
 import com.sellpurchase.bikeDekho.Service.BikeSoldService;
@@ -57,10 +58,10 @@ public class BikeSoldController {
 	
 
 	 @GetMapping("/getAllBikeSoldData")
-	    public ResponseEntity<List<AddBike>> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
+	    public ResponseEntity<BikeSoldDataResponse> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
 	        String statusOfBike = "Unavailable";
-	        List<AddBike> bikes = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
-	        return ResponseEntity.ok().body(bikes);
+	        BikeSoldDataResponse response = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
+	        return ResponseEntity.ok().body(response);
 	    }
 
 	// SAVE OR UPDATE seller DATA

@@ -26,7 +26,6 @@ public class UserRegistration {
     private String dateOfBirth;
     private String password;
 
-    @Transient
     private String otp;
 
     @OneToMany(mappedBy = "user")

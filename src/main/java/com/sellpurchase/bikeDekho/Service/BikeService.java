@@ -72,6 +72,11 @@ public class BikeService {
 		return bikeSellerRepo.findAll();
 	}
 
+	public boolean existsBikeById(Long id) {
+		// TODO Auto-generated method stub
+		return bikeSellerRepo.existsById(id);
+	}
+
 	
 
 }

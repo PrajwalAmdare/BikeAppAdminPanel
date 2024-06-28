@@ -4,7 +4,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
-import java.util.Optional;
 
 import javax.servlet.ServletContext;
 
@@ -12,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +20,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.Districts;
@@ -31,7 +28,6 @@ import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeService;
-import com.sellpurchase.bikeDekho.Service.LoginService;
 import com.sellpurchase.bikeDekho.Service.UserService;
 
 @RestController
@@ -46,8 +42,7 @@ public class AddBikeController {
 	@Autowired
 	UserService userService;
 
-	@Autowired
-	LoginService loginService;
+	
 
 	@Autowired
 	StateMasterRepo stateMasterRepo;
@@ -64,62 +59,68 @@ public class AddBikeController {
 
 	@PostMapping("/saveORupdateBike")
 	public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike,
-			@RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
-			@RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
-			@RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
-			@RequestParam(name = "bike4image", required = false) MultipartFile bike4image,
-			@RequestParam(name = "userId") Long userId) throws IOException {
+	                                                                   @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
+	                                                                   @RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
+	                                                                   @RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
+	                                                                   @RequestParam(name = "bike4image", required = false) MultipartFile bike4image,
+	                                                                   @RequestParam(name = "userId") Long userId) throws IOException {
 
-		ApiResponse<AddBike> response;
+	    ApiResponse<AddBike> response;
 
-		// Set the UserRegistration reference
-		UserRegistration user = userService.findUserById(userId);
-		if (user == null) {
-			response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User not found", null);
-			return ResponseEntity.badRequest().body(response);
-		}
-		bike.setUser(user);
+	    // Set the UserRegistration reference
+	    UserRegistration user = userService.findUserById(userId);
+	    if (user == null) {
+	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User not found", null);
+	        return ResponseEntity.badRequest().body(response);
+	    }
+	    bike.setUser(user);
 
-		// Set bike images
-		setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
+	    // Set bike images
+	    setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
 
-		// Save or update the bike
-		String statusOfBike = "Available";
-		bike.setStatusOfBike(statusOfBike);
-		AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
+	    // Determine if it's a new bike or an update
+	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
 
-		response = new ApiResponse<>(HttpStatus.OK,
-				bike.getId() != null ? "Bike data updated successfully" : "Bike data saved successfully", savedBike);
-		return ResponseEntity.status(response.getStatus()).body(response);
+	    // Save or update the bike
+	    String statusOfBike = "Available";
+	    bike.setStatusOfBike(statusOfBike);
+	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
+
+	    // Include userId in response data
+	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
+	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
+
+	    response = new ApiResponse<>(HttpStatus.OK, isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
+	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
 	private void setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
-			MultipartFile bike3image, MultipartFile bike4image) throws IOException {
-		if (bike1image != null && !bike1image.isEmpty()) {
-			bike.setBike1imageName(saveFile(bike1image));
-		}
-		if (bike2image != null && !bike2image.isEmpty()) {
-			bike.setBike2imageName(saveFile(bike2image));
-		}
-		if (bike3image != null && !bike3image.isEmpty()) {
-			bike.setBike3imageName(saveFile(bike3image));
-		}
-		if (bike4image != null && !bike4image.isEmpty()) {
-			bike.setBike4imageName(saveFile(bike4image));
-		}
+	                          MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	    if (bike1image != null && !bike1image.isEmpty()) {
+	        bike.setBike1imageName(saveFile(bike1image));
+	    }
+	    if (bike2image != null && !bike2image.isEmpty()) {
+	        bike.setBike2imageName(saveFile(bike2image));
+	    }
+	    if (bike3image != null && !bike3image.isEmpty()) {
+	        bike.setBike3imageName(saveFile(bike3image));
+	    }
+	    if (bike4image != null && !bike4image.isEmpty()) {
+	        bike.setBike4imageName(saveFile(bike4image));
+	    }
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
-		String originalFileName = image.getOriginalFilename();
-		String filePath = uploadDirectory + "/" + originalFileName;
+	    String originalFileName = image.getOriginalFilename();
+	    String filePath = uploadDirectory + "/" + originalFileName;
 
-		try (OutputStream outputStream = new FileOutputStream(filePath)) {
-			outputStream.write(image.getBytes());
-			return originalFileName;
-		} catch (IOException e) {
-			e.printStackTrace();
-			throw e;
-		}
+	    try (OutputStream outputStream = new FileOutputStream(filePath)) {
+	        outputStream.write(image.getBytes());
+	        return originalFileName;
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	        throw e;
+	    }
 	}
 
 	// GET ALL seller DATA

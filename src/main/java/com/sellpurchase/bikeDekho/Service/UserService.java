@@ -65,6 +65,28 @@ public class UserService {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findByid(userId);
 	}
+	public UserRegistration findByEmail(String email) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findByemail(email);
+	}
+	public UserRegistration findByMobileNo(String mobileNo) {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findBymobileNo(mobileNo);
+	}
+	public void saveOtpForLogin(UserRegistration user, String otp) {
+		user.setOtp(otp);
+		bikeBuyerRepo.save(user);
+		
+	}
+	
+	public void saveandUpdateUserRegistartion(UserRegistration user) {
+		// TODO Auto-generated method stub
+		bikeBuyerRepo.save(user);
+	}
+	public List<UserRegistration> findAllLoginData() {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findAll();
+	}
 
 	
 
