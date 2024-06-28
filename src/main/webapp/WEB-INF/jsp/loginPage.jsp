@@ -24,12 +24,12 @@
     .container {
         width: 100%;
         height: 100vh;
-        background-image: url(uploads/logobg.jpg);
+        background-image: url(uploads/bikelogo3.jpg);
         background-position: center;
         background-size: cover;
         /* position: relative; */
         display: flex;
-        justify-content: flex-start;
+        justify-content: flex-end;
         align-items: center;
     }
 
@@ -41,7 +41,7 @@
         padding: 50px 60px 70px;
         text-align: center;
         border-radius: 10px;
-        margin-left: 100px;
+        margin-right: 100px;
         box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
     }
 
@@ -54,7 +54,7 @@
 
     .textfield {
         position: relative;
-        border-bottom: 1.6px solid #ffffff;
+        border-bottom: 1.6px solid #1f2e73;
         margin: 20px 0;
         width: 270px;
     }
@@ -67,14 +67,14 @@
         border: none;
         background: none;
         outline: none;
-        color: #adabad;
+        color: black;
     }
 
     .inputlabels {
         position: absolute;
         top: 50%;
         left: 5px;
-        color: #eeeeee;
+        color: #1f2e73;
         transform: translateY(-50%);
         font-size: 14px;
         pointer-events: none;
@@ -100,7 +100,7 @@
     .inputfield:focus~.inputlabels,
     .inputfield:valid~.inputlabels {
         top: -5px;
-        color: #adabad;
+        color: #fb7a29;
     }
 
     .inputfield:focus~span::before,

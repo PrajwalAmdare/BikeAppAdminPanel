@@ -205,6 +205,8 @@ h6 {
 @media (min-width: 1200px) {
     .logo {
         width: 280px;
+        position: relative;
+        top: -2px;
     }
 }
 

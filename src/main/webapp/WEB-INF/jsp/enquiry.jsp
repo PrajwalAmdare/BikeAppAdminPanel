@@ -230,7 +230,7 @@ pageEncoding="ISO-8859-1"%>
                       <th>Show More Details</th>
                     </tr>
                   </thead>
-                  <tbody
+                   <tbody
                     style="font-family: 'Poppins', sans-serif"
                     id="tableBodySeller"
                   ></tbody>
