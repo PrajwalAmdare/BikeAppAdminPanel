@@ -6,11 +6,14 @@ import org.springframework.stereotype.Service;
 public class EMICalculationService {
 
     public EMIResult computeFlatEMI(double principal, double annualRate, int termMonths, double downPayment) {
+        
         double loanAmount = principal - downPayment;
         double monthlyRate = (annualRate / 100) / 12;
-        double emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / (Math.pow(1 + monthlyRate, termMonths) - 1);
-        double totalPayment = emi * termMonths;
-        double totalInterest = totalPayment - loanAmount;
+        double totalInterest = loanAmount * monthlyRate * termMonths;
+        double totalPayment = loanAmount + totalInterest;
+        
+        // Calculate EMI
+        double emi = totalPayment / termMonths;
 
         EMIResult result = new EMIResult();
         result.setEmi(emi);
