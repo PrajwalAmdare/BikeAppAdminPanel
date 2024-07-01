@@ -444,12 +444,12 @@ pageEncoding="ISO-8859-1"%>
                     alt="upload_icon"
                     id="bike1imagePreview"
                   />
-                  <p
+                  <!-- <p id="upload-text"
                     style="font-size: 12px; margin-top: 15px"
                     class="text-muted"
                   >
                     Drag and drop or Choose File to upload the image
-                  </p>
+                  </p> -->
                 </div>
               </label>
             </div>
@@ -482,12 +482,12 @@ pageEncoding="ISO-8859-1"%>
                     alt="upload_icon"
                     id="bike2imagePreview"
                   />
-                  <p
+                  <!-- <p
                     style="font-size: 12px; margin-top: 15px"
                     class="text-muted"
                   >
                     Drag and drop or Choose File to upload the image
-                  </p>
+                  </p> -->
                 </div>
               </label>
             </div>
@@ -519,12 +519,12 @@ pageEncoding="ISO-8859-1"%>
                     alt="upload_icon"
                     id="bike3imagePreview"
                   />
-                  <p
+                  <!-- <p
                     style="font-size: 12px; margin-top: 15px"
                     class="text-muted"
                   >
                     Drag and drop or Choose File to upload the image
-                  </p>
+                  </p> -->
                 </div>
               </label>
             </div>
@@ -556,12 +556,12 @@ pageEncoding="ISO-8859-1"%>
                     alt="upload_icon"
                     id="bike4imagePreview"
                   />
-                  <p
+                  <!-- <p
                     style="font-size: 12px; margin-top: 15px"
                     class="text-muted"
                   >
                     Drag and drop or Choose File to upload the image
-                  </p>
+                  </p> -->
                 </div>
               </label>
             </div>
