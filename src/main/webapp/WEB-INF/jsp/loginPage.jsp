@@ -54,7 +54,7 @@
 
     .textfield {
         position: relative;
-        border-bottom: 1.6px solid #1f2e73;
+        border-bottom: 1.6px solid white;
         margin: 20px 0;
         width: 270px;
     }
@@ -74,7 +74,7 @@
         position: absolute;
         top: 50%;
         left: 5px;
-        color: #1f2e73;
+        color: white;
         transform: translateY(-50%);
         font-size: 14px;
         pointer-events: none;
@@ -125,7 +125,7 @@
 
     .iconstyles {
         position: absolute;
-        right: 0;
+        right: 70px;
         font-size: 14px;
         cursor: pointer;
         transition: all .5s;
@@ -134,13 +134,22 @@
 
     @media screen and (max-width: 768px) {
         .form-box {
-            margin-left: 0;
+            margin-right: 0;
 
         }
 
         .container {
             justify-content: center;
-        }
+        } 
+        
+        .iconstyles {
+        position: absolute;
+        right: 0;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all .5s;
+        color: #1f2e73;
+    }
     }
 </style>
 <body>

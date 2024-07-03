@@ -16,7 +16,7 @@ const handleToggleSidebar = () => {
 const dropArea = document.getElementById("drop-area");
 const inputFile = document.getElementById("input-file");
 const imgView = document.getElementById("img-view");
-
+const text = document.getElementById("upload-text");
 
 inputFile.addEventListener("change", uploadImage);
 
@@ -24,7 +24,9 @@ function uploadImage() {
 	let imgLink = URL.createObjectURL(inputFile.files[0]);
 	imgView.style.backgroundImage = `url(${imgLink})`
 	imgView.textContent = "";
-	imgView.style.border = 0
+	imgView.style.border = 0;
+	imgView.style.display = 'block'
+	text.style.display = 'none'; 
 }
 
 dropArea.addEventListener("dragover", function(e) {
