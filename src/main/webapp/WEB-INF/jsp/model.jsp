@@ -172,7 +172,7 @@ pageEncoding="ISO-8859-1"%>
 				<button id="saveBtn" class="btnStyle bg-primary">Save</button>
 			  </div>
 		</div>
-
+    </form>
 		<div class="row mt-5">
 			<div class="col-lg-3">
 			  <div class="d-flex flex-column formFields">
@@ -198,10 +198,10 @@ pageEncoding="ISO-8859-1"%>
 							<table class="table table-borderless datatable">
 								<thead class='table-light' style="position: sticky; top: 0; left: 0;">
 									<tr style="font-family: 'Poppins', sans-serif;">
-										<th scope='col'>Sr No</th>
-										<th scope='col'>Fuel Type</th>
-										<th scope='col'>Brand</th>
-										<th scope='col'>Action</th>
+										<th>Sr No</th>
+										<th>Fuel Type</th>
+										<th>Brand</th>
+										<th>Action</th>
 									</tr>
 								</thead>
 								<!-- <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif;">
@@ -216,7 +216,6 @@ pageEncoding="ISO-8859-1"%>
 				</div>
 			</div>
 		</div>
-      </form>
     </main>
     <script src="js/adminscript.js"></script>
   </body>

@@ -193,7 +193,7 @@ pageEncoding="ISO-8859-1"%>
                     <!-- <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif;">
 
 								</tbody> -->
-                    <tbody id="tablebodydata"></tbody>
+                    <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif"></tbody>
                   </table>
                 </div>
               </div>

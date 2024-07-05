@@ -74,7 +74,7 @@ pageEncoding="ISO-8859-1"%>
       <ul class="sidebar-nav" id="sidebar-nav">
         <li class="nav-item">
           <a href="/" class="nav-link" style="display: block">
-            <i class="bi bi-grid"></i>
+            <i class="bi bi-house-door" style="color: orange;"></i>
             <span style="font-family: 'Poppins', sans-serif">Dashboard</span>
           </a>
         </li>
@@ -86,8 +86,8 @@ pageEncoding="ISO-8859-1"%>
             data-bs-toggle="collapse"
           >
             <div class="d-flex">
-              <i class="bi bi-menu-button-wide"></i>
-              <span>Master</span>
+              <i class="bi bi-menu-button-wide text-primary"></i>
+              <span style="font-family: 'Poppins', sans-serif">Master</span>
             </div>
             <i class="bi bi-chevron-down"></i>
           </a>
@@ -100,14 +100,14 @@ pageEncoding="ISO-8859-1"%>
             <li>
               <a href="brand">
                 <i class="bi bi-circle"></i>
-                <span>Brand Master</span>
+                <span style="font-family: 'Poppins', sans-serif">Brand Master</span>
               </a>
             </li>
 
             <li>
               <a href="model">
                 <i class="bi bi-circle"></i>
-                <span>Model Master</span>
+                <span style="font-family: 'Poppins', sans-serif">Model Master</span>
               </a>
             </li>
           </ul>
@@ -118,7 +118,7 @@ pageEncoding="ISO-8859-1"%>
             href="buyers"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="bi bi-r-circle"></i>
+            <i class="bi bi-r-circle" style="color: #ffd700;"></i>
             <span style="font-family: 'Poppins', sans-serif"
               >Registered Users</span
             >
@@ -127,7 +127,7 @@ pageEncoding="ISO-8859-1"%>
 
         <li class="nav-item">
           <a href="sellers" class="nav-link collapsed d-flex justify-content-start">
-            <i class="fa-solid fa-shop"></i>
+            <i class="fa-solid fa-shop" style="color: #32de84;"></i>
             <span style="font-family: 'Poppins', sans-serif">Registered Sellers</span>
           </a>
         </li>
@@ -137,7 +137,7 @@ pageEncoding="ISO-8859-1"%>
             href="enquiry"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="fa-solid fa-tag"></i>
+            <i class="fa-solid fa-tag" style="color: #66bfbf;"></i>
             <span style="font-family: 'Poppins', sans-serif"
               >Enquiry For Sale</span
             >
@@ -149,7 +149,7 @@ pageEncoding="ISO-8859-1"%>
             href="registered"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="fa-regular fa-id-card"></i>
+            <i class="fa-regular fa-id-card" style="color: #f76b8a;"></i>
             <span style="font-family: 'Poppins', sans-serif"
               >Bikes Registered</span
             >
@@ -161,7 +161,7 @@ pageEncoding="ISO-8859-1"%>
             href="sold"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="fa-brands fa-sellcast"></i>
+            <i class="fa-brands fa-sellcast" style="color: #9d53c3;"></i>
             <span style="font-family: 'Poppins', sans-serif">Bikes Sold</span>
           </a>
         </li>
@@ -171,7 +171,7 @@ pageEncoding="ISO-8859-1"%>
             href="addbike"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="fa-regular fa-address-book"></i>
+            <i class="fa-regular fa-address-book" style="color: #9f1e49;"></i>
             <span style="font-family: 'Poppins', sans-serif">Add Own Bike</span>
           </a>
         </li>
@@ -181,7 +181,7 @@ pageEncoding="ISO-8859-1"%>
             href="loancalculator"
             class="nav-link collapsed d-flex justify-content-start"
           >
-            <i class="fa-solid fa-calculator"></i>
+            <i class="fa-solid fa-calculator" style="color: #ff0000;"></i>
             <span style="font-family: 'Poppins', sans-serif"
               >Loan Calculator</span
             >
@@ -190,7 +190,7 @@ pageEncoding="ISO-8859-1"%>
 
         <li class="nav-item">
           <a href="/" class="nav-link collapsed d-flex justify-content-start">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <i class="fa-solid fa-arrow-right-from-bracket" style="color: #002d62;"></i>
             <span style="font-family: 'Poppins', sans-serif">Logout</span>
           </a>
         </li>
