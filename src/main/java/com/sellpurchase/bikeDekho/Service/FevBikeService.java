@@ -66,18 +66,18 @@ public class FevBikeService {
 	public List<AddBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
 	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBike("Available"); // Retrieve only available bikes
 
-	    List<AddBikeDTO> bikesWithStatus = new ArrayList<>();
+	    List<AddBikeDTO> favoriteBikes = new ArrayList<>();
 
 	    for (AddBike bike : availableBikes) {
 	        // Check if the bike is added by the same user
 	        if (!isBikeAddedByUser(bike, userId)) {
 	            boolean isLikedByUser = isBikeLikedByUser(bike, userId);
 	            AddBikeDTO bikeDTO = new AddBikeDTO(bike, isLikedByUser); // Create DTO with like status
-	            bikesWithStatus.add(bikeDTO);
+	            favoriteBikes.add(bikeDTO);
 	        }
 	    }
 
-	    return bikesWithStatus;
+	    return favoriteBikes;
 	}
 
 	private boolean isBikeLikedByUser(AddBike bike, Long userId) {
@@ -108,11 +108,8 @@ public class FevBikeService {
                 .collect(Collectors.toList());
     }
     
-    public List<AddBikeDTO> filterBikes(String brand, String year, String price, String fuel, String models,
-            String variant, String colour, String noOfOwner, String drivenKms, Long userId) {
-
+    public List<AddBikeDTO> filterBikes(String brand, String year, String price, String fuel, String models, String variant, String colour, String noOfOwner, String drivenKms, Long userId) {
         List<AddBike> bikes = bikeRepo.findAll();
-
         Stream<AddBike> bikeStream = bikes.stream();
 
         if (brand != null && !brand.trim().isEmpty()) {
@@ -158,7 +155,8 @@ public class FevBikeService {
 
         return filteredBikes;
     }
-
+    
+    
     public List<AddBikeDTO> searchBikes(String search, Long userId) {
         List<AddBike> bikes = bikeRepo.findAll();
 
@@ -188,11 +186,11 @@ public class FevBikeService {
     }
 
 	// Method to get bike by ID and return AddBikeDTO
-	public AddBikeDTO getBikesById(Long id) {
-		Optional<AddBike> bike = bikeRepo.findById(id);
-		return bike.map(b -> new AddBikeDTO(b, false)) // likedByUser set to false for single bike
-				.orElse(null); // Handle if bike not found
-	}
+    public AddBikeDTO getBikesById(Long id) {
+        Optional<AddBike> bike = bikeRepo.findById(id);
+        return bike.map(b -> new AddBikeDTO(b, false)) // likedByUser set to false for single bike
+                .orElse(null); // Handle if bike not found
+    }
 
 
 	public ApiResponse<AddBike> getBikeById(Long id) {
@@ -213,7 +211,6 @@ public class FevBikeService {
 	            AddBikeDTO bikeDTO = new AddBikeDTO(bike, true); // Mark as liked
 	            likedBikeDTOs.add(bikeDTO);
 	        }
-	        
 	    }
 
 	    return likedBikeDTOs;

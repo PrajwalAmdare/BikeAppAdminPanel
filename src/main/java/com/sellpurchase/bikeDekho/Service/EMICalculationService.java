@@ -1,5 +1,8 @@
 package com.sellpurchase.bikeDekho.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,9 +17,11 @@ public class EMICalculationService {
         
         // Calculate EMI
         double emi = totalPayment / termMonths;
+        BigDecimal bd = new BigDecimal(emi).setScale(2, RoundingMode.HALF_UP);
+        double formattedEmiBigDecimal = bd.doubleValue();
 
         EMIResult result = new EMIResult();
-        result.setEmi(emi);
+        result.setEmi(formattedEmiBigDecimal);
         result.setTaxableAmount(loanAmount);
         result.setFinalAmount(totalPayment);
         result.setTotalInterest(totalInterest);

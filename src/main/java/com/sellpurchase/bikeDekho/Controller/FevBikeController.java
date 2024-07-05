@@ -1,9 +1,13 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
@@ -34,18 +38,26 @@ public class FevBikeController {
 		}
 	}
 
-	@GetMapping("/getAllBikesByUserId") //api for home page of apk
-	public ResponseEntity<List<AddBikeDTO>> getFavoriteBikesByUserId(@RequestParam Long userId) {
-		List<AddBikeDTO> bikesWithStatus = fevBikeService.getFavoriteBikesByBuyerId(userId);
-		return ResponseEntity.ok().body(bikesWithStatus);
+	@GetMapping("/getFavoriteBikesByUserId") // API for home page of APK
+	public ResponseEntity<Map<String, Object>> getFavoriteBikesByUserId(@RequestParam Long userId) {
+		List<AddBikeDTO> favoriteBikes = fevBikeService.getFavoriteBikesByBuyerId(userId);
+
+		Map<String, Object> response = new HashMap<>();
+		response.put("bikesData", favoriteBikes);
+
+		return ResponseEntity.ok().body(response);
 	}
 
-	@GetMapping("/getFavoriteBikesByUserId")
-	public ResponseEntity<List<AddBikeDTO>> getOnlyLikedBikesByUserId(@RequestParam Long userId) {
+	@GetMapping("/getOnlyLikedBikesByUserId")
+	public ResponseEntity<Map<String, Object>> getOnlyLikedBikesByUserId(@RequestParam Long userId) {
 	    List<AddBikeDTO> likedBikes = fevBikeService.getOnlyLikedBikesByUserId(userId);
-	    return ResponseEntity.ok().body(likedBikes);
+	    
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("bikesData", likedBikes);
+	    
+	    return ResponseEntity.ok().body(response);
 	}
-
+	
 
 	@PostMapping("/DislikeBikeByuserIdbikeId")
 	public ResponseEntity<ApiResponse<String>> removeFavoriteBike(@RequestParam Long userId,
@@ -65,42 +77,59 @@ public class FevBikeController {
 	}
 
 	@GetMapping("/getAllAddedBikeByUserId")
-	public ResponseEntity<List<AddBikeDTO>> getBikesByUser(@RequestParam(required = false) Long userId) {
-		List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId);
-		return ResponseEntity.ok().body(bikes);
+	public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
+	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId);
+	    
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("bikesData", bikes);
+	    
+	    return ResponseEntity.ok().body(response);
 	}
 
-	@GetMapping("/getBikeDataBybikeId")
-	public ResponseEntity<AddBikeDTO> getBikeById(@RequestParam Long bikeId) {
-		// Call service method to retrieve bike by ID
-		AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
 
-		if (bikeDTO != null) {
-			return ResponseEntity.ok(bikeDTO);
-		} else {
-			return ResponseEntity.notFound().build();
-		}
+	@GetMapping("/getBikeDataBybikeId")
+	public ResponseEntity<Map<String, Object>> getBikeById(@RequestParam Long bikeId) {
+	    // Call service method to retrieve bike by ID
+	    AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
+
+	    if (bikeDTO != null) {
+	        Map<String, Object> response = new HashMap<>();
+	        response.put("bikeData", bikeDTO);
+	        return ResponseEntity.ok().body(response);
+	    } else {
+	        return ResponseEntity.notFound().build();
+	    }
 	}
 
 	@GetMapping("/universalSearchOfBikes")
-	public ResponseEntity<List<AddBikeDTO>> searchBikes(@RequestParam(required = false) String search,
-			@RequestParam(required = false) Long userId) {
+	public ResponseEntity<Map<String, Object>> searchBikes(@RequestParam(required = false) String search,
+	                                                      @RequestParam(required = false) Long userId) {
 
-		List<AddBikeDTO> searchedBikes = fevBikeService.searchBikes(search, userId);
-
-		return ResponseEntity.ok(searchedBikes);
+	    List<AddBikeDTO> searchedBikes = fevBikeService.searchBikes(search, userId);
+	    
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("bikesData", searchedBikes);
+	    
+	    return ResponseEntity.ok(response);
 	}
 
 	@GetMapping("/filterBikes")
-	public ResponseEntity<List<AddBikeDTO>> filterBikes(@RequestParam Long userId,
-			@RequestParam(required = false) String brand, @RequestParam(required = false) String year,
-			@RequestParam(required = false) String price, @RequestParam(required = false) String fuel,
-			@RequestParam(required = false) String models, @RequestParam(required = false) String veriant,
-			@RequestParam(required = false) String colour, @RequestParam(required = false) String noOfOwner,
-			@RequestParam(required = false) String drivenKms) {
+	public ResponseEntity<Map<String, Object>> filterBikes(@RequestParam Long userId,
+	                                                      @RequestParam(required = false) String brand, 
+	                                                      @RequestParam(required = false) String year,
+	                                                      @RequestParam(required = false) String price, 
+	                                                      @RequestParam(required = false) String fuel,
+	                                                      @RequestParam(required = false) String models, 
+	                                                      @RequestParam(required = false) String veriant,
+	                                                      @RequestParam(required = false) String colour, 
+	                                                      @RequestParam(required = false) String noOfOwner,
+	                                                      @RequestParam(required = false) String drivenKms) {
 
-		List<AddBikeDTO> result = fevBikeService.filterBikes(brand, year, price, fuel, models, veriant, colour,
-				noOfOwner, drivenKms, userId);
-		return ResponseEntity.ok(result);
+	    List<AddBikeDTO> result = fevBikeService.filterBikes(brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms, userId);
+	    
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("bikesData", result);
+	    
+	    return ResponseEntity.ok(response);
 	}
 }

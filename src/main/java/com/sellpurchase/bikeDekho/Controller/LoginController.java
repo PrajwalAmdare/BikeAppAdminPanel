@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Dto.LoginDto;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
@@ -47,9 +48,8 @@ public class LoginController {
 	
 	@Autowired
 	EmailService emailService;
-	
 	@PostMapping("/loginAction")
-	public ResponseEntity<Map<String, Object>> checkLogin(@RequestBody UserRegistration login, HttpServletRequest req, HttpServletResponse res) throws IOException {
+	public ResponseEntity<LoginDto> checkLogin(@RequestBody UserRegistration login, HttpServletRequest req, HttpServletResponse res) throws IOException {
 	    String email = login.getEmail();
 	    String mobileNo = login.getMobileNo();
 	    String password = login.getPassword();
@@ -68,23 +68,19 @@ public class LoginController {
 	    }
 
 	    if (loginResult == null) {
-	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createResponse("fail", notFoundMessage, null, null));
+	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(createLoginDto("fail", notFoundMessage, null));
 	    } else if (loginResult.getPassword().equals(password)) {
 	        long userId = loginResult.getId();
-	        return ResponseEntity.ok().body(createResponse("success", "Login Successful", userId, loginResult));
+	        return ResponseEntity.ok(createLoginDto("success", "Login Successful", userId));
 	    } else {
-	        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createResponse("fail", "Incorrect password", null, null));
+	        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createLoginDto("fail", "Incorrect password", null));
 	    }
 	}
 
-	private Map<String, Object> createResponse(String status, String message, Long userId, UserRegistration userRegistration) {
-	    Map<String, Object> response = new LinkedHashMap<>();
-	    response.put("status", status);
-	    response.put("message", message);
-	    response.put("userId", userId);
-	    response.put("userRegistration", userRegistration);
-	    return response;
+	private LoginDto createLoginDto(String status, String message, Long userId) {
+	    return new LoginDto(message, status, userId);
 	}
+
 
 
 

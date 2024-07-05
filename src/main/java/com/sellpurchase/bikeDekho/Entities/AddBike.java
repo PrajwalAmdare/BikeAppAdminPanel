@@ -1,5 +1,6 @@
 package com.sellpurchase.bikeDekho.Entities;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,9 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
-public class AddBike {
+public class AddBike implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,9 +48,10 @@ public class AddBike {
     @JsonBackReference
     private UserRegistration user;
 
-    @OneToMany(mappedBy = "addbike")
+    @OneToMany(mappedBy = "addbike") // Update mappedBy to "addbike"
     @JsonIgnoreProperties("addbike")
     private List<FavoriteBike> favoriteBikes = new ArrayList<>();
+
 
     @OneToMany(mappedBy = "addBike")
     @JsonIgnoreProperties("addBike")

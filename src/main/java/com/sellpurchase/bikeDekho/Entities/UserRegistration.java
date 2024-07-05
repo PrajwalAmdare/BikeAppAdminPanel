@@ -10,12 +10,14 @@ import javax.persistence.Transient;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class UserRegistration {
+public class UserRegistration implements Serializable {
 
+    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,6 +37,8 @@ public class UserRegistration {
     @OneToMany(mappedBy = "userRegistration")
     @JsonIgnoreProperties("userRegistration")
     private List<BikeSold> soldBikes = new ArrayList<>();
+    
+    
     public Long getId() {
         return id;
     }
