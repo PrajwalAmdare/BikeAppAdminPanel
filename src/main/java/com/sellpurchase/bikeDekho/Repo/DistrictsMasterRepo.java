@@ -5,11 +5,11 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.sellpurchase.bikeDekho.Entities.Districts;
+import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 
 @Repository
-public interface DistrictsMasterRepo extends JpaRepository<Districts, Integer>{
+public interface DistrictsMasterRepo extends JpaRepository<Statedistricts, Integer>{
 
-	List<Districts> findBystateId(int stateId);
+	List<Statedistricts> findBystateId(int stateId);
 
 }

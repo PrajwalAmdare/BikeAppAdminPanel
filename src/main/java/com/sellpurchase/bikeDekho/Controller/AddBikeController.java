@@ -22,8 +22,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
-import com.sellpurchase.bikeDekho.Entities.Districts;
-import com.sellpurchase.bikeDekho.Entities.IndianStates;
+import com.sellpurchase.bikeDekho.Entities.Statedistricts;
+import com.sellpurchase.bikeDekho.Entities.States;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
@@ -168,15 +168,15 @@ public class AddBikeController {
 
 	@GetMapping("/getAllState")
 	@ResponseBody
-	public List<IndianStates> getAllState() {
-		List<IndianStates> data = stateMasterRepo.findAll();
+	public List<States> getAllState() {
+		List<States> data = stateMasterRepo.findAll();
 		return data;
 	}
 
 	@GetMapping("/getAllDistrictsByStateId")
 	@ResponseBody
-	public List<Districts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId) {
-		List<Districts> data = districtsMasterRepo.findBystateId(stateId);
+	public List<Statedistricts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId) {
+		List<Statedistricts> data = districtsMasterRepo.findBystateId(stateId);
 		return data;
 	}
 }
