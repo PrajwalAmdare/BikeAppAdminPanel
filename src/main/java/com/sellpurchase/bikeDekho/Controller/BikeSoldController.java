@@ -4,7 +4,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,16 +53,22 @@ public class BikeSoldController {
 	}
 	
 	 @GetMapping("/getAllBikePurchasedData")
-	    public ResponseEntity<List<AddBike>> getAllBikePurchasedData(@RequestParam(required = false) Long userId) {
+	    public  ResponseEntity<Map<String, Object>> getAllBikePurchasedData(@RequestParam(required = false) Long userId) {
 	        List<AddBike> bikes = bikeSoldService.getAllBikeDetailsPurchasedByUser(userId);
-	        return ResponseEntity.ok().body(bikes);
+	        Map<String, Object> response = new HashMap<>();
+	        response.put("bikesData", bikes);
+	        return ResponseEntity.ok().body(response);
 	    }
 	
+	 
+	 
 
 	 @GetMapping("/getAllBikeSoldData")
 	    public ResponseEntity<BikeSoldDataResponse> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
 	        String statusOfBike = "Unavailable";
 	        BikeSoldDataResponse response = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
+	       
+	       
 	        return ResponseEntity.ok().body(response);
 	    }
 

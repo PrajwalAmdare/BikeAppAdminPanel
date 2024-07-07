@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.sellpurchase.bikeDekho.Entities.BrandMaster;
+import com.sellpurchase.bikeDekho.Entities.ModelMaster;
 import com.sellpurchase.bikeDekho.Service.MasterService;
 
 @RestController
@@ -43,6 +44,29 @@ public class MasterController {
 			return ResponseEntity.badRequest().body("Data Not Found");
 	}
 	
+	@GetMapping("/getBrandByFuelType")
+	public List<BrandMaster> getBrandByFuelType(@RequestParam("fuelType") String fuelType){
+		List<BrandMaster> list = masterService.getBrandByFuelType(fuelType);
+		return list;
+	}
+	 
+	// save model
+	
+	@PostMapping("saveModel")
+	public ResponseEntity<?> saveModelMaster(@RequestBody ModelMaster modelMaster){
+		 try {
+		        this.masterService.saveModelMaster(modelMaster);
+		        return ResponseEntity.ok("Model Data Save Successful !!!");
+		    } catch (Exception e) {
+		        return ResponseEntity.badRequest().body("Model Data failed To save.");
+		    }
+	}
+	
+	@GetMapping("getAllModelMasterData")
+	public List<ModelMaster> getAllModelMasterData(){
+		return masterService.getAllModelMasterData();
+	}
+	
 	/*
 	 * // get model according to brand
 	 * 
@@ -58,3 +82,4 @@ public class MasterController {
 
 	
 }
+ 
