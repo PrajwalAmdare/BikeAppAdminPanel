@@ -17,5 +17,7 @@ public interface BrandMasterRepository extends JpaRepository<BrandMaster,Long>{
 
 	List<BrandMaster> findBybrand(String brand);
 
+	List<BrandMaster> findByfuelType(String fuelType);
+
 	//List<BrandMaster> findBymodel(String model);
 }

@@ -113,9 +113,9 @@ pageEncoding="ISO-8859-1"%>
 			  <label>Fuel Type</label>
 			  <select
 				class="form-control selectField"
-				id="fueltype"
-				name="fueltype"
-				required="required"
+				id="fuelType"
+				name="fuelType"
+				required="required" onchange="getBrandByFuelType();"
 			  >
 				<option>Select Fuel Type</option>
 				<option>Petrol</option>
@@ -169,7 +169,7 @@ pageEncoding="ISO-8859-1"%>
 
 		<div class="row">
 			<div class="col-lg-12 text-center">
-				<button id="saveBtn" class="btnStyle bg-primary">Save</button>
+				<button id="saveModel" class="btnStyle bg-primary">Save</button>
 			  </div>
 		</div>
     </form>
@@ -201,13 +201,15 @@ pageEncoding="ISO-8859-1"%>
 										<th>Sr No</th>
 										<th>Fuel Type</th>
 										<th>Brand</th>
+										<th>Model</th>
+										<th>Variant</th>
 										<th>Action</th>
 									</tr>
 								</thead>
 								<!-- <tbody id="tablebodydata" style="font-family: 'Poppins', sans-serif;">
 
 								</tbody> -->
-								<tbody>
+								<tbody id="modeltablebodydata">
 									
 								</tbody>
 							</table>
@@ -218,5 +220,6 @@ pageEncoding="ISO-8859-1"%>
 		</div>
     </main>
     <script src="js/adminscript.js"></script>
+    <script src="js/master.js"></script>
   </body>
 </html>

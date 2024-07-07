@@ -78,8 +78,88 @@ $(document).ready(function() {
     });
 });
 
+  $(document).ready(function() {
+            // Hide the brand dropdown initially
+            
+            $(".select-btn2").click(function () {
+          $("#contentBrand").toggle();
+        });
+        
+        
+        
+        
+        });
+        
+        
+        //Toggle content display on button click
+	$("select-btn2").click(function() {
+		$(this).siblings("#contentBrand").toggle();
+	});
+        
+        
+           
+
+     function getBrandByFuelType(){
+    var selectedFuelType = $("#fuelType").val();
+
+    $.ajax({
+        type: "GET",
+        url: "getBrandByFuelType",
+        data: { fuelType: selectedFuelType },
+        success: function(data){
+            console.log(data);
+            var $options = $("#contentBrand .options");
+            $options.empty();
+            
+            if (Array.isArray(data)) {
+                // Sort the data alphabetically by brand name
+                data.sort(function(a, b) {
+                    return a.brand.localeCompare(b.brand);
+                });
+
+                data.forEach(function(item) {
+                    $options.append(`<li>${item.brand}</li>`);
+                });
+
+                // Show the dropdown and attach click handler to new options
+                $('#contentBrand').show();
+                attachOptionClickHandler();
+            } else {
+                console.error('Unexpected data format:', data);
+                alert("Error: Unexpected data format");
+            }
+
+            // Reset the selected brand text and clear the input field
+            $('#selectedBrandText').text('Select Brand');
+            $('#brandInput').val('');
+        },
+        error: function(xhr, status, error) {
+            console.error('Error fetching brand data for dropdown', error);
+            alert("Error fetching item data: " + error);
+        }
+    });
+  }
+
+        
+
+function getModelByBrand(){
+	var brandName = $("#contentBrand").val();
+	alert(brandName);
+}
+
+
+
+ /*$(".select-btn3").click(function () {
+          $("#contentModel").toggle();
+        });
+
+        $(".select-btn4").click(function () {
+          $("#contentVariant").toggle();
+        });
+*/
+
 // get all brand in dropdown
-$(document).ready(function() {
+/*$(document).ready(function() {
 	//alert("hello");
     $.ajax({
 		 		type: "GET",
@@ -136,7 +216,7 @@ function getVariantAccordingToModel(){
 					});
 				});
 }
-
+*/
 
 
 //state
