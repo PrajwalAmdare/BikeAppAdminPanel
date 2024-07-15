@@ -24,13 +24,13 @@ public class BikeSoldService {
 
 	@Autowired
 	BikeSoldRepo bikeSoldRepo;
-	
+
 	@Autowired
 	UserRepo userRepo;
-	
+
 	@Autowired
 	BikeRepo bikeRepo;
-	
+
 	@Autowired
 	BikeService bikeSellerService;
 
@@ -43,7 +43,6 @@ public class BikeSoldService {
 		return bickOptional.orElse(null);
 	}
 
-	
 	public List<BikeSold> getAllBickSoldData() {
 		// TODO Auto-generated method stub
 		return bikeSoldRepo.findAll();
@@ -54,57 +53,46 @@ public class BikeSoldService {
 		return bikeSoldRepo.deleteByid(id);
 	}
 
-
 	public void addToBikeSold(Long userId, Long bikeId) throws Exception {
-	    UserRegistration user = userRepo.findById(userId).orElseThrow(() -> new Exception("User not found"));
-	    AddBike bike = bikeRepo.findById(bikeId).orElseThrow(() -> new Exception("Bike not found"));
+		UserRegistration user = userRepo.findById(userId).orElseThrow(() -> new Exception("User not found"));
+		AddBike bike = bikeRepo.findById(bikeId).orElseThrow(() -> new Exception("Bike not found"));
 
-	    if ("Available".equals(bike.getStatusOfBike())) {
-	        bike.setStatusOfBike("Unavailable");
-	        AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
-	        
-	        BikeSold bikeSold = new BikeSold();
-	        bikeSold.setUserRegistration(user);
-	        bikeSold.setAddBike(savedBike); // use savedBike to ensure it's the updated entity
+		if ("Available".equals(bike.getStatusOfBike())) {
+			bike.setStatusOfBike("Unavailable");
+			AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
-	        bikeSoldRepo.save(bikeSold);
-	    } else {
-	        throw new Exception("Bike is not available for sale");
-	    }
+			BikeSold bikeSold = new BikeSold();
+			bikeSold.setUserRegistration(user);
+			bikeSold.setAddBike(savedBike); // use savedBike to ensure it's the updated entity
+
+			bikeSoldRepo.save(bikeSold);
+		} else {
+			throw new Exception("Bike is not available for sale");
+		}
 	}
-
 
 	public List<AddBike> getAllBikeDetailsPurchasedByUser(Long userId) {
-	    List<BikeSold> bikeData = bikeSoldRepo.findByUserRegistrationId(userId);
-	    List<AddBike> bikeDetails = new ArrayList<>();
+		List<BikeSold> bikeData = bikeSoldRepo.findByUserRegistrationId(userId);
+		List<AddBike> bikeDetails = new ArrayList<>();
 
-	    if (bikeData != null && !bikeData.isEmpty()) {
-	        for (BikeSold bikeSold : bikeData) {
-	            Long bikeId = bikeSold.getAddBike().getId();
-	            List<AddBike> addBikes = bikeRepo.findByid(bikeId);
-	            if (addBikes != null && !addBikes.isEmpty()) {
-	                bikeDetails.addAll(addBikes);
-	            }
-	        }
-	    }
+		if (bikeData != null && !bikeData.isEmpty()) {
+			for (BikeSold bikeSold : bikeData) {
+				Long bikeId = bikeSold.getAddBike().getId();
+				List<AddBike> addBikes = bikeRepo.findByid(bikeId);
+				if (addBikes != null && !addBikes.isEmpty()) {
+					bikeDetails.addAll(addBikes);
+				}
+			}
+		}
 
-	    return bikeDetails;
+		return bikeDetails;
 	}
 
-
-	public BikeSoldDataResponse getAllBikeSoldData(Long userId, String statusOfBike) {
-        List<AddBike> bikes = bikeRepo.findByUserIdAndStatusOfBike(userId, statusOfBike);
-        List<AddBikeDTO> bikeDataList = bikes.stream()
-                                             .map(bike -> new AddBikeDTO(bike, false)) // Adjust the likedByUser flag as needed
-                                             .collect(Collectors.toList());
-        return new BikeSoldDataResponse(userId, bikeDataList);
-    }
-
-
-	
-	
-
-
+	public List<AddBikeDTO> getAllBikeSoldData(Long userId, String statusOfBike) {
+		List<AddBike> bikes = bikeRepo.findByUserIdAndStatusOfBike(userId, statusOfBike);
+		return bikes.stream().map(bike -> new AddBikeDTO(bike, false)) // Adjust the likedByUser flag as needed
+				.collect(Collectors.toList());
+	}
 
 	/*
 	 * public void getBikeSoldByUserIdAndBikeID(Long userId, Long bikeId) {

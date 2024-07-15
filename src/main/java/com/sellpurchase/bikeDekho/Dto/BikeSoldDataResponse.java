@@ -3,33 +3,22 @@ package com.sellpurchase.bikeDekho.Dto;
 import java.util.List;
 
 import com.sellpurchase.bikeDekho.Entities.AddBike;
-
 public class BikeSoldDataResponse {
-    private Long userId;
-    private List<AddBikeDTO> bikes;
+    private List<AddBikeDTO> bikesData;
 
-    public BikeSoldDataResponse(Long userId, List<AddBikeDTO> bikes) {
-        this.userId = userId;
-        this.bikes = bikes;
+    public BikeSoldDataResponse(List<AddBikeDTO> bikesData) {
+        this.bikesData = bikesData;
     }
 
-    // Getters and setters
-    public Long getUserId() {
-        return userId;
+    public List<AddBikeDTO> getBikesData() {
+        return bikesData;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
-    public List<AddBikeDTO> getBikes() {
-        return bikes;
-    }
-
-    public void setBikes(List<AddBikeDTO> bikes) {
-        this.bikes = bikes;
+    public void setBikesData(List<AddBikeDTO> bikesData) {
+        this.bikesData = bikesData;
     }
 }
+
 
 class AddBikeData {
     private Long id;
