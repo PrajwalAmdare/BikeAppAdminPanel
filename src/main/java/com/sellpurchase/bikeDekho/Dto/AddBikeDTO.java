@@ -24,6 +24,7 @@ public class AddBikeDTO {
     private String state;
     private String district;
     private String statusOfBike;
+    private String soldPlatform;
     
     private Long userId;
     
@@ -52,6 +53,7 @@ public class AddBikeDTO {
         this.district = bike.getDistrict();
         this.statusOfBike = bike.getStatusOfBike();
         this.userId = bike.getUser().getId();
+        this.soldPlatform = bike.getSoldPlatform();
        
         this.likedByUser = likedByUser;
     }
@@ -238,6 +240,14 @@ public class AddBikeDTO {
 
 	public void setStatusOfBike(String statusOfBike) {
 		this.statusOfBike = statusOfBike;
+	}
+
+	public String getSoldPlatform() {
+		return soldPlatform;
+	}
+
+	public void setSoldPlatform(String soldPlatform) {
+		this.soldPlatform = soldPlatform;
 	}
 
 

@@ -119,7 +119,7 @@
                 };
 
                 $.ajax({
-                    url: 'computeFlateEMI',
+                    url: 'computeFlatEMI',
                     type: 'POST',
                     contentType: 'application/json',
                     data: JSON.stringify(data),

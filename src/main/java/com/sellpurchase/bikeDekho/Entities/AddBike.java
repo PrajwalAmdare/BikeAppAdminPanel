@@ -43,6 +43,7 @@ public class AddBike implements Serializable {
     private String state;
     private String district;
     private String statusOfBike;
+    private String soldPlatform;
 
     @ManyToOne
     @JsonBackReference
@@ -250,6 +251,14 @@ public class AddBike implements Serializable {
 
 	public void setStatusOfBike(String statusOfBike) {
 		this.statusOfBike = statusOfBike;
+	}
+
+	public String getSoldPlatform() {
+		return soldPlatform;
+	}
+
+	public void setSoldPlatform(String soldPlatform) {
+		this.soldPlatform = soldPlatform;
 	}
 
 	
