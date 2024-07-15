@@ -1,5 +1,7 @@
 package com.sellpurchase.bikeDekho.Repo;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -24,5 +26,9 @@ public interface UserRepo extends JpaRepository<UserRegistration, Long> {
 	UserRegistration findByemail(String email);
 	
 	UserRegistration findBymobileNo(String mobileNo);
+
+	List<UserRegistration> findByIdNot(Long userId);
+
+	
 
 }
