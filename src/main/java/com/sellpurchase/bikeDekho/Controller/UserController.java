@@ -1,5 +1,6 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -129,9 +130,13 @@ public class UserController {
 	 @GetMapping("/getAllTollFreeNo")
 	    public ResponseEntity<Map<String, List<String>>> getAllTollFreeNo() {
 	        List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
-	        List<String> tollFreeNoList = list.stream()
-	                                             .map(TollFreeNoList::getTollFreeNo)
-	                                             .collect(Collectors.toList());
-	        return ResponseEntity.ok(Map.of("tollFreeNoList", tollFreeNoList));
+	        List<String> tollFreeNoList = new ArrayList<>();
+
+	        for (TollFreeNoList tollFreeNo : list) {
+	            tollFreeNoList.add(tollFreeNo.getTollFreeNo());
+	        }
+
+	        Map<String, List<String>> response = Map.of("tollFreeNoList", tollFreeNoList);
+	        return ResponseEntity.ok(response);
 	    }
 }
