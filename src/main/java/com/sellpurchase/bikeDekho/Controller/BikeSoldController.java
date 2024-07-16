@@ -44,7 +44,17 @@ public class BikeSoldController {
 
 	    try {
 	        AddBikeDTO bikeDTO = bikeSoldService.addToBikeSold(userId, bikeId, soldPlatform, finalAmount);
-	        response = new ApiResponse<>(HttpStatus.OK, "Bike Sold By User", bikeDTO);
+
+	        String successMessage;
+	        if ("Right Choice".equals(soldPlatform)) {
+	            successMessage = "Bike Sold By Right Choice";
+	        } else if ("Others".equals(soldPlatform)) {
+	            successMessage = "Bike Sold By Others";
+	        } else {
+	            successMessage = "Bike Sold By User";
+	        }
+
+	        response = new ApiResponse<>(HttpStatus.OK, successMessage, bikeDTO);
 	        return ResponseEntity.ok().body(response);
 	    } catch (Exception e) {
 	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR,
@@ -52,6 +62,7 @@ public class BikeSoldController {
 	        return ResponseEntity.status(response.getStatus()).body(response);
 	    }
 	}
+
 
 	
 	 @GetMapping("/getAllBikePurchasedData")
