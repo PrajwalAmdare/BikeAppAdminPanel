@@ -58,10 +58,16 @@ public class BikeSoldService {
 	    AddBike bike = bikeRepo.findById(bikeId).orElseThrow(() -> new Exception("Bike not found"));
 
 	    if ("Available".equals(bike.getStatusOfBike())) {
-	    	bike.setBuyerId(userId);
 	        bike.setStatusOfBike("Unavailable");
-	        bike.setSoldPlatform(soldPlatform); // Set the soldPlatform property
-	        bike.setFinalAmount(finalAmount);
+	        bike.setSoldPlatform(soldPlatform);
+
+	        if ("Right Choice".equals(soldPlatform)) {
+	            bike.setBuyerId(userId);
+	            bike.setFinalAmount(finalAmount);
+	        } else if (!"Others".equals(soldPlatform)) {
+	            bike.setBuyerId(userId);
+	            bike.setFinalAmount(finalAmount);
+	        }
 
 	        AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
@@ -70,6 +76,7 @@ public class BikeSoldService {
 	        throw new Exception("Bike is not available for sale");
 	    }
 	}
+
 
 
 	public List<AddBike> getAllBikeDetailsPurchasedByUser(Long userId) {
