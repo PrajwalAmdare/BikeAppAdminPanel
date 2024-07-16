@@ -25,7 +25,8 @@ public class AddBikeDTO {
     private String district;
     private String statusOfBike;
     private String soldPlatform;
-    
+    private String finalAmount;
+    private Long buyerId;
     private Long userId;
     
     private boolean likedByUser;
@@ -54,8 +55,9 @@ public class AddBikeDTO {
         this.statusOfBike = bike.getStatusOfBike();
         this.userId = bike.getUser().getId();
         this.soldPlatform = bike.getSoldPlatform();
-       
+        this.finalAmount = bike.getFinalAmount();
         this.likedByUser = likedByUser;
+        this.buyerId = bike.getBuyerId();
     }
 
 	public Long getUserId() {
@@ -248,6 +250,22 @@ public class AddBikeDTO {
 
 	public void setSoldPlatform(String soldPlatform) {
 		this.soldPlatform = soldPlatform;
+	}
+
+	public String getFinalAmount() {
+		return finalAmount;
+	}
+
+	public void setFinalAmount(String finalAmount) {
+		this.finalAmount = finalAmount;
+	}
+
+	public Long getBuyerId() {
+		return buyerId;
+	}
+
+	public void setBuyerId(Long buyerId) {
+		this.buyerId = buyerId;
 	}
 
 

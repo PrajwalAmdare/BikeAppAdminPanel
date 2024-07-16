@@ -44,6 +44,8 @@ public class AddBike implements Serializable {
     private String district;
     private String statusOfBike;
     private String soldPlatform;
+    private String finalAmount;
+    private Long buyerId;
 
     @ManyToOne
     @JsonBackReference
@@ -259,6 +261,22 @@ public class AddBike implements Serializable {
 
 	public void setSoldPlatform(String soldPlatform) {
 		this.soldPlatform = soldPlatform;
+	}
+
+	public String getFinalAmount() {
+		return finalAmount;
+	}
+
+	public void setFinalAmount(String finalAmount) {
+		this.finalAmount = finalAmount;
+	}
+
+	public Long getBuyerId() {
+		return buyerId;
+	}
+
+	public void setBuyerId(Long buyerId) {
+		this.buyerId = buyerId;
 	}
 
 	

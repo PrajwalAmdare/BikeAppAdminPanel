@@ -18,6 +18,8 @@ public class BikeSold {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	private String soldPlatform;
+	private String price;
 	
 	 @ManyToOne
 	    @JsonIgnoreProperties({"soldBikes", "bikes"})
@@ -49,6 +51,22 @@ public class BikeSold {
 
 	public void setAddBike(AddBike addBike) {
 		this.addBike = addBike;
+	}
+
+	public String getSoldPlatform() {
+		return soldPlatform;
+	}
+
+	public void setSoldPlatform(String soldPlatform) {
+		this.soldPlatform = soldPlatform;
+	}
+
+	public String getPrice() {
+		return price;
+	}
+
+	public void setPrice(String price) {
+		this.price = price;
 	}
 	
 	
