@@ -43,6 +43,7 @@ class AddBikeData {
     private String district;
     private String statusOfBike;
     private Long userId;
+    private String soldPlatform;
 
     public AddBikeData(AddBike addBike) {
         this.id = addBike.getId();
@@ -67,6 +68,7 @@ class AddBikeData {
         this.district = addBike.getDistrict();
         this.statusOfBike = addBike.getStatusOfBike();
         this.userId = addBike.getUser().getId();
+        this.soldPlatform = addBike.getSoldPlatform();
     }
 
 	public Long getId() {
@@ -243,6 +245,14 @@ class AddBikeData {
 
 	public void setUserId(Long userId) {
 		this.userId = userId;
+	}
+
+	public String getSoldPlatform() {
+		return soldPlatform;
+	}
+
+	public void setSoldPlatform(String soldPlatform) {
+		this.soldPlatform = soldPlatform;
 	}
 
     

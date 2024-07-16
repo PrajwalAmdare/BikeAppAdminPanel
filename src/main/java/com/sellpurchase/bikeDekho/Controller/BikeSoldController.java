@@ -37,20 +37,22 @@ public class BikeSoldController {
 	// save bike purchase/sold data
 	
 	@PostMapping("/addToBikeSold")
-	public ResponseEntity<ApiResponse<String>> addToBikeSold(@RequestParam Long userId, @RequestParam Long bikeId) {
+	public ResponseEntity<ApiResponse<AddBikeDTO>> addToBikeSold(@RequestParam Long userId, @RequestParam Long bikeId,
+	                                                            @RequestParam String soldPlatform, @RequestParam String finalAmount) {
 
-		ApiResponse<String> response;
+	    ApiResponse<AddBikeDTO> response;
 
-		try {
-			bikeSoldService.addToBikeSold(userId, bikeId);
-			response = new ApiResponse<>(HttpStatus.OK, "Bike Sold By User", null);
-			return ResponseEntity.ok().body(response);
-		} catch (Exception e) {
-			response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR,
-					"Failed to sell Bike: " + e.getMessage(), null);
-			return ResponseEntity.status(response.getStatus()).body(response);
-		}
+	    try {
+	        AddBikeDTO bikeDTO = bikeSoldService.addToBikeSold(userId, bikeId, soldPlatform, finalAmount);
+	        response = new ApiResponse<>(HttpStatus.OK, "Bike Sold By User", bikeDTO);
+	        return ResponseEntity.ok().body(response);
+	    } catch (Exception e) {
+	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR,
+	                "Failed to sell Bike: " + e.getMessage(), null);
+	        return ResponseEntity.status(response.getStatus()).body(response);
+	    }
 	}
+
 	
 	 @GetMapping("/getAllBikePurchasedData")
 	    public  ResponseEntity<Map<String, Object>> getAllBikePurchasedData(@RequestParam(required = false) Long userId) {

@@ -3,6 +3,7 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,9 +18,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.UserDTO;
+import com.sellpurchase.bikeDekho.Entities.TollFreeNoList;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.UserService;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
+import com.sellpurchase.bikeDekho.Service.TollFreeNoService;
 
 @RestController
 public class UserController {
@@ -27,7 +31,8 @@ public class UserController {
 	@Autowired
 	UserService bikeBuyerService;
 	
-	
+	@Autowired
+	TollFreeNoService tollFreeNoService;
 	
 	@Autowired
 	FevBikeService fevBikeService;
@@ -76,19 +81,41 @@ public class UserController {
 	
 	@GetMapping("/findAllUserData")
 	public ResponseEntity<Map<String, Object>> getAllBuyer(@RequestParam Long userId) {
-		List<UserRegistration> data = bikeBuyerService.getAllUsersExceptByid(userId);
-		Map<String, Object> response = new HashMap<>();
-		response.put("UserData", data);
-		return ResponseEntity.ok().body(response);
+	    List<UserRegistration> data = bikeBuyerService.getAllUsersExceptByid(userId);
+
+	    // Convert UserRegistration list to UserDTO list
+	    List<UserDTO> userDTOs = data.stream()
+	        .map(user -> new UserDTO(
+	            user.getId(),
+	            user.getFullName(),
+	            user.getMobileNo(),
+	            user.getAddress(),
+	            user.getEmail()))
+	        .collect(Collectors.toList());
+
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("UserData", userDTOs);
+	    return ResponseEntity.ok().body(response);
 	}
 	
 	@GetMapping("/getAllUserDataByUserId")
-	public ResponseEntity<Map<String, Object>> getAllUserDataByUserId(@RequestParam Long userId){
-		UserRegistration data = bikeBuyerService.getAllUserDataByUserId(userId);
-		Map<String, Object> response = new HashMap<>();
-		response.put("UserData", data);
-		return ResponseEntity.ok().body(response);
+	public ResponseEntity<Map<String, Object>> getAllUserDataByUserId(@RequestParam Long userId) {
+	    UserRegistration data = bikeBuyerService.getAllUserDataByUserId(userId);
+
+	    // Convert UserRegistration to UserDTO
+	    UserDTO userDTO = new UserDTO(
+	        data.getId(),
+	        data.getFullName(),
+	        data.getMobileNo(),
+	        data.getAddress(),
+	        data.getEmail()
+	    );
+
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("UserData", userDTO);
+	    return ResponseEntity.ok().body(response);
 	}
+
 
 	@PostMapping("/deleteBuyer")
 	public ResponseEntity<String> deleteBuyer(@RequestBody UserRegistration bikeBuyer) {
@@ -99,5 +126,12 @@ public class UserController {
 			return ResponseEntity.badRequest().body("Data Not Found");
 	}
 	
-	
+	 @GetMapping("/getAllTollFreeNo")
+	    public ResponseEntity<Map<String, List<String>>> getAllTollFreeNo() {
+	        List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
+	        List<String> tollFreeNoList = list.stream()
+	                                             .map(TollFreeNoList::getTollFreeNo)
+	                                             .collect(Collectors.toList());
+	        return ResponseEntity.ok(Map.of("tollFreeNoList", tollFreeNoList));
+	    }
 }
