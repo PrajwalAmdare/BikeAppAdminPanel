@@ -1,11 +1,14 @@
 package com.sellpurchase.bikeDekho.Controller;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +26,8 @@ import com.sellpurchase.bikeDekho.Dto.UserDTO;
 import com.sellpurchase.bikeDekho.Entities.TollFreeNoList;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.UserService;
+
+
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
 import com.sellpurchase.bikeDekho.Service.TollFreeNoService;
 
@@ -127,16 +132,34 @@ public class UserController {
 			return ResponseEntity.badRequest().body("Data Not Found");
 	}
 	
-	 @GetMapping("/getAllTollFreeNo")
-	    public ResponseEntity<Map<String, List<String>>> getAllTollFreeNo() {
-	        List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
-	        List<String> tollFreeNoList = new ArrayList<>();
+	
+	 
+	   @GetMapping("/getAllTollFreeNo")
+		public ResponseEntity<Map<String, List<String>>> getAllPlants() {
+		 Logger logger = LoggerFactory.getLogger(MasterController.class);
 
-	        for (TollFreeNoList tollFreeNo : list) {
-	            tollFreeNoList.add(tollFreeNo.getTollFreeNo());
-	        }
+			Map<String, List<String>> response = new HashMap<>();
 
-	        Map<String, List<String>> response = Map.of("tollFreeNoList", tollFreeNoList);
-	        return ResponseEntity.ok(response);
-	    }
+			try {
+				logger.info("Fetching all plants from the service.");
+				List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
+				  List<String> tollFreeNoList = new ArrayList<>();
+
+				if (list != null) {
+					for (TollFreeNoList tollFreeNo : list) {
+						tollFreeNoList.add(tollFreeNo.getTollFreeNo());
+					}
+				} else {
+					logger.warn("Received null list"); 
+				}
+
+				response.put("TollFreeNo", tollFreeNoList);
+				logger.info("Successfully fetched all Nos.");
+				return ResponseEntity.ok(response);
+			} catch (Exception e) {
+				logger.error("An error occurred while retrieving toll free no data.", e);
+				response.put("error", Collections.singletonList("An error occurred while retrieving toll free no data."));
+				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+			}
+		}
 }
