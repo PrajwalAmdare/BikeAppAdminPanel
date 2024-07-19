@@ -100,8 +100,8 @@ public class FevBikeService {
         }
     }
 
-    public List<AddBikeDTO> getBikesByUser(Long userId) {
-        List<AddBike> userBikes = bikeRepo.findByUserId(userId);
+    public List<AddBikeDTO> getBikesByUser(Long userId, String statusOfBike) {
+        List<AddBike> userBikes = bikeRepo.findByUserIdAndStatusOfBike(userId,statusOfBike);
 
         return userBikes.stream()
                 .map(bike -> new AddBikeDTO(bike, isBikeLikedByUser(bike, userId)))

@@ -78,7 +78,8 @@ public class FevBikeController {
 
 	@GetMapping("/getAllAddedBikeByUserId")
 	public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
-	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId);
+		 String statusOfBike = "Available";
+	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId,statusOfBike);
 	    
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("bikesData", bikes);
