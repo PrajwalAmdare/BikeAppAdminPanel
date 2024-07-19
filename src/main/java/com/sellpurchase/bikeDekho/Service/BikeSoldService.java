@@ -54,7 +54,7 @@ public class BikeSoldService {
 	}
 
 	public AddBikeDTO addToBikeSold(Long userId, Long bikeId, String soldPlatform, String finalAmount) throws Exception {
-	    UserRegistration user = userRepo.findById(userId).orElseThrow(() -> new Exception("User not found"));
+	    //UserRegistration user = userRepo.findById(userId).orElseThrow(() -> new Exception("User not found"));
 	    AddBike bike = bikeRepo.findById(bikeId).orElseThrow(() -> new Exception("Bike not found"));
 
 	    if ("Available".equals(bike.getStatusOfBike())) {

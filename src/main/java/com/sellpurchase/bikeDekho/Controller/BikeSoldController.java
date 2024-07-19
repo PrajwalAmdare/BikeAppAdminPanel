@@ -37,8 +37,8 @@ public class BikeSoldController {
 	// save bike purchase/sold data
 	
 	@PostMapping("/addToBikeSold")
-	public ResponseEntity<ApiResponse<AddBikeDTO>> addToBikeSold(@RequestParam Long userId, @RequestParam Long bikeId,
-	                                                            @RequestParam String soldPlatform, @RequestParam String finalAmount) {
+	public ResponseEntity<ApiResponse<AddBikeDTO>> addToBikeSold(@RequestParam(required = false) Long userId, @RequestParam Long bikeId,
+	                                                            @RequestParam String soldPlatform, @RequestParam(required = false) String finalAmount) {
 
 	    ApiResponse<AddBikeDTO> response;
 
