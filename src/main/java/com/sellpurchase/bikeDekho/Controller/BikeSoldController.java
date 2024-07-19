@@ -75,13 +75,17 @@ public class BikeSoldController {
 	
 	 
 	 
-	 @GetMapping("/getAllBikeSoldData")
-	 public ResponseEntity<BikeSoldDataResponse> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
+	 @GetMapping("/getAllBikeSoldListByUserId")
+	 public ResponseEntity<Map<String, Object>> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
 	     String statusOfBike = "Unavailable";
 	     List<AddBikeDTO> bikesData = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
-	     BikeSoldDataResponse response = new BikeSoldDataResponse(bikesData);
-	     return ResponseEntity.ok().body(response);
+	     Map<String, Object> response = new HashMap<>();
+		    response.put("bikesData", bikesData);
+		    
+		    return ResponseEntity.ok().body(response);
 	 }
+	 
+	
 
 
 	// SAVE OR UPDATE seller DATA
