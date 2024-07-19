@@ -75,7 +75,7 @@ public class BikeSoldController {
 	
 	 
 	 
-	 @GetMapping("/getAllBikeSoldListByUserId")
+	 @GetMapping("/getAllBikeSoldData")
 	 public ResponseEntity<Map<String, Object>> getAllBikeSoldData(@RequestParam(required = false) Long userId) {
 	     String statusOfBike = "Unavailable";
 	     List<AddBikeDTO> bikesData = bikeSoldService.getAllBikeSoldData(userId, statusOfBike);
