@@ -40,7 +40,7 @@ public class UserController {
 	@Autowired
 	FevBikeService fevBikeService;
 	
-	@PostMapping("/userRegister")
+	@PostMapping("/buyerRegister")
 	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration userRegistration) {
 	    ApiResponse<UserRegistration> response;
 	    if (userRegistration == null) {
