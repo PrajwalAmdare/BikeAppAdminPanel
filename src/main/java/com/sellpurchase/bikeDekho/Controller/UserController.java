@@ -40,8 +40,8 @@ public class UserController {
 	@Autowired
 	FevBikeService fevBikeService;
 	
-	@PostMapping("/buyerRegister")
-	public ResponseEntity<ApiResponse<UserRegistration>> buyerRegister(@RequestBody UserRegistration userRegistration) {
+	@PostMapping("/userRegister")
+	public ResponseEntity<ApiResponse<UserRegistration>> userRegister(@RequestBody UserRegistration userRegistration) {
 	    ApiResponse<UserRegistration> response;
 	    if (userRegistration == null) {
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User registration failed: Invalid request body.", null);
