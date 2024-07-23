@@ -1,6 +1,9 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -62,10 +65,32 @@ public class MasterController {
 		    }
 	}
 	
+	
+	
 	@GetMapping("getAllModelMasterData")
 	public List<ModelMaster> getAllModelMasterData(){
 		return masterService.getAllModelMasterData();
 	}
+	
+	// Controller method to get model by brand
+	// Controller method to get models by brand
+	@GetMapping("/getModelByBrand")
+	public Map<String, List<String>> getModelByBrand(@RequestParam("brand") String brand) {
+	    List<String> models = masterService.getModelByBrand(brand);
+	    Map<String, List<String>> response = new HashMap<>();
+	    response.put("allModel", models);
+	    return response;
+	}
+
+	@GetMapping("/getVariantByModel")
+    public Map<String, List<ModelMaster>> getVariantByModel(@RequestParam("model") String model) {
+        List<ModelMaster> variants = masterService.getVariantByModel(model);
+        Map<String, List<ModelMaster>> response = new HashMap<>();
+        response.put("allVariant", variants);
+        return response;
+    }
+
+
 	
 	/*
 	 * // get model according to brand

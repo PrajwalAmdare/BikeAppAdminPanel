@@ -1,8 +1,12 @@
 package com.sellpurchase.bikeDekho.Service;
 
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import com.sellpurchase.bikeDekho.Entities.BrandMaster;
 import com.sellpurchase.bikeDekho.Entities.ModelMaster;
 import com.sellpurchase.bikeDekho.Repo.BrandMasterRepository;
@@ -55,6 +59,27 @@ public class MasterService {
 		return modelMasterRepo.findAll();
 	}
 
+	public List<String> getModelByBrand(String brand) {
+	    List<ModelMaster> allBrandModels = modelMasterRepo.findByBrand(brand);
+	    List<String> distinctModels = allBrandModels.stream()
+	            .map(ModelMaster::getModel)
+	            .distinct()
+	            .collect(Collectors.toList());
+	    return distinctModels;
+	}
+
+	public List<ModelMaster> getVariantByModel(String model) {
+		// TODO Auto-generated method stub
+		return modelMasterRepo.findByModel(model);
+	}
+
+	
+
+
+
+	
+	
+	
 	/*
 	 * public List<BrandMaster> findAllVeriant(String model) { // TODO
 	 * Auto-generated method stub return brandMasterRepository.findBymodel(model); }
