@@ -163,6 +163,8 @@ public class FevBikeService {
         String searchQuery = search.trim().toLowerCase();
 
         List<AddBikeDTO> searchedBikes = bikes.stream()
+        		 .filter(bike -> "NO".equalsIgnoreCase(bike.getVidharbhaFlag()))
+                .filter(bike -> "Available".equalsIgnoreCase(bike.getStatusOfBike()))
                 .filter(bike -> containsIgnoreCase(bike.getBrand(), searchQuery)
                         || containsIgnoreCase(bike.getYear(), searchQuery)
                         || containsIgnoreCase(bike.getPrice(), searchQuery)

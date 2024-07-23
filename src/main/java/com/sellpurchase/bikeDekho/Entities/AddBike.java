@@ -46,6 +46,8 @@ public class AddBike implements Serializable {
     private String soldPlatform;
     private String finalAmount;
     private Long buyerId;
+    private String isInVidharbha;
+    private String vidharbhaFlag;
 
     @ManyToOne
     @JsonBackReference
@@ -279,7 +281,20 @@ public class AddBike implements Serializable {
 		this.buyerId = buyerId;
 	}
 
-	
+	public String getIsInVidharbha() {
+		return isInVidharbha;
+	}
 
+	public void setIsInVidharbha(String isInVidharbha) {
+		this.isInVidharbha = isInVidharbha;
+	}
+
+	public String getVidharbhaFlag() {
+		return vidharbhaFlag;
+	}
+
+	public void setVidharbhaFlag(String vidharbhaFlag) {
+		this.vidharbhaFlag = vidharbhaFlag;
+	}
 
 }

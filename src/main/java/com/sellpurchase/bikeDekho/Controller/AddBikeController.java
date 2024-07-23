@@ -84,6 +84,10 @@ public class AddBikeController {
 	    // Save or update the bike
 	    String statusOfBike = "Available";
 	    bike.setStatusOfBike(statusOfBike);
+	    String isInVidharbha =bike.getIsInVidharbha();
+	    if(isInVidharbha == "YES") {
+	    	bike.setVidharbhaFlag("YES");
+	    }
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
 	    // Include userId in response data
