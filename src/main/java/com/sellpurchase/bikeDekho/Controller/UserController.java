@@ -49,10 +49,7 @@ public class UserController {
 	    }
 
 	    String email = userRegistration.getEmail();
-		/*
-		 * String password = userRegistration.getPassword(); String mobileNo =
-		 * userRegistration.getMobileNo();
-		 */
+		
 
 	    // Check if the email already exists in BikeBuyer service
 	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
@@ -64,15 +61,7 @@ public class UserController {
 	        // Save the UserRegistration first
 	        UserRegistration savedUser = bikeBuyerService.userRegister(userRegistration);
 
-			/*
-			 * // Create and set LoginModel LoginModel login = new LoginModel();
-			 * login.setEmail(email); login.setPassword(password);
-			 * login.setMobileNo(mobileNo); login.setUser(savedUser); // Set the reference
-			 * to the saved UserRegistration
-			 * 
-			 * // Save the LoginModel loginService.addBuyerLogin(login);
-			 */
-
+			
 	        response = new ApiResponse<>(HttpStatus.OK, "User Registered Successfully !!!", savedUser);
 	        return ResponseEntity.ok(response);
 	    } catch (Exception e) {

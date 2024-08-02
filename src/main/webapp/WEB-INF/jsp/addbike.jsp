@@ -116,11 +116,14 @@
 						</div>
 					</div>
 
-					<div class="col-lg-3">
+						<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">Enter Color</label> <input type="text"
-								name="colour" id="colour" required="required"
-								placeholder="Enter Color" />
+							<label for="">Colour</label> <select id="colour"
+								name="colour" required="required"
+								class="form-control selectField">
+								<option value=""> Select Colour</option>
+								<option value="Blue">Blue</option>
+							</select>
 						</div>
 					</div>
 
@@ -341,6 +344,16 @@
 								name="district" required="required"
 								class="form-control selectField">
 								<option value="">Select District</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-3">
+						<div class="d-flex flex-column formFields">
+							<label for="">From Vidarbha</label> <select id="isInVidharbha"
+								name="isInVidharbha" required="required"
+								class="form-control selectField">
+								<option value="YES"> YES</option>
+								<option value="NO">NO</option>
 							</select>
 						</div>
 					</div>

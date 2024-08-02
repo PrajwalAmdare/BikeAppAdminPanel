@@ -18,12 +18,12 @@ public class MobileOtpController {
 	    public String generateOtp(@RequestParam String phoneNumber) {
 	        String otp = otpService.generateOtp();
 	        otpService.sendOtp(phoneNumber, otp);
-	        return "OTP sent successfully!";
+	        return "Mobile Verification Code is  sent successfully!";
 	    }
 
 	    @PostMapping("/validateMobileOtp")
 	    public String validateOtp(@RequestParam String phoneNumber, @RequestParam String otp) {
 	        boolean isValid = otpService.validateOtp(phoneNumber, otp);
-	        return isValid ? "OTP is valid!" : "Invalid OTP!";
+	        return isValid ? "Code is valid!" : "Invalid Code!";
 	    }
 }

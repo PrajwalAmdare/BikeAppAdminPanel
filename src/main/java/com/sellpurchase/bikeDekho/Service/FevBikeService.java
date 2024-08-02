@@ -218,6 +218,11 @@ public class FevBikeService {
 	    return likedBikeDTOs;
 	}
 
+	 public void deleteByAddBikeId(Long bikeId) {
+		 fevBikeRepo.deleteByaddbikeId(bikeId);
+	    }
+
+
   
 
 }
