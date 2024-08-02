@@ -28,6 +28,7 @@ import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeService;
+import com.sellpurchase.bikeDekho.Service.FevBikeService;
 import com.sellpurchase.bikeDekho.Service.UserService;
 
 @RestController
@@ -42,8 +43,6 @@ public class AddBikeController {
 	@Autowired
 	UserService userService;
 
-	
-
 	@Autowired
 	StateMasterRepo stateMasterRepo;
 
@@ -52,11 +51,11 @@ public class AddBikeController {
 
 	@Autowired
 	ServletContext servletContext;
+	
+	@Autowired
+	FevBikeService fevBikeService;
 
-	/*
-	 * @Autowired BikeService bikeService;
-	 */
-
+	
 	@PostMapping("/saveORupdateBike")
 	public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike,
 	                                                                   @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
@@ -142,13 +141,20 @@ public class AddBikeController {
 
 	@PostMapping("/deleteBikeDataById")
 	@ResponseBody
-	public ResponseEntity<String> deleteBickSellerDataById(@RequestBody AddBike bike) {
-		int i = bikeSellerService.deleteById(bike.getId());
-		if (i > 0) {
-			return ResponseEntity.ok("Data Deleted Successfully!!");
-		} else
-			return ResponseEntity.badRequest().body("Data Not Found");
+	public ResponseEntity<String> deleteBickSellerDataById(@RequestParam("bikeId") Long id) {
+	    // Delete records from favorite_bike first
+		fevBikeService.deleteByAddBikeId(id);
+	    
+	    // Then delete the record from add_bike
+	    int i = bikeSellerService.deleteById(id);
+	    
+	    if (i > 0) {
+	        return ResponseEntity.ok("Data Deleted Successfully!!");
+	    } else {
+	        return ResponseEntity.badRequest().body("Data Not Found");
+	    }
 	}
+
 
 	// FIND Seller DATA BY ID
 
