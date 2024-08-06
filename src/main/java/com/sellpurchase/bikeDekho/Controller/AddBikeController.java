@@ -3,7 +3,9 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.ServletContext;
 
@@ -178,15 +180,21 @@ public class AddBikeController {
 
 	@GetMapping("/getAllState")
 	@ResponseBody
-	public List<States> getAllState() {
-		List<States> data = stateMasterRepo.findAll();
-		return data;
+	public Map<String, List<States>> getAllState() {
+	    List<States> data = stateMasterRepo.findAll();
+	    Map<String, List<States>> response = new HashMap<>();
+	    response.put("AllStates", data);
+	    return response;
 	}
+
 
 	@GetMapping("/getAllDistrictsByStateId")
 	@ResponseBody
-	public List<Statedistricts> getAllDistrictsByStateId(@RequestParam("stateId") int stateId) {
-		List<Statedistricts> data = districtsMasterRepo.findBystateId(stateId);
-		return data;
+	public Map<String, List<Statedistricts>> getAllDistrictsByStateId(@RequestParam("stateId") int stateId) {
+	    List<Statedistricts> data = districtsMasterRepo.findBystateId(stateId);
+	    Map<String, List<Statedistricts>> response = new HashMap<>();
+	    response.put("allDistricts", data);
+	    return response;
 	}
+
 }
