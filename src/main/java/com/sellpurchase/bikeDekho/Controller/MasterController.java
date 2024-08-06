@@ -48,9 +48,11 @@ public class MasterController {
 	}
 	
 	@GetMapping("/getBrandByFuelType")
-	public List<BrandMaster> getBrandByFuelType(@RequestParam("fuelType") String fuelType){
-		List<BrandMaster> list = masterService.getBrandByFuelType(fuelType);
-		return list;
+	public  Map<String, List<String>> getBrandByFuelType(@RequestParam("fuelType") String fuelType){
+		List<String> list = masterService.getBrandByFuelType(fuelType);
+		Map<String, List<String>> response = new HashMap<>();
+	    response.put("allBrands", list);
+	    return response;
 	}
 	 
 	// save model
@@ -72,7 +74,7 @@ public class MasterController {
 		return masterService.getAllModelMasterData();
 	}
 	
-	// Controller method to get model by brand
+	
 	// Controller method to get models by brand
 	@GetMapping("/getModelByBrand")
 	public Map<String, List<String>> getModelByBrand(@RequestParam("brand") String brand) {

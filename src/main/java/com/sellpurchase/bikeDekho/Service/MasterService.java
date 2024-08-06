@@ -46,8 +46,14 @@ public class MasterService {
 		return brandMasterRepository.findBybrand(brand);
 	}
 
-	public List<BrandMaster> getBrandByFuelType(String fuelType) {
-		return brandMasterRepository.findByfuelType(fuelType);
+	public List<String> getBrandByFuelType(String fuelType) {
+		
+		 List<BrandMaster> allBrand =brandMasterRepository.findByfuelType(fuelType);
+		    List<String> brandList = allBrand.stream()
+		            .map(BrandMaster::getBrand)
+		            .distinct()
+		            .collect(Collectors.toList());
+		    return brandList;
 	}
 
 	public void saveModelMaster(ModelMaster modelMaster) {
