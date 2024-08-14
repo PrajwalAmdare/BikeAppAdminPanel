@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Dto.UserDTO;
+import com.sellpurchase.bikeDekho.Entities.BrandMaster;
 import com.sellpurchase.bikeDekho.Entities.TollFreeNoList;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.UserService;
@@ -70,6 +71,14 @@ public class UserController {
 	    }
 	}
 
+	
+	// for admin
+	@GetMapping("/getAllUserData")
+	public List<UserRegistration> getAllBrand(UserRegistration userRegistration) {
+		List<UserRegistration> data = bikeBuyerService.findAllUserData();
+		return data;
+	}
+	
 	
 	@GetMapping("/findAllUserData")
 	public ResponseEntity<Map<String, Object>> getAllBuyer(@RequestParam Long userId) {

@@ -3,8 +3,9 @@ function getAllBuyersData() {
 		$.ajax({
 			type: "GET",
 			contentType: "application/json",
-			url: 'findAllBuyersData',
+			url: 'getAllUserData',
 			success: function(data) {
+				console.log(JSON.stringify(data));
 				$("#tableBodyBuyer").empty();
 				const tableData1 = data.map(function(value, index) {
 					return `<tr>
