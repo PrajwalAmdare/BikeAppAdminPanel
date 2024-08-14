@@ -196,6 +196,80 @@ $(document).ready(function () {
   getAllModelData(brand);
 });
 
+function filterTable() {
+	var input = document.getElementById("search");
+	var filter = input.value.toUpperCase();
+	var table = document.getElementById("tablebodydata");
+	var rows = table.getElementsByTagName("tr");
+
+	for (var i = 0; i < rows.length; i++) {
+		var fuelTypeCell = rows[i].getElementsByTagName("td")[1];
+		var brandCell = rows[i].getElementsByTagName("td")[2];
+		
+
+		if (fuelTypeCell && brandCell) {
+			var fuelTypeText = fuelTypeCell.textContent || fuelTypeCell.innerText;
+			var barndText = brandCell.textContent || brandCell.innerText;
+			
+
+			var fuelTypeTextUpperCase = fuelTypeText.toUpperCase();
+			var barndTextUpperCase = barndText.toUpperCase();
+			
+
+			if (fuelTypeTextUpperCase.includes(filter) ||
+				barndTextUpperCase.includes(filter))
+				
+				 {
+				rows[i].style.display = "";
+			} else {
+				rows[i].style.display = "none";
+			}
+		}
+	}
+}
+
+function filterModelTable() {
+	var input = document.getElementById("search");
+	var filter = input.value.toUpperCase();
+	var table = document.getElementById("modeltablebodydata");
+	var rows = table.getElementsByTagName("tr");
+
+	for (var i = 0; i < rows.length; i++) {
+		var fuelTypeCell = rows[i].getElementsByTagName("td")[1];
+		var brandCell = rows[i].getElementsByTagName("td")[2];
+		var modelCell = rows[i].getElementsByTagName("td")[3];
+		var variantCell = rows[i].getElementsByTagName("td")[4];
+		
+
+		if (fuelTypeCell && brandCell && modelCell && variantCell) {
+			var fuelTypeText = fuelTypeCell.textContent || fuelTypeCell.innerText;
+			var barndText = brandCell.textContent || brandCell.innerText;
+			var mdoelText = modelCell.textContent || modelCell.innerText;
+			var variantText = variantCell.textContent || variantCell.innerText;
+			
+
+			var fuelTypeTextUpperCase = fuelTypeText.toUpperCase();
+			var barndTextUpperCase = barndText.toUpperCase();
+			var mdoelTexttUpperCase = mdoelText.toUpperCase();
+			var variantTextUpperCase = variantText.toUpperCase();
+			
+
+			if (fuelTypeTextUpperCase.includes(filter) ||
+				barndTextUpperCase.includes(filter)||
+				mdoelTexttUpperCase.includes(filter) ||
+				variantTextUpperCase.includes(filter))
+				
+				 {
+				rows[i].style.display = "";
+			} else {
+				rows[i].style.display = "none";
+			}
+		}
+	}
+}
+
+
+
 
 
 /*

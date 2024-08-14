@@ -26,6 +26,8 @@
 		/>
 		<title>Admin Dashboard</title>
 		<link rel="stylesheet" href="css/admin.css" />
+		    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		
 	  </head>
 
 <body onload="getAllBuyersData();">
@@ -60,7 +62,7 @@
 					</div>
 					<div class="col-lg-2">
 						<div class="d-flex flex-column formFields">
-							<label for="">Enter Name</label>
+							<label for="">Enter User</label>
 							<input type="text" name="" id="searchName" placeholder="Search By Buyer" oninput="searchByColumn(1, 'searchName');">
 						</div>
 					</div>
@@ -147,13 +149,13 @@
 					<div class="col-lg-12">
 						<div class="card recent-sales overflow-auto">
 	
-							<div class="card-body p-0 " style="height: 300px; width: 100%; overflow: auto;">
+							<div class="card-body p-0 " style="height: 500px; width: 100%; overflow: auto;">
 	
 								<table class="table table-borderless datatable">
 									<thead class='table-light' style="position: sticky; top: 0; left: 0;">
-										<tr style="font-family: 'Poppins', sans-serif;">
+										<tr style="font-family: 'Poppins', sans-serif;text-align: center;">
 											<th scope='col'>Sr No</th>
-											<th scope='col'>Buyer Name</th>
+											<th scope='col'>User Name</th>
 											<th scope='col'>Date of Birth</th>
 											<th scope='col'>Email Id</th>
 											<th scope="col">Mobile No</th>

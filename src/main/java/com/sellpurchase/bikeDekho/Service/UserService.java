@@ -95,4 +95,8 @@ public class UserService {
 		// TODO Auto-generated method stub
 		return bikeBuyerRepo.findByIdNot(userId);
 	}
+	public List<UserRegistration> findAllUserData() {
+		// TODO Auto-generated method stub
+		return bikeBuyerRepo.findAll();
+	}
 }
