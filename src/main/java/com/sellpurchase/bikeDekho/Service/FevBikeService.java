@@ -100,8 +100,8 @@ public class FevBikeService {
         }
     }
 
-    public List<AddBikeDTO> getBikesByUser(Long userId, String statusOfBike) {
-        List<AddBike> userBikes = bikeRepo.findByUserIdAndStatusOfBike(userId,statusOfBike);
+    public List<AddBikeDTO> getBikesByUser(Long userId, String statusOfBike, String vidharbhaFlag) {
+        List<AddBike> userBikes = bikeRepo.findByUserIdAndStatusOfBikeAndVidharbhaFlag(userId,statusOfBike,vidharbhaFlag);
 
         return userBikes.stream()
                 .map(bike -> new AddBikeDTO(bike, isBikeLikedByUser(bike, userId)))
@@ -222,7 +222,11 @@ public class FevBikeService {
 		 fevBikeRepo.deleteByaddbikeId(bikeId);
 	    }
 
+	public List<AddBike> getAllAvailableBikesInVidharbha(String statusOfBike, String isInVidharbha) {
+		// TODO Auto-generated method stub
+		return   bikeRepo.findByStatusOfBikeAndIsInVidharbha( statusOfBike, isInVidharbha);
+	}
 
-  
+	 
 
 }
