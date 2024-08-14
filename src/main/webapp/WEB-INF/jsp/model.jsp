@@ -179,8 +179,7 @@ pageEncoding="ISO-8859-1"%>
 				<!-- <label for="">Enter Brand</label> -->
 				<input
 				  type="text"
-				  id=""
-				  name=""
+				   name="search" id="search" oninput="filterModelTable();"
 				  required="required"
 				  placeholder="Search..."
 				/>

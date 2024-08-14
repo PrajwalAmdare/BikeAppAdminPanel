@@ -143,19 +143,26 @@ public class AddBikeController {
 
 	@PostMapping("/deleteBikeDataById")
 	@ResponseBody
-	public ResponseEntity<String> deleteBickSellerDataById(@RequestParam("bikeId") Long id) {
+	public ResponseEntity<Map<String, Object>> deleteBikeSellerDataById(@RequestParam("bikeId") Long id) {
+	    Map<String, Object> response = new HashMap<>();
+	    
 	    // Delete records from favorite_bike first
-		fevBikeService.deleteByAddBikeId(id);
+	    fevBikeService.deleteByAddBikeId(id);
 	    
 	    // Then delete the record from add_bike
 	    int i = bikeSellerService.deleteById(id);
 	    
 	    if (i > 0) {
-	        return ResponseEntity.ok("Data Deleted Successfully!!");
+	        response.put("status", "success");
+	        response.put("message", "Data Deleted Successfully!!");
+	        return ResponseEntity.ok(response);
 	    } else {
-	        return ResponseEntity.badRequest().body("Data Not Found");
+	        response.put("status", "error");
+	        response.put("message", "Data Not Found");
+	        return ResponseEntity.badRequest().body(response);
 	    }
 	}
+
 
 
 	// FIND Seller DATA BY ID
