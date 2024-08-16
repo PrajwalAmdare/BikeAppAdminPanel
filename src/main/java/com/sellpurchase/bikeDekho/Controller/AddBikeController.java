@@ -3,6 +3,7 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.BikeResponseDTO;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 import com.sellpurchase.bikeDekho.Entities.States;
@@ -209,11 +211,51 @@ public class AddBikeController {
 
 	@GetMapping("/getAllBikesData")
 	@ResponseBody
-	public List<AddBike> getAllBikesData(AddBike bike) {
-		List<AddBike> data = bikeSellerService.getAllBickSellerData();
+	public List<BikeResponseDTO> getAllBikesData() {
+	    List<AddBike> bikes = bikeSellerService.getAllBickSellerData();
+	    List<BikeResponseDTO> response = new ArrayList<>();
 
-		return data;
+	    for (AddBike bike : bikes) {
+	        BikeResponseDTO dto = new BikeResponseDTO();
+	        dto.setId(bike.getId());
+	        dto.setBrand(bike.getBrand());
+	        dto.setYear(bike.getYear());
+	        dto.setModels(bike.getModels());
+	        dto.setVeriant(bike.getVeriant());
+	        dto.setDrivenKms(bike.getDrivenKms());
+	        dto.setLocation(bike.getLocation());
+	        dto.setVehicalNo(bike.getVehicalNo());
+	        dto.setPrice(bike.getPrice());
+	        dto.setColour(bike.getColour());
+	        dto.setInsurance(bike.getInsurance());
+	        dto.setBike1imageName(bike.getBike1imageName());
+	        dto.setBike2imageName(bike.getBike2imageName());
+	        dto.setBike3imageName(bike.getBike3imageName());
+	        dto.setBike4imageName(bike.getBike4imageName());
+	        dto.setFuel(bike.getFuel());
+	        dto.setNoOfOwner(bike.getNoOfOwner());
+	        dto.setRto(bike.getRto());
+	        dto.setState(bike.getState());
+	        dto.setDistrict(bike.getDistrict());
+	        dto.setStatusOfBike(bike.getStatusOfBike());
+	        dto.setSoldPlatform(bike.getSoldPlatform());
+	        dto.setFinalAmount(bike.getFinalAmount());
+	        dto.setBuyerId(bike.getBuyerId());
+	        dto.setIsInVidharbha(bike.getIsInVidharbha());
+	        dto.setVidharbhaFlag(bike.getVidharbhaFlag());
+	        
+	        // Setting the full name from the associated user
+	        if (bike.getUser() != null) {
+	            dto.setUserFullName(bike.getUser().getFullName());
+	            dto.setUserPhoneNo(bike.getUser().getMobileNo());
+	        }
+
+	        response.add(dto);
+	    }
+
+	    return response;
 	}
+
 	
 
 	// delete seller By ID

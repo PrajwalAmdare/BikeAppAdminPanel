@@ -62,100 +62,184 @@
 						</div>
 					</div>
 				</div> -->
-		<div class="row">
-			<div class="col-lg-1">
-				<div class="d-flex flex-column formFields">
-					<label for="exampleFormControlSelect1">Records</label> <select
-						class="form-control selectField" id="exampleFormControlSelect1">
-						<option>1</option>
-						<option>2</option>
-						<option>3</option>
-						<option>4</option>
-						<option>5</option>
-					</select>
-				</div>
-			</div>
-			<div class="col-lg-2">
-				<div class="d-flex flex-column formFields">
-					<label for="">Search</label> <input type="text" name="input"
-						id="input" placeholder="Search" oninput="filterTable();" />
-				</div>
-			</div>
-		</div>
-		<div class="dashboard mt-5">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="card recent-sales overflow-auto">
-						<div class="card-body p-0"
-							style="height: 300px; width: 100%; overflow: auto">
-							<table class="table table-borderless datatable">
-								<thead class="table-light"
-									style="position: sticky; top: 0; left: 0">
-									<tr style="font-family: 'Poppins', sans-serif">
-										<th>Sr No</th>
-										<th>Vehicle</th>
-										<th>Customer</th>
-										<th>Year of Purchase</th>
-										<th>Price</th>
-										<th>Mobile No</th>
-										<th>Show More Details</th>
-									</tr>
-								</thead>
-								<tbody class="tablebody" id="tableBodySeller">
-									<div class="modal fade" id="staticBackdrop"
-										data-bs-backdrop="static" data-bs-keyboard="false"
-										tabindex="-1" aria-labelledby="staticBackdropLabel"
-										aria-hidden="true">
-										<div class="modal-dialog" style="max-width: 70%">
-											<div class="modal-content" style="width: 100%">
-												<div class="modal-header">
-													<h1 class="modal-title fs-5" id="staticBackdropLabel">
-														Bike Details</h1>
-													<!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
-												</div>
-												<div class="container2" style="grid-gap: 30px">
-													<div style="margin-top: 20px">
-														<div class="image-gallery" id="gallery3">
-															<div
-																style="display: flex; justify-content: center; align-items: center;"
-																class="big-image">
-																<img src="../../uploads/100.jpg" id="bike1imagePreview"
-																	name="" alt="Big Image" class="prevImage"
-																	style="width: 400px; height: 200px; margin-left: 40px;" />
-															</div>
-															<div
-																style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;"
-																class="thumbnails">
-																<div
-																	style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																	class="thumbnail"
-																	onclick="changeImage('../../uploads/100.jpg', this)">
-																	<img src="../../uploads/100.jpg" id="bike1imagePreview"
-																		name="" alt="3501" style="padding: 5px" />
-																</div>
-																<div
-																	style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																	class="thumbnail"
-																	onclick="changeImage('../../uploads/100.jpg', this)">
-																	<img src="../../uploads/100.jpg" id="bike2imagePreview"
-																		name="" alt="3502" style="padding: 5px" />
-																</div>
-																<div
-																	style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																	class="thumbnail"
-																	onclick="changeImage('../../uploads/103.jpg', this)">
-																	<img src="../../uploads/103.jpg" id="bike3imagePreview"
-																		name="" alt="3501" style="padding: 5px" />
-																</div>
-																<div
-																	style="box-shadow: 1px 2px 1px rgb(212, 209, 209); border-radius: 7px;"
-																	class="thumbnail"
-																	onclick="changeImage('../../uploads/102.jpg', this)">
-																	<img src="../../uploads/102.jpg" id="bike4imagePreview"
-																		name="" alt="3502" style="padding: 5px" />
-																</div>
-															</div>
-														</div>
+
+        <div class="row">
+          <div class="col-lg-1">
+            <div class="d-flex flex-column formFields">
+              <label for="exampleFormControlSelect1">Records</label>
+              <select
+                class="form-control selectField"
+                id="exampleFormControlSelect1"
+              >
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <div class="d-flex flex-column formFields">
+              <label for="">Search</label>
+              <input
+                type="text"
+                name="input"
+                id="input"
+                placeholder="Search"
+                oninput="filterTable();"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="dashboard mt-5">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card recent-sales overflow-auto">
+                <div
+                  class="card-body p-0"
+                  style="height: 500px; width: 100%; overflow: auto"
+                >
+                  <table class="table table-borderless datatable">
+                    <thead
+                      class="table-light"
+                      style="position: sticky; top: 0; left: 0"
+                    >
+                      <tr style="font-family: 'Poppins', sans-serif">
+                        <th>Sr No</th>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Year of Purchase</th>
+                        <th>Price</th>
+                        <th>Mobile No</th>
+                        <th>Show More Details</th>
+                      </tr>
+                    </thead>
+                    <tbody class="tablebody" id="tableBodySeller">
+                      <div
+                        class="modal fade"
+                        id="staticBackdrop"
+                        data-bs-backdrop="static"
+                        data-bs-keyboard="false"
+                        tabindex="-1"
+                        aria-labelledby="staticBackdropLabel"
+                        aria-hidden="true"
+                      >
+                        <div class="modal-dialog" style="max-width: 70%">
+                          <div class="modal-content" style="width: 100%">
+                            <div class="modal-header">
+                              <h1
+                                class="modal-title fs-5"
+                                id="staticBackdropLabel"
+                              >
+                                Bike Details
+                              </h1>
+                              <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                            </div>
+                            <div class="container2" style="grid-gap: 30px">
+                              <div style="margin-top: 20px">
+                                <div class="image-gallery" id="gallery3">
+                                  <div
+                                    style="
+                                      display: flex;
+                                      justify-content: center;
+                                      align-items: center;
+                                    "
+                                    class="big-image"
+                                  >
+                                    <img
+                                      src="../../uploads/100.jpg"
+                                      id="bike1imagePreview"
+                                      name=""
+                                      alt="Big Image"
+                                      class="prevImage"
+                                      style="
+                                        width: 400px;
+                                        height: 200px;
+                                        margin-left: 40px;
+                                      "
+                                    />
+                                  </div>
+                                  <div
+                                    style="
+                                      display: flex;
+                                      flex-wrap: wrap;
+                                      gap: 10px;
+                                      margin-top: 20px;
+                                    "
+                                    class="thumbnails"
+                                  >
+                                    <div
+                                      style="
+                                        box-shadow: 1px 2px 1px
+                                          rgb(212, 209, 209);
+                                        border-radius: 7px;
+                                      "
+                                      class="thumbnail"
+                                      onclick="changeImage('../../uploads/100.jpg', this)"
+                                    >
+                                      <img
+                                        src="../../uploads/100.jpg"
+                                        id="bike1imagePreview"
+                                        name=""
+                                        alt="3501"
+                                        style="padding: 5px"
+                                      />
+                                    </div>
+                                    <div
+                                      style="
+                                        box-shadow: 1px 2px 1px
+                                          rgb(212, 209, 209);
+                                        border-radius: 7px;
+                                      "
+                                      class="thumbnail"
+                                      onclick="changeImage('../../uploads/100.jpg', this)"
+                                    >
+                                      <img
+                                        src="../../uploads/100.jpg"
+                                        id="bike2imagePreview"
+                                        name=""
+                                        alt="3502"
+                                        style="padding: 5px"
+                                      />
+                                    </div>
+                                    <div
+                                      style="
+                                        box-shadow: 1px 2px 1px
+                                          rgb(212, 209, 209);
+                                        border-radius: 7px;
+                                      "
+                                      class="thumbnail"
+                                      onclick="changeImage('../../uploads/103.jpg', this)"
+                                    >
+                                      <img
+                                        src="../../uploads/103.jpg"
+                                        id="bike3imagePreview"
+                                        name=""
+                                        alt="3501"
+                                        style="padding: 5px"
+                                      />
+                                    </div>
+                                    <div
+                                      style="
+                                        box-shadow: 1px 2px 1px
+                                          rgb(212, 209, 209);
+                                        border-radius: 7px;
+                                      "
+                                      class="thumbnail"
+                                      onclick="changeImage('../../uploads/102.jpg', this)"
+                                    >
+                                      <img
+                                        src="../../uploads/102.jpg"
+                                        id="bike4imagePreview"
+                                        name=""
+                                        alt="3502"
+                                        style="padding: 5px"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+	
 
 														<div style="margin-top: 30px; margin-left: 25px">
 															<div
