@@ -57,7 +57,6 @@ public class AddBikeController {
 	@Autowired
 	FevBikeService fevBikeService;
 
-	
 	@PostMapping("/saveORupdateBike")
 	public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike,
 	                                                                   @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
@@ -76,44 +75,121 @@ public class AddBikeController {
 	    }
 	    bike.setUser(user);
 
-	    // Set bike images
-	    setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
-
-	    // Determine if it's a new bike or an update
 	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
 
-	    // Save or update the bike
-	    String statusOfBike = "Available";
-	    bike.setStatusOfBike(statusOfBike);
-	    String isInVidharbha =bike.getIsInVidharbha();
-	    if(isInVidharbha == "Yes") {
-	    	bike.setVidharbhaFlag("YES");
+	    AddBike existingBike = null;
+	    if (isUpdate) {
+	        // Fetch the existing bike details
+	        existingBike = bikeSellerService.findBikeById(bike.getId());
+	        if (existingBike == null) {
+	            response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Bike not found", null);
+	            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	        }
+	        // Merge existing details with new details
+	        bike = updateBikeDetails(existingBike, bike);
 	    }
-	    else bike.setVidharbhaFlag("No");
+
+	    // Set bike images, keeping old data if new images are not provided
+	    bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
+
+	    // Save or update the bike
+	    bike.setStatusOfBike("Available");
+	    bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
+
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
-	    // Include userId in response data
-	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
-	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
+	    // Remove sensitive information from response
+	    savedBike.getUser().setPassword(null);
+	    savedBike.getUser().setOtp(null);
 
 	    response = new ApiResponse<>(HttpStatus.OK, isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
 	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
-	private void setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
-	                          MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	private AddBike updateBikeDetails(AddBike existingBike, AddBike newBike) {
+	    if (newBike.getBrand() != null && !newBike.getBrand().isEmpty()) {
+	        existingBike.setBrand(newBike.getBrand());
+	    }
+	    if (newBike.getYear() != null && !newBike.getYear().isEmpty()) {
+	        existingBike.setYear(newBike.getYear());
+	    }
+	    if (newBike.getModels() != null && !newBike.getModels().isEmpty()) {
+	        existingBike.setModels(newBike.getModels());
+	    }
+	    if (newBike.getVeriant() != null && !newBike.getVeriant().isEmpty()) {
+	        existingBike.setVeriant(newBike.getVeriant());
+	    }
+	    if (newBike.getDrivenKms() != null && !newBike.getDrivenKms().isEmpty()) {
+	        existingBike.setDrivenKms(newBike.getDrivenKms());
+	    }
+	    if (newBike.getLocation() != null && !newBike.getLocation().isEmpty()) {
+	        existingBike.setLocation(newBike.getLocation());
+	    }
+	    if (newBike.getVehicalNo() != null && !newBike.getVehicalNo().isEmpty()) {
+	        existingBike.setVehicalNo(newBike.getVehicalNo());
+	    }
+	    if (newBike.getPrice() != null && !newBike.getPrice().isEmpty()) {
+	        existingBike.setPrice(newBike.getPrice());
+	    }
+	    if (newBike.getColour() != null && !newBike.getColour().isEmpty()) {
+	        existingBike.setColour(newBike.getColour());
+	    }
+	    if (newBike.getInsurance() != null && !newBike.getInsurance().isEmpty()) {
+	        existingBike.setInsurance(newBike.getInsurance());
+	    }
+	    if (newBike.getFuel() != null && !newBike.getFuel().isEmpty()) {
+	        existingBike.setFuel(newBike.getFuel());
+	    }
+	    if (newBike.getNoOfOwner() != null && !newBike.getNoOfOwner().isEmpty()) {
+	        existingBike.setNoOfOwner(newBike.getNoOfOwner());
+	    }
+	    if (newBike.getRto() != null && !newBike.getRto().isEmpty()) {
+	        existingBike.setRto(newBike.getRto());
+	    }
+	    if (newBike.getState() != null && !newBike.getState().isEmpty()) {
+	        existingBike.setState(newBike.getState());
+	    }
+	    if (newBike.getDistrict() != null && !newBike.getDistrict().isEmpty()) {
+	        existingBike.setDistrict(newBike.getDistrict());
+	    }
+	    if (newBike.getStatusOfBike() != null && !newBike.getStatusOfBike().isEmpty()) {
+	        existingBike.setStatusOfBike(newBike.getStatusOfBike());
+	    }
+	    if (newBike.getSoldPlatform() != null && !newBike.getSoldPlatform().isEmpty()) {
+	        existingBike.setSoldPlatform(newBike.getSoldPlatform());
+	    }
+	    if (newBike.getFinalAmount() != null && !newBike.getFinalAmount().isEmpty()) {
+	        existingBike.setFinalAmount(newBike.getFinalAmount());
+	    }
+	    if (newBike.getBuyerId() != null) {
+	        existingBike.setBuyerId(newBike.getBuyerId());
+	    }
+	    if (newBike.getIsInVidharbha() != null && !newBike.getIsInVidharbha().isEmpty()) {
+	        existingBike.setIsInVidharbha(newBike.getIsInVidharbha());
+	    }
+	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
+	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());
+	    }
+	    // You can add more fields here as needed
+
+	    return existingBike;
+	}
+
+	private AddBike setBikeImage(AddBike existingBike, MultipartFile bike1image, MultipartFile bike2image,
+	                             MultipartFile bike3image, MultipartFile bike4image) throws IOException {
 	    if (bike1image != null && !bike1image.isEmpty()) {
-	        bike.setBike1imageName(saveFile(bike1image));
+	        existingBike.setBike1imageName(saveFile(bike1image));
 	    }
 	    if (bike2image != null && !bike2image.isEmpty()) {
-	        bike.setBike2imageName(saveFile(bike2image));
+	        existingBike.setBike2imageName(saveFile(bike2image));
 	    }
 	    if (bike3image != null && !bike3image.isEmpty()) {
-	        bike.setBike3imageName(saveFile(bike3image));
+	        existingBike.setBike3imageName(saveFile(bike3image));
 	    }
 	    if (bike4image != null && !bike4image.isEmpty()) {
-	        bike.setBike4imageName(saveFile(bike4image));
+	        existingBike.setBike4imageName(saveFile(bike4image));
 	    }
+	    return existingBike;
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {

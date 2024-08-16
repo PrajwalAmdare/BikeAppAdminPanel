@@ -49,6 +49,7 @@ public class AddBike implements Serializable {
     private String isInVidharbha;
     private String vidharbhaFlag;
 
+
     @ManyToOne
     @JsonBackReference
     private UserRegistration user;
