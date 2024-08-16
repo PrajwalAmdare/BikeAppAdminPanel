@@ -10,7 +10,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Entities.Statedistricts;
+import com.sellpurchase.bikeDekho.Repo.StateDistrcitsRepo;
+import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
+import com.sellpurchase.bikeDekho.Service.StateDistrictsService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,6 +26,10 @@ public class FevBikeController {
 
 	@Autowired
 	FevBikeService fevBikeService;
+	
+	@Autowired
+	StateDistrictsService stateDistrictsService;
+	
 
 	@PostMapping("/AddToFevByuserIdBikeId")
 	public ResponseEntity<ApiResponse<String>> addFavoriteBike(@RequestParam Long userId, @RequestParam Long bikeId) {
@@ -88,19 +97,32 @@ public class FevBikeController {
 	}
 
 
-	@GetMapping("/getBikeDataBybikeId")
-	public ResponseEntity<Map<String, Object>> getBikeById(@RequestParam Long bikeId) {
-	    // Call service method to retrieve bike by ID
-	    AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
+	 @GetMapping("/getBikeDataBybikeId")
+	    public ResponseEntity<Map<String, Object>> getBikeById(@RequestParam Long bikeId) {
+	        // Call service method to retrieve bike by ID
+	        AddBikeDTO bikeDTO = fevBikeService.getBikesById(bikeId);
 
-	    if (bikeDTO != null) {
-	        Map<String, Object> response = new HashMap<>();
-	        response.put("bikeData", bikeDTO);
-	        return ResponseEntity.ok().body(response);
-	    } else {
-	        return ResponseEntity.notFound().build();
+	        if (bikeDTO != null) {
+	            // Fetch stateId based on stateName from AddBikeDTO
+	            Integer stateId = stateDistrictsService.getStateIdByStateName(bikeDTO.getState());
+
+	            // Set the stateId in the DTO if found
+	            if (stateId != null) {
+	                bikeDTO.setStateId(stateId);
+	            }
+
+	            // Prepare the response
+	            Map<String, Object> response = new HashMap<>();
+	            response.put("bikeData", bikeDTO);
+	            return ResponseEntity.ok().body(response);
+	        } else {
+	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+	                                 .body(Map.of("message", "Bike not found"));
+	        }
 	    }
-	}
+
+
+
 
 	@GetMapping("/universalSearchOfBikes")
 	public ResponseEntity<Map<String, Object>> searchBikes(@RequestParam(required = false) String search,

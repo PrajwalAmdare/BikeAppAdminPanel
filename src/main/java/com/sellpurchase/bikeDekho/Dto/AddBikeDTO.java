@@ -22,13 +22,15 @@ public class AddBikeDTO {
     private String noOfOwner;
     private String rto;
     private String state;
+    private int stateId;
     private String district;
     private String statusOfBike;
     private String soldPlatform;
     private String finalAmount;
     private Long buyerId;
     private Long userId;
-    
+    private String isInVidharbha;
+    private String vidharbhaFlag;
     private boolean likedByUser;
 
     public AddBikeDTO(AddBike bike, boolean likedByUser) {
@@ -58,6 +60,9 @@ public class AddBikeDTO {
         this.finalAmount = bike.getFinalAmount();
         this.likedByUser = likedByUser;
         this.buyerId = bike.getBuyerId();
+        this.isInVidharbha = bike.getIsInVidharbha();
+        this.vidharbhaFlag = bike.getVidharbhaFlag();
+        
     }
 
 	public Long getUserId() {
@@ -268,6 +273,30 @@ public class AddBikeDTO {
 		this.buyerId = buyerId;
 	}
 
+	public String getIsInVidharbha() {
+		return isInVidharbha;
+	}
 
+	public void setIsInVidharbha(String isInVidharbha) {
+		this.isInVidharbha = isInVidharbha;
+	}
+
+	public String getVidharbhaFlag() {
+		return vidharbhaFlag;
+	}
+
+	public void setVidharbhaFlag(String vidharbhaFlag) {
+		this.vidharbhaFlag = vidharbhaFlag;
+	}
+
+	public int getStateId() {
+		return stateId;
+	}
+
+	public void setStateId(int stateId) {
+		this.stateId = stateId;
+	}
+
+	
   
 }
