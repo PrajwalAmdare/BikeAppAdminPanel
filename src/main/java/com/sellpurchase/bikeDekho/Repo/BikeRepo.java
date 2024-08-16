@@ -32,4 +32,9 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 	 @Query("SELECT b FROM AddBike b WHERE b.statusOfBike = :status")
 	    List<AddBike> findByStatusOfBike(@Param("status") String status);
 	/* Addbike findByemail(String email); */
+	 
+	 List<AddBike> findByStatusOfBikeAndIsInVidharbha(String statusOfBike, String isInVidharbha);
+
+	List<AddBike> findByUserIdAndStatusOfBikeAndVidharbhaFlag(Long userId, String statusOfBike, String vidharbhaFlag);
+
 }

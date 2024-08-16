@@ -13,6 +13,8 @@ import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 import com.sellpurchase.bikeDekho.Repo.StateDistrcitsRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
+
+import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
 import com.sellpurchase.bikeDekho.Service.StateDistrictsService;
 
@@ -88,13 +90,28 @@ public class FevBikeController {
 	@GetMapping("/getAllAddedBikeByUserId")
 	public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
 		 String statusOfBike = "Available";
-	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId,statusOfBike);
+		 String vidharbhaFlag = "NO";
+	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId,statusOfBike,vidharbhaFlag);
 	    
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("bikesData", bikes);
 	    
 	    return ResponseEntity.ok().body(response);
 	}
+
+	@GetMapping("/getAllAvailableBikesInVidharbhaAdmin")
+	public ResponseEntity<Map<String, Object>> getAllAvailableBikesInVidharbha() {
+	    String statusOfBike = "Available";
+	    String isInVidharbha = "Yes"; // Using "Yes" as the value for isInVidharbha
+	    List<AddBike> bikes = fevBikeService.getAllAvailableBikesInVidharbha(statusOfBike, isInVidharbha);
+	    
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("bikesData", bikes);
+	    
+	    return ResponseEntity.ok().body(response);
+	}
+
+
 
 
 	 @GetMapping("/getBikeDataBybikeId")
