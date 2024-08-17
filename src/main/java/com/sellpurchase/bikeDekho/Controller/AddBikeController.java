@@ -3,7 +3,6 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +23,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Dto.BikeResponseDTO;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 import com.sellpurchase.bikeDekho.Entities.States;
@@ -59,6 +57,7 @@ public class AddBikeController {
 	@Autowired
 	FevBikeService fevBikeService;
 
+	
 	@PostMapping("/saveORupdateBike")
 	public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike,
 	                                                                   @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
@@ -77,121 +76,63 @@ public class AddBikeController {
 	    }
 	    bike.setUser(user);
 
-	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
-
-	    AddBike existingBike = null;
-	    if (isUpdate) {
-	        // Fetch the existing bike details
-	        existingBike = bikeSellerService.findBikeById(bike.getId());
-	        if (existingBike == null) {
-	            response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Bike not found", null);
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	    // Check if it's an update
+	    if (bike.getId() != null) {
+	        // Fetch the existing bike from the database
+	        AddBike existingBike = bikeSellerService.findBikeById(bike.getId());
+	        if (existingBike != null) {
+	            // Preserve existing images if no new image is provided
+	            if (bike1image == null || bike1image.isEmpty()) {
+	                bike.setBike1imageName(existingBike.getBike1imageName());
+	            }
+	            if (bike2image == null || bike2image.isEmpty()) {
+	                bike.setBike2imageName(existingBike.getBike2imageName());
+	            }
+	            if (bike3image == null || bike3image.isEmpty()) {
+	                bike.setBike3imageName(existingBike.getBike3imageName());
+	            }
+	            if (bike4image == null || bike4image.isEmpty()) {
+	                bike.setBike4imageName(existingBike.getBike4imageName());
+	            }
 	        }
-	        // Merge existing details with new details
-	        bike = updateBikeDetails(existingBike, bike);
 	    }
 
-	    // Set bike images, keeping old data if new images are not provided
-	    bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
+	    // Set new bike images if provided
+	    setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
 
 	    // Save or update the bike
-	    bike.setStatusOfBike("Available");
-	    bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
-
+	    String statusOfBike = "Available";
+	    bike.setStatusOfBike(statusOfBike);
+	    String isInVidharbha = bike.getIsInVidharbha();
+	    if ("Yes".equals(isInVidharbha)) {
+	        bike.setVidharbhaFlag("Yes");
+	    } else {
+	        bike.setVidharbhaFlag("No");
+	    }
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
-	    // Remove sensitive information from response
-	    savedBike.getUser().setPassword(null);
-	    savedBike.getUser().setOtp(null);
+	    // Include userId in response data
+	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
+	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
 
-	    response = new ApiResponse<>(HttpStatus.OK, isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
+	    response = new ApiResponse<>(HttpStatus.OK, bike.getId() != null ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
 	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
-	private AddBike updateBikeDetails(AddBike existingBike, AddBike newBike) {
-	    if (newBike.getBrand() != null && !newBike.getBrand().isEmpty()) {
-	        existingBike.setBrand(newBike.getBrand());
-	    }
-	    if (newBike.getYear() != null && !newBike.getYear().isEmpty()) {
-	        existingBike.setYear(newBike.getYear());
-	    }
-	    if (newBike.getModels() != null && !newBike.getModels().isEmpty()) {
-	        existingBike.setModels(newBike.getModels());
-	    }
-	    if (newBike.getVeriant() != null && !newBike.getVeriant().isEmpty()) {
-	        existingBike.setVeriant(newBike.getVeriant());
-	    }
-	    if (newBike.getDrivenKms() != null && !newBike.getDrivenKms().isEmpty()) {
-	        existingBike.setDrivenKms(newBike.getDrivenKms());
-	    }
-	    if (newBike.getLocation() != null && !newBike.getLocation().isEmpty()) {
-	        existingBike.setLocation(newBike.getLocation());
-	    }
-	    if (newBike.getVehicalNo() != null && !newBike.getVehicalNo().isEmpty()) {
-	        existingBike.setVehicalNo(newBike.getVehicalNo());
-	    }
-	    if (newBike.getPrice() != null && !newBike.getPrice().isEmpty()) {
-	        existingBike.setPrice(newBike.getPrice());
-	    }
-	    if (newBike.getColour() != null && !newBike.getColour().isEmpty()) {
-	        existingBike.setColour(newBike.getColour());
-	    }
-	    if (newBike.getInsurance() != null && !newBike.getInsurance().isEmpty()) {
-	        existingBike.setInsurance(newBike.getInsurance());
-	    }
-	    if (newBike.getFuel() != null && !newBike.getFuel().isEmpty()) {
-	        existingBike.setFuel(newBike.getFuel());
-	    }
-	    if (newBike.getNoOfOwner() != null && !newBike.getNoOfOwner().isEmpty()) {
-	        existingBike.setNoOfOwner(newBike.getNoOfOwner());
-	    }
-	    if (newBike.getRto() != null && !newBike.getRto().isEmpty()) {
-	        existingBike.setRto(newBike.getRto());
-	    }
-	    if (newBike.getState() != null && !newBike.getState().isEmpty()) {
-	        existingBike.setState(newBike.getState());
-	    }
-	    if (newBike.getDistrict() != null && !newBike.getDistrict().isEmpty()) {
-	        existingBike.setDistrict(newBike.getDistrict());
-	    }
-	    if (newBike.getStatusOfBike() != null && !newBike.getStatusOfBike().isEmpty()) {
-	        existingBike.setStatusOfBike(newBike.getStatusOfBike());
-	    }
-	    if (newBike.getSoldPlatform() != null && !newBike.getSoldPlatform().isEmpty()) {
-	        existingBike.setSoldPlatform(newBike.getSoldPlatform());
-	    }
-	    if (newBike.getFinalAmount() != null && !newBike.getFinalAmount().isEmpty()) {
-	        existingBike.setFinalAmount(newBike.getFinalAmount());
-	    }
-	    if (newBike.getBuyerId() != null) {
-	        existingBike.setBuyerId(newBike.getBuyerId());
-	    }
-	    if (newBike.getIsInVidharbha() != null && !newBike.getIsInVidharbha().isEmpty()) {
-	        existingBike.setIsInVidharbha(newBike.getIsInVidharbha());
-	    }
-	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
-	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());
-	    }
-	    // You can add more fields here as needed
-
-	    return existingBike;
-	}
-
-	private AddBike setBikeImage(AddBike existingBike, MultipartFile bike1image, MultipartFile bike2image,
-	                             MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	private void setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
+	                          MultipartFile bike3image, MultipartFile bike4image) throws IOException {
 	    if (bike1image != null && !bike1image.isEmpty()) {
-	        existingBike.setBike1imageName(saveFile(bike1image));
+	        bike.setBike1imageName(saveFile(bike1image));
 	    }
 	    if (bike2image != null && !bike2image.isEmpty()) {
-	        existingBike.setBike2imageName(saveFile(bike2image));
+	        bike.setBike2imageName(saveFile(bike2image));
 	    }
 	    if (bike3image != null && !bike3image.isEmpty()) {
-	        existingBike.setBike3imageName(saveFile(bike3image));
+	        bike.setBike3imageName(saveFile(bike3image));
 	    }
 	    if (bike4image != null && !bike4image.isEmpty()) {
-	        existingBike.setBike4imageName(saveFile(bike4image));
+	        bike.setBike4imageName(saveFile(bike4image));
 	    }
-	    return existingBike;
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
@@ -207,55 +148,16 @@ public class AddBikeController {
 	    }
 	}
 
+
 	// GET ALL seller DATA
 
 	@GetMapping("/getAllBikesData")
 	@ResponseBody
-	public List<BikeResponseDTO> getAllBikesData() {
-	    List<AddBike> bikes = bikeSellerService.getAllBickSellerData();
-	    List<BikeResponseDTO> response = new ArrayList<>();
+	public List<AddBike> getAllBikesData(AddBike bike) {
+		List<AddBike> data = bikeSellerService.getAllBickSellerData();
 
-	    for (AddBike bike : bikes) {
-	        BikeResponseDTO dto = new BikeResponseDTO();
-	        dto.setId(bike.getId());
-	        dto.setBrand(bike.getBrand());
-	        dto.setYear(bike.getYear());
-	        dto.setModels(bike.getModels());
-	        dto.setVeriant(bike.getVeriant());
-	        dto.setDrivenKms(bike.getDrivenKms());
-	        dto.setLocation(bike.getLocation());
-	        dto.setVehicalNo(bike.getVehicalNo());
-	        dto.setPrice(bike.getPrice());
-	        dto.setColour(bike.getColour());
-	        dto.setInsurance(bike.getInsurance());
-	        dto.setBike1imageName(bike.getBike1imageName());
-	        dto.setBike2imageName(bike.getBike2imageName());
-	        dto.setBike3imageName(bike.getBike3imageName());
-	        dto.setBike4imageName(bike.getBike4imageName());
-	        dto.setFuel(bike.getFuel());
-	        dto.setNoOfOwner(bike.getNoOfOwner());
-	        dto.setRto(bike.getRto());
-	        dto.setState(bike.getState());
-	        dto.setDistrict(bike.getDistrict());
-	        dto.setStatusOfBike(bike.getStatusOfBike());
-	        dto.setSoldPlatform(bike.getSoldPlatform());
-	        dto.setFinalAmount(bike.getFinalAmount());
-	        dto.setBuyerId(bike.getBuyerId());
-	        dto.setIsInVidharbha(bike.getIsInVidharbha());
-	        dto.setVidharbhaFlag(bike.getVidharbhaFlag());
-	        
-	        // Setting the full name from the associated user
-	        if (bike.getUser() != null) {
-	            dto.setUserFullName(bike.getUser().getFullName());
-	            dto.setUserPhoneNo(bike.getUser().getMobileNo());
-	        }
-
-	        response.add(dto);
-	    }
-
-	    return response;
+		return data;
 	}
-
 	
 
 	// delete seller By ID
