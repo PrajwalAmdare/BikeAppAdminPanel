@@ -3,7 +3,6 @@ package com.sellpurchase.bikeDekho.Controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +23,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Dto.BikeResponseDTO;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 import com.sellpurchase.bikeDekho.Entities.States;
@@ -59,6 +57,7 @@ public class AddBikeController {
 	@Autowired
 	FevBikeService fevBikeService;
 
+	
 	@PostMapping("/saveORupdateBike")
 	public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike,
 	                                                                   @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
@@ -76,6 +75,7 @@ public class AddBikeController {
 	        return ResponseEntity.badRequest().body(response);
 	    }
 	    bike.setUser(user);
+
 
 	    // Check if this is an update or a new bike
 	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
@@ -104,11 +104,12 @@ public class AddBikeController {
 	    }
 
 	    // Save or update the bike
+
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
-	    // Remove sensitive information from response
-	    savedBike.getUser().setPassword(null);
-	    savedBike.getUser().setOtp(null);
+	    // Include userId in response data
+	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
+	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
 
 	    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
 	    response = new ApiResponse<>(HttpStatus.OK, message, savedBike);
@@ -186,6 +187,7 @@ public class AddBikeController {
 	private AddBike setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
 	                             MultipartFile bike3image, MultipartFile bike4image) throws IOException {
 	    // If an image is provided, update it; otherwise, retain the existing image
+
 	    if (bike1image != null && !bike1image.isEmpty()) {
 	        bike.setBike1imageName(saveFile(bike1image));
 	    }
@@ -198,7 +200,10 @@ public class AddBikeController {
 	    if (bike4image != null && !bike4image.isEmpty()) {
 	        bike.setBike4imageName(saveFile(bike4image));
 	    }
+
 	    return bike;
+
+
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
@@ -216,55 +221,17 @@ public class AddBikeController {
 
 
 
+
+
 	// GET ALL seller DATA
 
 	@GetMapping("/getAllBikesData")
 	@ResponseBody
-	public List<BikeResponseDTO> getAllBikesData() {
-	    List<AddBike> bikes = bikeSellerService.getAllBickSellerData();
-	    List<BikeResponseDTO> response = new ArrayList<>();
+	public List<AddBike> getAllBikesData(AddBike bike) {
+		List<AddBike> data = bikeSellerService.getAllBickSellerData();
 
-	    for (AddBike bike : bikes) {
-	        BikeResponseDTO dto = new BikeResponseDTO();
-	        dto.setId(bike.getId());
-	        dto.setBrand(bike.getBrand());
-	        dto.setYear(bike.getYear());
-	        dto.setModels(bike.getModels());
-	        dto.setVeriant(bike.getVeriant());
-	        dto.setDrivenKms(bike.getDrivenKms());
-	        dto.setLocation(bike.getLocation());
-	        dto.setVehicalNo(bike.getVehicalNo());
-	        dto.setPrice(bike.getPrice());
-	        dto.setColour(bike.getColour());
-	        dto.setInsurance(bike.getInsurance());
-	        dto.setBike1imageName(bike.getBike1imageName());
-	        dto.setBike2imageName(bike.getBike2imageName());
-	        dto.setBike3imageName(bike.getBike3imageName());
-	        dto.setBike4imageName(bike.getBike4imageName());
-	        dto.setFuel(bike.getFuel());
-	        dto.setNoOfOwner(bike.getNoOfOwner());
-	        dto.setRto(bike.getRto());
-	        dto.setState(bike.getState());
-	        dto.setDistrict(bike.getDistrict());
-	        dto.setStatusOfBike(bike.getStatusOfBike());
-	        dto.setSoldPlatform(bike.getSoldPlatform());
-	        dto.setFinalAmount(bike.getFinalAmount());
-	        dto.setBuyerId(bike.getBuyerId());
-	        dto.setIsInVidharbha(bike.getIsInVidharbha());
-	        dto.setVidharbhaFlag(bike.getVidharbhaFlag());
-	        
-	        // Setting the full name from the associated user
-	        if (bike.getUser() != null) {
-	            dto.setUserFullName(bike.getUser().getFullName());
-	            dto.setUserPhoneNo(bike.getUser().getMobileNo());
-	        }
-
-	        response.add(dto);
-	    }
-
-	    return response;
+		return data;
 	}
-
 	
 
 	// delete seller By ID
