@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.FevBikeDTO;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 import com.sellpurchase.bikeDekho.Repo.StateDistrcitsRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
@@ -49,15 +50,21 @@ public class FevBikeController {
 		}
 	}
 
-	@GetMapping("/getFavoriteBikesByUserId") // API for home page of APK
+	@GetMapping("/getFavoriteBikesByUserId")
 	public ResponseEntity<Map<String, Object>> getFavoriteBikesByUserId(@RequestParam Long userId) {
-		List<AddBikeDTO> favoriteBikes = fevBikeService.getFavoriteBikesByBuyerId(userId);
-
-		Map<String, Object> response = new HashMap<>();
-		response.put("bikesData", favoriteBikes);
-
-		return ResponseEntity.ok().body(response);
+	    Map<String, Object> response = new HashMap<>();
+	    try {
+	        List<FevBikeDTO> favoriteBikes = fevBikeService.getFavoriteBikesByBuyerId(userId);
+	        response.put("bikesData", favoriteBikes);
+	        return ResponseEntity.ok().body(response);
+	    } catch (Exception e) {
+	        // Log the exception (consider using a logging framework)
+	        e.printStackTrace();
+	        response.put("error", "An error occurred while fetching favorite bikes");
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+	    }
 	}
+
 
 	@GetMapping("/getOnlyLikedBikesByUserId")
 	public ResponseEntity<Map<String, Object>> getOnlyLikedBikesByUserId(@RequestParam Long userId) {

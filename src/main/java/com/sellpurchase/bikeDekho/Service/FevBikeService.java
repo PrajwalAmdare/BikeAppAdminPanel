@@ -12,13 +12,15 @@ import org.springframework.stereotype.Service;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.FevBikeDTO;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.BikeRepo;
 import com.sellpurchase.bikeDekho.Repo.FevBikeRepo;
 import com.sellpurchase.bikeDekho.Repo.UserRepo;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 @Service
 public class FevBikeService {
 
@@ -41,6 +43,7 @@ public class FevBikeService {
 	@Autowired
 	FevBikeService fevBikeService;
 
+	 private static final Logger logger = LoggerFactory.getLogger(FevBikeService.class);
 
 	public void addFavoriteBike(Long userId, Long bikeId) throws Exception {
         UserRegistration user = userRepo.findById(userId).orElse(null);
@@ -63,16 +66,15 @@ public class FevBikeService {
         }
 	}
 
-	public List<AddBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
+	public List<FevBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
 	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBike("Available"); // Retrieve only available bikes
-
-	    List<AddBikeDTO> favoriteBikes = new ArrayList<>();
+	    List<FevBikeDTO> favoriteBikes = new ArrayList<>();
 
 	    for (AddBike bike : availableBikes) {
 	        // Check if the bike is added by the same user
 	        if (!isBikeAddedByUser(bike, userId)) {
 	            boolean isLikedByUser = isBikeLikedByUser(bike, userId);
-	            AddBikeDTO bikeDTO = new AddBikeDTO(bike, isLikedByUser); // Create DTO with like status
+	            FevBikeDTO bikeDTO = new FevBikeDTO(bike, isLikedByUser); // Create DTO with like status
 	            favoriteBikes.add(bikeDTO);
 	        }
 	    }
@@ -80,15 +82,27 @@ public class FevBikeService {
 	    return favoriteBikes;
 	}
 
+	public boolean isBikeAddedByUser(AddBike bike, Long userId) {
+	    if (bike == null) {
+	        logger.error("Bike is null");
+	        return false;
+	    }
+
+	    UserRegistration user = bike.getUser();
+	    if (user == null) {
+	        logger.error("User is null for bike: {}", bike.getId());
+	        return false;
+	    }
+
+	    return userId.equals(user.getId());
+	}
+
 	private boolean isBikeLikedByUser(AddBike bike, Long userId) {
 	    List<FavoriteBike> favoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddbikeId(userId, bike.getId());
 	    return favoriteBikes != null && !favoriteBikes.isEmpty();
 	}
 
-	private boolean isBikeAddedByUser(AddBike bike, Long userId) {
-	    // Check if the bike is added by the same user
-		return bike.getUser().getId().equals(userId);
-	}
+	
 
     public void removeFavoriteBike(Long userId, Long bikeId) throws Exception {
         List<FavoriteBike> favoriteBikes = fevBikeRepo.findByUserRegistrationIdAndAddbikeId(userId, bikeId);
