@@ -76,51 +76,118 @@ public class AddBikeController {
 	    }
 	    bike.setUser(user);
 
-	    // Check if it's an update
-	    if (bike.getId() != null) {
-	        // Fetch the existing bike from the database
-	        AddBike existingBike = bikeSellerService.findBikeById(bike.getId());
-	        if (existingBike != null) {
-	            // Preserve existing images if no new image is provided
-	            if (bike1image == null || bike1image.isEmpty()) {
-	                bike.setBike1imageName(existingBike.getBike1imageName());
-	            }
-	            if (bike2image == null || bike2image.isEmpty()) {
-	                bike.setBike2imageName(existingBike.getBike2imageName());
-	            }
-	            if (bike3image == null || bike3image.isEmpty()) {
-	                bike.setBike3imageName(existingBike.getBike3imageName());
-	            }
-	            if (bike4image == null || bike4image.isEmpty()) {
-	                bike.setBike4imageName(existingBike.getBike4imageName());
-	            }
+
+	    // Check if this is an update or a new bike
+	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
+
+	    AddBike existingBike = null;
+	    if (isUpdate) {
+	        // Fetch the existing bike details
+	        existingBike = bikeSellerService.findBikeById(bike.getId());
+	        if (existingBike == null) {
+	            response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Bike not found", null);
+	            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	        }
+	        // Merge existing details with new details
+	        bike = updateBikeDetails(existingBike, bike);
+	    } else {
+	        // Set default values for new bike
+	        bike.setStatusOfBike("Available");
+	        bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
 	    }
 
-	    // Set new bike images if provided
-	    setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
+	    // Set bike images, keeping old data if new images are not provided
+	    if (isUpdate) {
+	        bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
+	    } else {
+	        bike = setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
+	    }
 
 	    // Save or update the bike
-	    String statusOfBike = "Available";
-	    bike.setStatusOfBike(statusOfBike);
-	    String isInVidharbha = bike.getIsInVidharbha();
-	    if ("Yes".equals(isInVidharbha)) {
-	        bike.setVidharbhaFlag("Yes");
-	    } else {
-	        bike.setVidharbhaFlag("No");
-	    }
+
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
 	    // Include userId in response data
 	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
 	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
 
-	    response = new ApiResponse<>(HttpStatus.OK, bike.getId() != null ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
+	    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
+	    response = new ApiResponse<>(HttpStatus.OK, message, savedBike);
 	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
-	private void setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
-	                          MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	private AddBike updateBikeDetails(AddBike existingBike, AddBike newBike) {
+	    if (newBike.getBrand() != null && !newBike.getBrand().isEmpty()) {
+	        existingBike.setBrand(newBike.getBrand());
+	    }
+	    if (newBike.getYear() != null && !newBike.getYear().isEmpty()) {
+	        existingBike.setYear(newBike.getYear());
+	    }
+	    if (newBike.getModels() != null && !newBike.getModels().isEmpty()) {
+	        existingBike.setModels(newBike.getModels());
+	    }
+	    if (newBike.getVeriant() != null && !newBike.getVeriant().isEmpty()) {
+	        existingBike.setVeriant(newBike.getVeriant());
+	    }
+	    if (newBike.getDrivenKms() != null && !newBike.getDrivenKms().isEmpty()) {
+	        existingBike.setDrivenKms(newBike.getDrivenKms());
+	    }
+	    if (newBike.getLocation() != null && !newBike.getLocation().isEmpty()) {
+	        existingBike.setLocation(newBike.getLocation());
+	    }
+	    if (newBike.getVehicalNo() != null && !newBike.getVehicalNo().isEmpty()) {
+	        existingBike.setVehicalNo(newBike.getVehicalNo());
+	    }
+	    if (newBike.getPrice() != null && !newBike.getPrice().isEmpty()) {
+	        existingBike.setPrice(newBike.getPrice());
+	    }
+	    if (newBike.getColour() != null && !newBike.getColour().isEmpty()) {
+	        existingBike.setColour(newBike.getColour());
+	    }
+	    if (newBike.getInsurance() != null && !newBike.getInsurance().isEmpty()) {
+	        existingBike.setInsurance(newBike.getInsurance());
+	    }
+	    if (newBike.getFuel() != null && !newBike.getFuel().isEmpty()) {
+	        existingBike.setFuel(newBike.getFuel());
+	    }
+	    if (newBike.getNoOfOwner() != null && !newBike.getNoOfOwner().isEmpty()) {
+	        existingBike.setNoOfOwner(newBike.getNoOfOwner());
+	    }
+	    if (newBike.getRto() != null && !newBike.getRto().isEmpty()) {
+	        existingBike.setRto(newBike.getRto());
+	    }
+	    if (newBike.getState() != null && !newBike.getState().isEmpty()) {
+	        existingBike.setState(newBike.getState());
+	    }
+	    if (newBike.getDistrict() != null && !newBike.getDistrict().isEmpty()) {
+	        existingBike.setDistrict(newBike.getDistrict());
+	    }
+	    if (newBike.getStatusOfBike() != null && !newBike.getStatusOfBike().isEmpty()) {
+	        existingBike.setStatusOfBike(newBike.getStatusOfBike());
+	    }
+	    if (newBike.getSoldPlatform() != null && !newBike.getSoldPlatform().isEmpty()) {
+	        existingBike.setSoldPlatform(newBike.getSoldPlatform());
+	    }
+	    if (newBike.getFinalAmount() != null && !newBike.getFinalAmount().isEmpty()) {
+	        existingBike.setFinalAmount(newBike.getFinalAmount());
+	    }
+	    if (newBike.getBuyerId() != null) {
+	        existingBike.setBuyerId(newBike.getBuyerId());
+	    }
+	    if (newBike.getIsInVidharbha() != null && !newBike.getIsInVidharbha().isEmpty()) {
+	        existingBike.setIsInVidharbha(newBike.getIsInVidharbha());
+	    }
+	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
+	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());
+	    }
+	    // Add more fields if needed
+	    return existingBike;
+	}
+
+	private AddBike setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
+	                             MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	    // If an image is provided, update it; otherwise, retain the existing image
+
 	    if (bike1image != null && !bike1image.isEmpty()) {
 	        bike.setBike1imageName(saveFile(bike1image));
 	    }
@@ -133,6 +200,10 @@ public class AddBikeController {
 	    if (bike4image != null && !bike4image.isEmpty()) {
 	        bike.setBike4imageName(saveFile(bike4image));
 	    }
+
+	    return bike;
+
+
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
@@ -147,6 +218,9 @@ public class AddBikeController {
 	        throw e;
 	    }
 	}
+
+
+
 
 
 	// GET ALL seller DATA
