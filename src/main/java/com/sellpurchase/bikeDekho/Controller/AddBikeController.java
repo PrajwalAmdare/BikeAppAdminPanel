@@ -77,6 +77,7 @@ public class AddBikeController {
 	    }
 	    bike.setUser(user);
 
+	    // Check if this is an update or a new bike
 	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
 
 	    AddBike existingBike = null;
@@ -89,22 +90,28 @@ public class AddBikeController {
 	        }
 	        // Merge existing details with new details
 	        bike = updateBikeDetails(existingBike, bike);
+	    } else {
+	        // Set default values for new bike
+	        bike.setStatusOfBike("Available");
+	        bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
 	    }
 
 	    // Set bike images, keeping old data if new images are not provided
-	    bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
+	    if (isUpdate) {
+	        bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
+	    } else {
+	        bike = setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
+	    }
 
 	    // Save or update the bike
-	    bike.setStatusOfBike("Available");
-	    bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
-
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
 	    // Remove sensitive information from response
 	    savedBike.getUser().setPassword(null);
 	    savedBike.getUser().setOtp(null);
 
-	    response = new ApiResponse<>(HttpStatus.OK, isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully", savedBike);
+	    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
+	    response = new ApiResponse<>(HttpStatus.OK, message, savedBike);
 	    return ResponseEntity.status(response.getStatus()).body(response);
 	}
 
@@ -172,26 +179,26 @@ public class AddBikeController {
 	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
 	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());
 	    }
-	    // You can add more fields here as needed
-
+	    // Add more fields if needed
 	    return existingBike;
 	}
 
-	private AddBike setBikeImage(AddBike existingBike, MultipartFile bike1image, MultipartFile bike2image,
+	private AddBike setBikeImage(AddBike bike, MultipartFile bike1image, MultipartFile bike2image,
 	                             MultipartFile bike3image, MultipartFile bike4image) throws IOException {
+	    // If an image is provided, update it; otherwise, retain the existing image
 	    if (bike1image != null && !bike1image.isEmpty()) {
-	        existingBike.setBike1imageName(saveFile(bike1image));
+	        bike.setBike1imageName(saveFile(bike1image));
 	    }
 	    if (bike2image != null && !bike2image.isEmpty()) {
-	        existingBike.setBike2imageName(saveFile(bike2image));
+	        bike.setBike2imageName(saveFile(bike2image));
 	    }
 	    if (bike3image != null && !bike3image.isEmpty()) {
-	        existingBike.setBike3imageName(saveFile(bike3image));
+	        bike.setBike3imageName(saveFile(bike3image));
 	    }
 	    if (bike4image != null && !bike4image.isEmpty()) {
-	        existingBike.setBike4imageName(saveFile(bike4image));
+	        bike.setBike4imageName(saveFile(bike4image));
 	    }
-	    return existingBike;
+	    return bike;
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
@@ -206,6 +213,8 @@ public class AddBikeController {
 	        throw e;
 	    }
 	}
+
+
 
 	// GET ALL seller DATA
 
