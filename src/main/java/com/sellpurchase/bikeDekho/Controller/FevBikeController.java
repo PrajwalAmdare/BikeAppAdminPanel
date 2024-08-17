@@ -96,13 +96,30 @@ public class FevBikeController {
 
 	@GetMapping("/getAllAddedBikeByUserId")
 	public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
-		 String statusOfBike = "Available";
-		 String vidharbhaFlag = "NO";
-	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId,statusOfBike,vidharbhaFlag);
+	    String statusOfBike = "Available";
+	    String vidharbhaFlag = "NO";
 	    
+	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId, statusOfBike, vidharbhaFlag);
+
+	    if (bikes != null && !bikes.isEmpty()) {
+	        // Iterate through each bike in the list
+	        for (AddBikeDTO bike : bikes) {
+	            // Fetch stateId based on stateName from AddBikeDTO
+	            Integer stateId = stateDistrictsService.getStateIdByStateName(bike.getState());
+
+	            // Set the stateId in the DTO if found
+	            if (stateId != null) {
+	                bike.setStateId(stateId);
+	            } else {
+	                // Optionally, handle cases where stateId is not found
+	                bike.setStateId(-1); // Setting -1 if stateId not found (adjust as needed)
+	            }
+	        }
+	    }
+
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("bikesData", bikes);
-	    
+
 	    return ResponseEntity.ok().body(response);
 	}
 
