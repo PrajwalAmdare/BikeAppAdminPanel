@@ -97,9 +97,8 @@ public class FevBikeController {
 	@GetMapping("/getAllAddedBikeByUserId")
 	public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
 	    String statusOfBike = "Available";
-	    String vidharbhaFlag = "NO";
 	    
-	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId, statusOfBike, vidharbhaFlag);
+	    List<AddBikeDTO> bikes = fevBikeService.getBikesByUser(userId, statusOfBike);
 
 	    if (bikes != null && !bikes.isEmpty()) {
 	        // Iterate through each bike in the list

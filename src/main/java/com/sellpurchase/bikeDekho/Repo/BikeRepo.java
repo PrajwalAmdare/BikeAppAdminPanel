@@ -21,20 +21,23 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 	int deleteByid(Long id);
 
 	List<AddBike> findByid(Long id);
-	
-	@Query(value = "select count(id) from bike_seller" ,nativeQuery = true)
+
+	@Query(value = "select count(id) from bike_seller", nativeQuery = true)
 	int countById();
 
 	List<AddBike> findByUserId(Long userId);
 
-
 	List<AddBike> findByUserIdAndStatusOfBike(Long userId, String statusOfBike);
-	 @Query("SELECT b FROM AddBike b WHERE b.statusOfBike = :status")
-	    List<AddBike> findByStatusOfBike(@Param("status") String status);
+
+	@Query("SELECT b FROM AddBike b WHERE b.statusOfBike = :status")
+	List<AddBike> findByStatusOfBike(@Param("status") String status);
 	/* Addbike findByemail(String email); */
-	 
-	 List<AddBike> findByStatusOfBikeAndIsInVidharbha(String statusOfBike, String isInVidharbha);
+
+	List<AddBike> findByStatusOfBikeAndIsInVidharbha(String statusOfBike, String isInVidharbha);
 
 	List<AddBike> findByUserIdAndStatusOfBikeAndVidharbhaFlag(Long userId, String statusOfBike, String vidharbhaFlag);
+
+	@Query("SELECT b FROM AddBike b WHERE b.statusOfBike = :status AND b.vidharbhaFlag = :flag")
+	List<AddBike> findByStatusOfBikeAndVidharbhaFlag(@Param("status") String status, @Param("flag") String flag);
 
 }

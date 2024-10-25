@@ -67,7 +67,7 @@ public class FevBikeService {
 	}
 
 	public List<FevBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
-	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBike("Available"); // Retrieve only available bikes
+	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBikeAndVidharbhaFlag("Available", "No"); // Retrieve bikes with status 'Available' and vidharbha_flag 'No'
 	    List<FevBikeDTO> favoriteBikes = new ArrayList<>();
 
 	    for (AddBike bike : availableBikes) {
@@ -81,6 +81,7 @@ public class FevBikeService {
 
 	    return favoriteBikes;
 	}
+
 
 	public boolean isBikeAddedByUser(AddBike bike, Long userId) {
 	    if (bike == null) {
@@ -114,8 +115,8 @@ public class FevBikeService {
         }
     }
 
-    public List<AddBikeDTO> getBikesByUser(Long userId, String statusOfBike, String vidharbhaFlag) {
-        List<AddBike> userBikes = bikeRepo.findByUserIdAndStatusOfBikeAndVidharbhaFlag(userId,statusOfBike,vidharbhaFlag);
+    public List<AddBikeDTO> getBikesByUser(Long userId, String statusOfBike) {
+        List<AddBike> userBikes = bikeRepo.findByUserIdAndStatusOfBike(userId,statusOfBike);
 
         return userBikes.stream()
                 .map(bike -> new AddBikeDTO(bike, isBikeLikedByUser(bike, userId)))
