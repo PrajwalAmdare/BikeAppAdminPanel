@@ -76,7 +76,6 @@ public class AddBikeController {
 	    }
 	    bike.setUser(user);
 
-
 	    // Check if this is an update or a new bike
 	    boolean isUpdate = bike.getId() != null && bikeSellerService.existsBikeById(bike.getId());
 
@@ -90,11 +89,11 @@ public class AddBikeController {
 	        }
 	        // Merge existing details with new details
 	        bike = updateBikeDetails(existingBike, bike);
-	    } else {
-	        // Set default values for new bike
-	        bike.setStatusOfBike("Available");
-	        bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
 	    }
+
+	    // Set default or updated values for both new and updated bikes
+	    bike.setStatusOfBike("Available");
+	    bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
 
 	    // Set bike images, keeping old data if new images are not provided
 	    if (isUpdate) {
@@ -104,12 +103,9 @@ public class AddBikeController {
 	    }
 
 	    // Save or update the bike
-
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
 
-	    // Include userId in response data
-	    savedBike.getUser().setPassword(null); // Assuming you don't want to expose password in response
-	    savedBike.getUser().setOtp(null); // Assuming you don't want to expose OTP in response
+	    
 
 	    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
 	    response = new ApiResponse<>(HttpStatus.OK, message, savedBike);
@@ -202,8 +198,6 @@ public class AddBikeController {
 	    }
 
 	    return bike;
-
-
 	}
 
 	private String saveFile(MultipartFile image) throws IOException {
@@ -218,6 +212,7 @@ public class AddBikeController {
 	        throw e;
 	    }
 	}
+
 
 
 

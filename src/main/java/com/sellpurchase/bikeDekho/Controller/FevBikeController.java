@@ -177,22 +177,30 @@ public class FevBikeController {
 	}
 
 	@GetMapping("/filterBikes")
-	public ResponseEntity<Map<String, Object>> filterBikes(@RequestParam Long userId,
-	                                                      @RequestParam(required = false) String brand, 
-	                                                      @RequestParam(required = false) String year,
-	                                                      @RequestParam(required = false) String price, 
-	                                                      @RequestParam(required = false) String fuel,
-	                                                      @RequestParam(required = false) String models, 
-	                                                      @RequestParam(required = false) String veriant,
-	                                                      @RequestParam(required = false) String colour, 
-	                                                      @RequestParam(required = false) String noOfOwner,
-	                                                      @RequestParam(required = false) String drivenKms) {
+	public ResponseEntity<Map<String, Object>> filterBikes(
+	        @RequestParam Long userId,
+	        @RequestParam(required = false) String brand,
+	        @RequestParam(required = false) String fuel,
+	        @RequestParam(required = false) String models,
+	        @RequestParam(required = false) String variant,
+	        @RequestParam(required = false) String colour,
+	        @RequestParam(required = false) String noOfOwner,
+	        @RequestParam(required = false) Integer minYear,
+	        @RequestParam(required = false) Integer maxYear,
+	        @RequestParam(required = false) Double minPrice,
+	        @RequestParam(required = false) Double maxPrice,
+	        @RequestParam(required = false) Integer minDrivenKms,
+	        @RequestParam(required = false) Integer maxDrivenKms) {
 
-	    List<AddBikeDTO> result = fevBikeService.filterBikes(brand, year, price, fuel, models, veriant, colour, noOfOwner, drivenKms, userId);
-	    
+	    List<AddBikeDTO> result = fevBikeService.filterBikes(
+	            brand, fuel, models, variant, colour, noOfOwner,
+	            minYear, maxYear, minPrice, maxPrice, minDrivenKms, maxDrivenKms, userId
+	    );
+
 	    Map<String, Object> response = new HashMap<>();
 	    response.put("bikesData", result);
-	    
+
 	    return ResponseEntity.ok(response);
 	}
+
 }

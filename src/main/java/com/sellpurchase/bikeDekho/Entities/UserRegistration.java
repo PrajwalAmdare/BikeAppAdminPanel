@@ -21,15 +21,11 @@ public class UserRegistration implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String fullName;
-    private String email;
+   
     private String mobileNo;
-    private String address;
-    private String dateOfBirth;
-    private String password;
+    
 
-    private String otp;
-
+    
     @OneToMany(mappedBy = "user")
     @JsonManagedReference
     private List<AddBike> bikes = new ArrayList<>();
@@ -47,21 +43,8 @@ public class UserRegistration implements Serializable {
         this.id = id;
     }
 
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    
+    
 
     public String getMobileNo() {
         return mobileNo;
@@ -71,37 +54,7 @@ public class UserRegistration implements Serializable {
         this.mobileNo = mobileNo;
     }
 
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(String dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getOtp() {
-        return otp;
-    }
-
-    public void setOtp(String otp) {
-        this.otp = otp;
-    }
+   
 
     public List<AddBike> getBikes() {
         return bikes;

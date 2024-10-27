@@ -1,6 +1,7 @@
 package com.sellpurchase.bikeDekho.Repo;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.transaction.Transactional;
 
@@ -23,11 +24,13 @@ public interface UserRepo extends JpaRepository<UserRegistration, Long> {
 	@Query(value = "select count(id) from bike_buyer" ,nativeQuery = true)
 	int countById();
 
-	UserRegistration findByemail(String email);
+	/* UserRegistration findByemail(String email); */
 	
-	UserRegistration findBymobileNo(String mobileNo);
+	
 
 	List<UserRegistration> findByIdNot(Long userId);
+
+	Optional<UserRegistration> findByMobileNo(String phoneNumber);
 
 	
 

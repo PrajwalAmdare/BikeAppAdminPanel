@@ -123,20 +123,16 @@ public class FevBikeService {
                 .collect(Collectors.toList());
     }
     
-    public List<AddBikeDTO> filterBikes(String brand, String year, String price, String fuel, String models, String variant, String colour, String noOfOwner, String drivenKms, Long userId) {
+    public List<AddBikeDTO> filterBikes(
+            String brand, String fuel, String models, String variant, String colour, String noOfOwner,
+            Integer minYear, Integer maxYear, Double minPrice, Double maxPrice,
+            Integer minDrivenKms, Integer maxDrivenKms, Long userId) {
+
         List<AddBike> bikes = bikeRepo.findAll();
         Stream<AddBike> bikeStream = bikes.stream();
 
         if (brand != null && !brand.trim().isEmpty()) {
             bikeStream = bikeStream.filter(bike -> bike.getBrand().equalsIgnoreCase(brand.trim()));
-        }
-
-        if (year != null && !year.trim().isEmpty()) {
-            bikeStream = bikeStream.filter(bike -> bike.getYear().equalsIgnoreCase(year.trim()));
-        }
-
-        if (price != null && !price.trim().isEmpty()) {
-            bikeStream = bikeStream.filter(bike -> bike.getPrice().equalsIgnoreCase(price.trim()));
         }
 
         if (fuel != null && !fuel.trim().isEmpty()) {
@@ -159,8 +155,25 @@ public class FevBikeService {
             bikeStream = bikeStream.filter(bike -> bike.getNoOfOwner().equalsIgnoreCase(noOfOwner.trim()));
         }
 
-        if (drivenKms != null && !drivenKms.trim().isEmpty()) {
-            bikeStream = bikeStream.filter(bike -> bike.getDrivenKms().equalsIgnoreCase(drivenKms.trim()));
+        if (minYear != null || maxYear != null) {
+            bikeStream = bikeStream.filter(bike -> {
+                int year = Integer.parseInt(bike.getYear());
+                return (minYear == null || year >= minYear) && (maxYear == null || year <= maxYear);
+            });
+        }
+
+        if (minPrice != null || maxPrice != null) {
+            bikeStream = bikeStream.filter(bike -> {
+                double price = Double.parseDouble(bike.getPrice());
+                return (minPrice == null || price >= minPrice) && (maxPrice == null || price <= maxPrice);
+            });
+        }
+
+        if (minDrivenKms != null || maxDrivenKms != null) {
+            bikeStream = bikeStream.filter(bike -> {
+                int drivenKms = Integer.parseInt(bike.getDrivenKms());
+                return (minDrivenKms == null || drivenKms >= minDrivenKms) && (maxDrivenKms == null || drivenKms <= maxDrivenKms);
+            });
         }
 
         List<AddBikeDTO> filteredBikes = bikeStream.map(bike -> {
@@ -170,6 +183,7 @@ public class FevBikeService {
 
         return filteredBikes;
     }
+
     
     
     public List<AddBikeDTO> searchBikes(String search, Long userId) {
