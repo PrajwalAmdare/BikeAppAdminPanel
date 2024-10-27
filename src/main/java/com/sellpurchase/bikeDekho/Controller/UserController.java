@@ -41,35 +41,35 @@ public class UserController {
 	@Autowired
 	FevBikeService fevBikeService;
 	
-	@PostMapping("/userRegister")
-	public ResponseEntity<ApiResponse<UserRegistration>> userRegister(@RequestBody UserRegistration userRegistration) {
-	    ApiResponse<UserRegistration> response;
-	    if (userRegistration == null) {
-	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User registration failed: Invalid request body.", null);
-	        return ResponseEntity.badRequest().body(response);
-	    }
-
-	    String email = userRegistration.getEmail();
-		
-
-	    // Check if the email already exists in BikeBuyer service
-	    if (bikeBuyerService.findBuyerByEmail(email) != null) {
-	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User registration failed: Email already exists.", null);
-	        return ResponseEntity.badRequest().body(response);
-	    }
-
-	    try {
-	        // Save the UserRegistration first
-	        UserRegistration savedUser = bikeBuyerService.userRegister(userRegistration);
-
-			
-	        response = new ApiResponse<>(HttpStatus.OK, "User Registered Successfully !!!", savedUser);
-	        return ResponseEntity.ok(response);
-	    } catch (Exception e) {
-	        response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "User registration failed.", userRegistration);
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
-	    }
-	}
+	/*
+	 * @PostMapping("/userRegister") public
+	 * ResponseEntity<ApiResponse<UserRegistration>> userRegister(@RequestBody
+	 * UserRegistration userRegistration) { ApiResponse<UserRegistration> response;
+	 * if (userRegistration == null) { response = new
+	 * ApiResponse<>(HttpStatus.BAD_REQUEST,
+	 * "User registration failed: Invalid request body.", null); return
+	 * ResponseEntity.badRequest().body(response); }
+	 * 
+	 * String email = userRegistration.getEmail();
+	 * 
+	 * 
+	 * // Check if the email already exists in BikeBuyer service if
+	 * (bikeBuyerService.findBuyerByEmail(email) != null) { response = new
+	 * ApiResponse<>(HttpStatus.BAD_REQUEST,
+	 * "User registration failed: Email already exists.", null); return
+	 * ResponseEntity.badRequest().body(response); }
+	 * 
+	 * try { // Save the UserRegistration first UserRegistration savedUser =
+	 * bikeBuyerService.userRegister(userRegistration);
+	 * 
+	 * 
+	 * response = new ApiResponse<>(HttpStatus.OK,
+	 * "User Registered Successfully !!!", savedUser); return
+	 * ResponseEntity.ok(response); } catch (Exception e) { response = new
+	 * ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "User registration failed.",
+	 * userRegistration); return
+	 * ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response); } }
+	 */
 
 	
 	// for admin
@@ -88,10 +88,7 @@ public class UserController {
 	    List<UserDTO> userDTOs = data.stream()
 	        .map(user -> new UserDTO(
 	            user.getId(),
-	            user.getFullName(),
-	            user.getMobileNo(),
-	            user.getAddress(),
-	            user.getEmail()))
+	            user.getMobileNo()))
 	        .collect(Collectors.toList());
 
 	    Map<String, Object> response = new HashMap<>();
@@ -106,10 +103,9 @@ public class UserController {
 	    // Convert UserRegistration to UserDTO
 	    UserDTO userDTO = new UserDTO(
 	        data.getId(),
-	        data.getFullName(),
-	        data.getMobileNo(),
-	        data.getAddress(),
-	        data.getEmail()
+	        
+	        data.getMobileNo()
+	       
 	    );
 
 	    Map<String, Object> response = new HashMap<>();

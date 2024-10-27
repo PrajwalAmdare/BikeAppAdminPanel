@@ -2,6 +2,7 @@ package com.sellpurchase.bikeDekho.Controller;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,37 +11,85 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.OtpService;
+import com.sellpurchase.bikeDekho.Service.UserService;
 
 @RestController
 public class MobileOtpController {
 
     @Autowired
     private OtpService otpService;
+    
+    @Autowired
 
+    UserService userService;
+	/*
+	 * @PostMapping("/generateMobileOtp") public ResponseEntity<Map<String, Object>>
+	 * generateOtp(@RequestParam String phoneNumber) { String otp =
+	 * otpService.generateOtp(); otpService.sendOtp(phoneNumber, otp);
+	 * 
+	 * Map<String, Object> response = new HashMap<>(); response.put("message",
+	 * "Mobile Verification Code is sent successfully!"); response.put("status",
+	 * "success"); response.put("data", null); // No additional data to return
+	 * 
+	 * return ResponseEntity.ok(response); }
+	 */
     @PostMapping("/generateMobileOtp")
     public ResponseEntity<Map<String, Object>> generateOtp(@RequestParam String phoneNumber) {
-        String otp = otpService.generateOtp();
-        otpService.sendOtp(phoneNumber, otp);
-        
         Map<String, Object> response = new HashMap<>();
-        response.put("message", "Mobile Verification Code is sent successfully!");
-        response.put("status", "success");
-        response.put("data", null); // No additional data to return
         
+        // Check if the phone number exists in the database
+        Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber); // Adjust according to your User entity and service
+
+        if (userOptional.isPresent()) {
+            // Phone number exists, just send the OTP
+            String otp = otpService.generateOtp();
+            otpService.sendOtp(phoneNumber, otp);
+            
+            response.put("message", "OTP sent successfully to existing mobile number!");
+            response.put("status", "success");
+            response.put("data", null); // No additional data to return
+        } else {
+            // Phone number doesn't exist, save it first
+        	UserRegistration newUser = new UserRegistration();
+            newUser.setMobileNo(phoneNumber);
+            userService.save(newUser); // Adjust to your save method
+
+            // Now send the OTP
+            String otp = otpService.generateOtp();
+            otpService.sendOtp(phoneNumber, otp);
+
+            response.put("message", "Phone number saved and OTP sent successfully!");
+            response.put("status", "success");
+            response.put("data", null); // No additional data to return
+        }
+
         return ResponseEntity.ok(response);
     }
-
+    
+    
     @PostMapping("/validateMobileOtp")
     public ResponseEntity<Map<String, Object>> validateOtp(@RequestParam String phoneNumber, @RequestParam String otp) {
         boolean isValid = otpService.validateOtp(phoneNumber, otp);
         
         Map<String, Object> response = new HashMap<>();
         if (isValid) {
-            response.put("message", "Code is valid!");
-            response.put("status", "success");
-            response.put("data", null); // No additional data to return
-            return ResponseEntity.ok(response);
+            // Retrieve the user by phone number
+            Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber); // Adjust according to your User entity and service
+            
+            if (userOptional.isPresent()) {
+            	UserRegistration user = userOptional.get();
+                response.put("message", "Code is valid!");
+                response.put("status", "success");
+                response.put("data", Map.of("userId", user.getId())); // Include userId in the data field
+                return ResponseEntity.ok(response);
+            } else {
+                response.put("message", "User not found!");
+                response.put("status", "error");
+                response.put("data", null);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response); // Return 404 Not Found if user doesn't exist
+            }
         } else {
             response.put("message", "Invalid Code!");
             response.put("status", "error");
