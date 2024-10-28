@@ -58,8 +58,14 @@ public class OtpService {
         }
     }
 
-    public boolean validateOtp(String phoneNumber, String otp) { // Line 59
-        String storedOtp = otpStorage.get(phoneNumber); // Line 60
-        return otp != null && otp.equals(storedOtp); // Line 61
+    public boolean validateOtp(String phoneNumber, String otp) {
+        String storedOtp = otpStorage.get(phoneNumber);
+        logger.info("Validating OTP. Phone: {}, Provided OTP: {}, Stored OTP: {}", phoneNumber, otp, storedOtp);
+        
+        if (storedOtp == null) {
+            logger.warn("No OTP found for phone number: {}", phoneNumber);
+        }
+        return otp != null && otp.equalsIgnoreCase(storedOtp);
     }
+
 }
