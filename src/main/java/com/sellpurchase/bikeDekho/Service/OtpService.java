@@ -18,48 +18,48 @@ import org.slf4j.LoggerFactory;
 public class OtpService {
 
     @Autowired
-    private SmsApiConfig smsApiConfig;
+    private SmsApiConfig smsApiConfig; // Line 18
 
-    private final RestTemplate restTemplate = new RestTemplate();
-    private final Random random = new Random();
+    private final RestTemplate restTemplate = new RestTemplate(); // Line 20
+    private final Random random = new Random(); // Line 21
 
-    private final Map<String, String> otpStorage = new HashMap<>();
+    private final Map<String, String> otpStorage = new HashMap<>(); // Line 23
 
-    private static final Logger logger = LoggerFactory.getLogger(OtpService.class);
-    private static final String OTP_MESSAGE_TEMPLATE = "Your otp is {#var#}";
+    private static final Logger logger = LoggerFactory.getLogger(OtpService.class); // Line 25
+    private static final String OTP_MESSAGE_TEMPLATE = "Your otp is {#var#}"; // Line 26
 
-    public String generateOtp() {
-        return String.format("%04d", random.nextInt(10000));
+    public String generateOtp() { // Line 28
+        return String.format("%04d", random.nextInt(10000)); // Line 29
     }
 
-    public void sendOtp(String phoneNumber, String otp) {
+    public void sendOtp(String phoneNumber, String otp) { // Line 31
         try {
             // Construct the message
-            String message = OTP_MESSAGE_TEMPLATE.replace("{#var#}", otp);
+            String message = OTP_MESSAGE_TEMPLATE.replace("{#var#}", otp); // Line 34
 
-            // Construct the URL with the encoded message
-            String url = smsApiConfig.getApiUrl()
-                    .replace("98012XXXXX", phoneNumber)
-                    .replace("Your+otp+is+{#var#}", URLEncoder.encode(message, "UTF-8"));
+            // Construct the URL with the encoded message and the actual phone number
+            String url = smsApiConfig.getApiUrl() // Line 37
+                    .replace("98012XXXXX", URLEncoder.encode(phoneNumber, "UTF-8")) // Line 38
+                    .replace("Your+otp+is+{#var#}", URLEncoder.encode(message, "UTF-8")); // Line 39
 
-            // Log the URL being called
-            logger.info("Sending OTP using URL: {}", url);
+            // Log the URL being called for debugging
+            logger.info("Sending OTP to phoneNumber: {}, using URL: {}", phoneNumber, url); // Line 42
 
             // Send the request and log the response
-            String response = restTemplate.postForObject(url, null, String.class);
-            logger.info("Response from SMS API: {}", response);
+            String response = restTemplate.postForObject(url, null, String.class); // Line 45
+            logger.info("Response from SMS API: {}", response); // Line 46
 
             // Store the OTP
-            otpStorage.put(phoneNumber, otp);
-        } catch (UnsupportedEncodingException e) {
-            logger.error("Error encoding message: {}", e.getMessage());
-        } catch (Exception e) {
-            logger.error("Error sending OTP: {}", e.getMessage());
+            otpStorage.put(phoneNumber, otp); // Line 49
+        } catch (UnsupportedEncodingException e) { // Line 51
+            logger.error("Error encoding message: {}", e.getMessage()); // Line 52
+        } catch (Exception e) { // Line 54
+            logger.error("Error sending OTP to {}: {}", phoneNumber, e.getMessage()); // Line 55
         }
     }
 
-    public boolean validateOtp(String phoneNumber, String otp) {
-        String storedOtp = otpStorage.get(phoneNumber);
-        return otp != null && otp.equals(storedOtp);
+    public boolean validateOtp(String phoneNumber, String otp) { // Line 59
+        String storedOtp = otpStorage.get(phoneNumber); // Line 60
+        return otp != null && otp.equals(storedOtp); // Line 61
     }
 }

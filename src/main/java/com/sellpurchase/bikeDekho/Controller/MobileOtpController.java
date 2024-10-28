@@ -14,7 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.OtpService;
 import com.sellpurchase.bikeDekho.Service.UserService;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 @RestController
 public class MobileOtpController {
 
@@ -24,6 +25,8 @@ public class MobileOtpController {
     @Autowired
 
     UserService userService;
+    
+    private static final Logger logger = LoggerFactory.getLogger(MobileOtpController.class);
 	/*
 	 * @PostMapping("/generateMobileOtp") public ResponseEntity<Map<String, Object>>
 	 * generateOtp(@RequestParam String phoneNumber) { String otp =
@@ -69,32 +72,46 @@ public class MobileOtpController {
     }
     
     
+   
+    
     @PostMapping("/validateMobileOtp")
     public ResponseEntity<Map<String, Object>> validateOtp(@RequestParam String phoneNumber, @RequestParam String otp) {
-        boolean isValid = otpService.validateOtp(phoneNumber, otp);
+        logger.info("Received OTP validation request for phoneNumber: {}", phoneNumber);
         
         Map<String, Object> response = new HashMap<>();
-        if (isValid) {
-            // Retrieve the user by phone number
-            Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber); // Adjust according to your User entity and service
-            
-            if (userOptional.isPresent()) {
-            	UserRegistration user = userOptional.get();
-                response.put("message", "Code is valid!");
-                response.put("status", "success");
-                response.put("data", Map.of("userId", user.getId())); // Include userId in the data field
-                return ResponseEntity.ok(response);
+        try {
+            boolean isValid = otpService.validateOtp(phoneNumber, otp);
+
+            if (isValid) {
+                Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
+
+                if (userOptional.isPresent()) {
+                    UserRegistration user = userOptional.get();
+                    response.put("message", "Code is valid!");
+                    response.put("status", "success");
+                    response.put("data", Map.of("userId", user.getId()));
+                    logger.info("OTP validation successful for phoneNumber: {}", phoneNumber);
+                    return ResponseEntity.ok(response);
+                } else {
+                    response.put("message", "User not found!");
+                    response.put("status", "error");
+                    response.put("data", null);
+                    logger.warn("User not found for phoneNumber: {}", phoneNumber);
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                }
             } else {
-                response.put("message", "User not found!");
+                response.put("message", "Invalid Code!");
                 response.put("status", "error");
                 response.put("data", null);
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response); // Return 404 Not Found if user doesn't exist
+                logger.warn("Invalid OTP for phoneNumber: {}", phoneNumber);
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
             }
-        } else {
-            response.put("message", "Invalid Code!");
+        } catch (Exception e) {
+            response.put("message", "Internal server error!");
             response.put("status", "error");
-            response.put("data", null); // No additional data to return
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response); // Return 400 Bad Request
+            response.put("data", null);
+            logger.error("Error validating OTP for phoneNumber {}: {}", phoneNumber, e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
 
