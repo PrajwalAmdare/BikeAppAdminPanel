@@ -24,7 +24,7 @@ public class UserRegistration implements Serializable {
    
     private String mobileNo;
     
-
+    private String otp;
     
     @OneToMany(mappedBy = "user")
     @JsonManagedReference
@@ -75,6 +75,14 @@ public class UserRegistration implements Serializable {
 
 	public void setSoldBikes(List<BikeSold> soldBikes) {
 		this.soldBikes = soldBikes;
+	}
+
+	public String getOtp() {
+		return otp;
+	}
+
+	public void setOtp(String otp) {
+		this.otp = otp;
 	}
     
     

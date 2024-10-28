@@ -43,33 +43,41 @@ public class MobileOtpController {
         Map<String, Object> response = new HashMap<>();
         
         // Check if the phone number exists in the database
-        Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber); // Adjust according to your User entity and service
+        Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
 
+        // Generate OTP
+        String otp = otpService.generateOtp();
+        
         if (userOptional.isPresent()) {
-            // Phone number exists, just send the OTP
-            String otp = otpService.generateOtp();
+            // Phone number exists, update the OTP
+            UserRegistration existingUser = userOptional.get();
+            existingUser.setOtp(otp); // Save OTP to the user entity
+            userService.save(existingUser);
+
+            // Send OTP
             otpService.sendOtp(phoneNumber, otp);
             
             response.put("message", "OTP sent successfully to existing mobile number!");
             response.put("status", "success");
-            response.put("data", null); // No additional data to return
+            response.put("data", null); 
         } else {
             // Phone number doesn't exist, save it first
-        	UserRegistration newUser = new UserRegistration();
+            UserRegistration newUser = new UserRegistration();
             newUser.setMobileNo(phoneNumber);
-            userService.save(newUser); // Adjust to your save method
+            newUser.setOtp(otp); // Save OTP to the new user entity
+            userService.save(newUser);
 
-            // Now send the OTP
-            String otp = otpService.generateOtp();
+            // Send OTP
             otpService.sendOtp(phoneNumber, otp);
 
             response.put("message", "Phone number saved and OTP sent successfully!");
             response.put("status", "success");
-            response.put("data", null); // No additional data to return
+            response.put("data", null); 
         }
 
         return ResponseEntity.ok(response);
     }
+
     
     
    
@@ -78,28 +86,36 @@ public class MobileOtpController {
     public ResponseEntity<Map<String, Object>> validateOtp(@RequestParam String phoneNumber, @RequestParam String otp) {
         Map<String, Object> response = new HashMap<>();
         try {
-            boolean isValid = otpService.validateOtp(phoneNumber, otp);
+            // Fetch user based on phone number
+            Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
 
-            if (isValid) {
-                Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
+            if (userOptional.isPresent()) {
+                UserRegistration user = userOptional.get();
+                String storedOtp = user.getOtp(); // Retrieve stored OTP
 
-                if (userOptional.isPresent()) {
-                    UserRegistration user = userOptional.get();
+                // Check if the provided OTP matches the stored OTP
+                if (otp != null && otp.equals(storedOtp)) {
+                    // OTP is valid, so clear the OTP field
+                    user.setOtp(null);
+                    userService.save(user); // Save changes to the database
+
                     response.put("message", "Code is valid!");
                     response.put("status", "success");
                     response.put("data", Map.of("userId", user.getId()));
                     return ResponseEntity.ok(response);
                 } else {
-                    response.put("message", "User not found!");
+                    // OTP does not match
+                    response.put("message", "Invalid Code!");
                     response.put("status", "error");
                     response.put("data", null);
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
                 }
             } else {
-                response.put("message", "Invalid Code!");
+                // No user found with the provided phone number
+                response.put("message", "User not found!");
                 response.put("status", "error");
                 response.put("data", null);
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
             }
         } catch (Exception e) {
             logger.error("Exception during OTP validation: ", e); // Log full stack trace for deeper analysis
@@ -109,6 +125,7 @@ public class MobileOtpController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
+
 
 
 

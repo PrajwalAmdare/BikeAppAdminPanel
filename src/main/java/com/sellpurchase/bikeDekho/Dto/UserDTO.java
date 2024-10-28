@@ -4,17 +4,26 @@ public class UserDTO {
     private Long id;
     
     private String mobileNo;
-    
+    private String otp;
 
-    // Constructors, getters, and setters
-    public UserDTO(Long id,  String mobileNo) {
-        this.id = id;
-       
-        this.mobileNo = mobileNo;
-        
-    }
+    public String getOtp() {
+		return otp;
+	}
 
-    // Getters and setters
+	public void setOtp(String otp) {
+		this.otp = otp;
+	}
+
+	
+
+    public UserDTO(Long id, String mobileNo, String otp) {
+		super();
+		this.id = id;
+		this.mobileNo = mobileNo;
+		this.otp = otp;
+	}
+
+	// Getters and setters
     public Long getId() {
         return id;
     }
