@@ -88,7 +88,8 @@ public class UserController {
 	    List<UserDTO> userDTOs = data.stream()
 	        .map(user -> new UserDTO(
 	            user.getId(),
-	            user.getMobileNo()))
+	            user.getMobileNo(),
+	            user.getOtp()))
 	        .collect(Collectors.toList());
 
 	    Map<String, Object> response = new HashMap<>();
@@ -104,7 +105,8 @@ public class UserController {
 	    UserDTO userDTO = new UserDTO(
 	        data.getId(),
 	        
-	        data.getMobileNo()
+	        data.getMobileNo(),
+	        data.getOtp()
 	       
 	    );
 
