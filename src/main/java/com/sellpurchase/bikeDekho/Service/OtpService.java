@@ -59,13 +59,21 @@ public class OtpService {
     }
 
     public boolean validateOtp(String phoneNumber, String otp) {
-        String storedOtp = otpStorage.get(phoneNumber);
-        logger.info("Validating OTP. Phone: {}, Provided OTP: {}, Stored OTP: {}", phoneNumber, otp, storedOtp);
-        
-        if (storedOtp == null) {
-            logger.warn("No OTP found for phone number: {}", phoneNumber);
+        try {
+            String storedOtp = otpStorage.get(phoneNumber);
+            logger.info("Attempting OTP validation. Phone: {}, Provided OTP: {}, Stored OTP: {}", phoneNumber, otp, storedOtp);
+
+            if (storedOtp == null) {
+                logger.warn("No OTP found for phone number: {}", phoneNumber);
+                return false;
+            }
+
+            return otp != null && otp.equalsIgnoreCase(storedOtp); // Case-insensitive comparison
+        } catch (Exception e) {
+            logger.error("Exception in validateOtp method: ", e); // Log the stack trace for debugging
+            return false;
         }
-        return otp != null && otp.equalsIgnoreCase(storedOtp);
     }
+
 
 }

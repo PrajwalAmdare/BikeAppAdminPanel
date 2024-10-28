@@ -79,10 +79,10 @@ public class MobileOtpController {
         Map<String, Object> response = new HashMap<>();
         try {
             boolean isValid = otpService.validateOtp(phoneNumber, otp);
-            
+
             if (isValid) {
                 Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
-                
+
                 if (userOptional.isPresent()) {
                     UserRegistration user = userOptional.get();
                     response.put("message", "Code is valid!");
@@ -102,13 +102,14 @@ public class MobileOtpController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
             }
         } catch (Exception e) {
+            logger.error("Exception during OTP validation: ", e); // Log full stack trace for deeper analysis
             response.put("message", "An error occurred while processing your request.");
             response.put("status", "error");
             response.put("data", null);
-            logger.error("Exception during OTP validation: ", e); // Log full stack trace
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
+
 
 
 }
