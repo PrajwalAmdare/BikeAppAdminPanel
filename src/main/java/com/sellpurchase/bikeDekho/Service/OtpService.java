@@ -28,7 +28,6 @@ public class OtpService {
 
     private final RestTemplate restTemplate = new RestTemplate();
     private final Random random = new Random();
-
     private final Map<String, String> otpStorage = new HashMap<>();
 
     private static final Logger logger = LoggerFactory.getLogger(OtpService.class);
