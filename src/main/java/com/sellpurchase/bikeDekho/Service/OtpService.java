@@ -26,64 +26,48 @@ public class OtpService {
 
     UserService userService;
 
-    private final RestTemplate restTemplate = new RestTemplate(); // Line 20
-    private final Random random = new Random(); // Line 21
+    private final RestTemplate restTemplate = new RestTemplate();
+    private final Random random = new Random();
 
-  
+    private final Map<String, String> otpStorage = new HashMap<>();
 
-    private static final Logger logger = LoggerFactory.getLogger(OtpService.class); // Line 25
-    private static final String OTP_MESSAGE_TEMPLATE = "Your otp is {#var#}"; // Line 26
+    private static final Logger logger = LoggerFactory.getLogger(OtpService.class);
+    private static final String OTP_MESSAGE_TEMPLATE = "Your otp is {#var#}";
 
-    public String generateOtp() { // Line 28
-        return String.format("%04d", random.nextInt(10000)); // Line 29
+    public String generateOtp() {
+        return String.format("%04d", random.nextInt(10000));
     }
 
     public void sendOtp(String phoneNumber, String otp) {
         try {
+            // Construct the message
             String message = OTP_MESSAGE_TEMPLATE.replace("{#var#}", otp);
 
+            // Construct the URL with the encoded message
             String url = smsApiConfig.getApiUrl()
-                    .replace("98012XXXXX", URLEncoder.encode(phoneNumber, "UTF-8"))
+                    .replace("98012XXXXX", phoneNumber)
                     .replace("Your+otp+is+{#var#}", URLEncoder.encode(message, "UTF-8"));
 
-            logger.info("Sending OTP to phoneNumber: {}, using URL: {}", phoneNumber, url);
+            // Log the URL being called
+            logger.info("Sending OTP using URL: {}", url);
 
             // Send the request and log the response
             String response = restTemplate.postForObject(url, null, String.class);
             logger.info("Response from SMS API: {}", response);
 
-            // Optional: If you want to save OTP to the database again (if required here)
-            Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
-            if (userOptional.isPresent()) {
-                UserRegistration user = userOptional.get();
-                user.setOtp(otp);
-                userService.save(user);
-            }
-
+            // Store the OTP
+            otpStorage.put(phoneNumber, otp);
         } catch (UnsupportedEncodingException e) {
             logger.error("Error encoding message: {}", e.getMessage());
         } catch (Exception e) {
-            logger.error("Error sending OTP to {}: {}", phoneNumber, e.getMessage());
+            logger.error("Error sending OTP: {}", e.getMessage());
         }
     }
 
-
-
-	/*
-	 * // Validating OTP public boolean validateOtp(String phoneNumber, String otp)
-	 * { try { String storedOtp = otpStorage.get(phoneNumber); logger.
-	 * info("Attempting OTP validation. Phone: {}, Provided OTP: {}, Stored OTP: {}"
-	 * , phoneNumber, otp, storedOtp);
-	 * 
-	 * if (storedOtp == null) { logger.warn("No OTP found for phone number: {}",
-	 * phoneNumber); return false; // No stored OTP }
-	 * 
-	 * boolean isValid = otp != null && otp.equalsIgnoreCase(storedOtp);
-	 * logger.info("OTP validation result for {}: {}", phoneNumber, isValid); return
-	 * isValid; } catch (Exception e) {
-	 * logger.error("Exception in validateOtp method: ", e); return false; } }
-	 */
-
+    public boolean validateOtp(String phoneNumber, String otp) {
+        String storedOtp = otpStorage.get(phoneNumber);
+        return otp != null && otp.equals(storedOtp);
+    }
 
 
 
