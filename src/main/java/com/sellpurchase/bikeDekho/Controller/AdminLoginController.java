@@ -35,7 +35,7 @@ public class AdminLoginController {
 	  !=null) { return "index"; } else { String errorMsg = "Wrong Credential..!!";
 	  model.addAttribute("errorMsg", errorMsg); return "loginPage"; } }
 	 
-	// forgot password
+	 // forgot password
 	
 	
 	 //Login Mapping for Username and password for Admin
