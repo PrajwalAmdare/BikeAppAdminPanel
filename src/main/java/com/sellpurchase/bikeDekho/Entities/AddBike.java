@@ -31,7 +31,6 @@ public class AddBike implements Serializable {
     private String location;
     private String vehicalNo;
     private String price;
-    private String colour;
     private String insurance;
     private String bike1imageName;
     private String bike2imageName;
@@ -40,13 +39,10 @@ public class AddBike implements Serializable {
     private String fuel;
     private String noOfOwner;
     private String rto;
-    private String state;
-    private String district;
     private String statusOfBike;
     private String soldPlatform;
     private String finalAmount;
     private Long buyerId;
-    private String isInVidharbha;
     private String vidharbhaFlag;
 
 
@@ -137,15 +133,6 @@ public class AddBike implements Serializable {
 	public void setPrice(String price) {
 		this.price = price;
 	}
-
-	public String getColour() {
-		return colour;
-	}
-
-	public void setColour(String colour) {
-		this.colour = colour;
-	}
-
 	public String getInsurance() {
 		return insurance;
 	}
@@ -210,22 +197,6 @@ public class AddBike implements Serializable {
 		this.rto = rto;
 	}
 
-	public String getState() {
-		return state;
-	}
-
-	public void setState(String state) {
-		this.state = state;
-	}
-
-	public String getDistrict() {
-		return district;
-	}
-
-	public void setDistrict(String district) {
-		this.district = district;
-	}
-
 	public UserRegistration getUser() {
 		return user;
 	}
@@ -280,14 +251,6 @@ public class AddBike implements Serializable {
 
 	public void setBuyerId(Long buyerId) {
 		this.buyerId = buyerId;
-	}
-
-	public String getIsInVidharbha() {
-		return isInVidharbha;
-	}
-
-	public void setIsInVidharbha(String isInVidharbha) {
-		this.isInVidharbha = isInVidharbha;
 	}
 
 	public String getVidharbhaFlag() {

@@ -147,9 +147,11 @@ public class FevBikeService {
             bikeStream = bikeStream.filter(bike -> bike.getVeriant().equalsIgnoreCase(variant.trim()));
         }
 
-        if (colour != null && !colour.trim().isEmpty()) {
-            bikeStream = bikeStream.filter(bike -> bike.getColour().equalsIgnoreCase(colour.trim()));
-        }
+		/*
+		 * if (colour != null && !colour.trim().isEmpty()) { bikeStream =
+		 * bikeStream.filter(bike -> bike.getColour().equalsIgnoreCase(colour.trim()));
+		 * }
+		 */
 
         if (noOfOwner != null && !noOfOwner.trim().isEmpty()) {
             bikeStream = bikeStream.filter(bike -> bike.getNoOfOwner().equalsIgnoreCase(noOfOwner.trim()));
@@ -200,7 +202,7 @@ public class FevBikeService {
                         || containsIgnoreCase(bike.getFuel(), searchQuery)
                         || containsIgnoreCase(bike.getModels(), searchQuery)
                         || containsIgnoreCase(bike.getVeriant(), searchQuery)
-                        || containsIgnoreCase(bike.getColour(), searchQuery)
+                      
                         || containsIgnoreCase(bike.getNoOfOwner(), searchQuery)
                         || containsIgnoreCase(bike.getDrivenKms(), searchQuery))
                 .map(bike -> {
@@ -251,10 +253,11 @@ public class FevBikeService {
 		 fevBikeRepo.deleteByaddbikeId(bikeId);
 	    }
 
-	public List<AddBike> getAllAvailableBikesInVidharbha(String statusOfBike, String isInVidharbha) {
-		// TODO Auto-generated method stub
-		return   bikeRepo.findByStatusOfBikeAndIsInVidharbha( statusOfBike, isInVidharbha);
-	}
+		/*
+		 * public List<AddBike> getAllAvailableBikesInVidharbha(String statusOfBike,
+		 * String isInVidharbha) { // TODO Auto-generated method stub return
+		 * bikeRepo.findByStatusOfBikeAndIsInVidharbha( statusOfBike, isInVidharbha); }
+		 */
 
 	 
 

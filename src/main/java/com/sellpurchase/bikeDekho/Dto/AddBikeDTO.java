@@ -43,7 +43,7 @@ public class AddBikeDTO {
         this.location = bike.getLocation();
         this.vehicalNo = bike.getVehicalNo();
         this.price = bike.getPrice();
-        this.colour = bike.getColour();
+       
         this.insurance = bike.getInsurance();
         this.bike1imageName = bike.getBike1imageName();
         this.bike2imageName = bike.getBike2imageName();
@@ -52,15 +52,15 @@ public class AddBikeDTO {
         this.fuel = bike.getFuel();
         this.noOfOwner = bike.getNoOfOwner();
         this.rto = bike.getRto();
-        this.state = bike.getState();
-        this.district = bike.getDistrict();
+        
+       
         this.statusOfBike = bike.getStatusOfBike();
         this.userId = bike.getUser().getId();
         this.soldPlatform = bike.getSoldPlatform();
         this.finalAmount = bike.getFinalAmount();
         this.likedByUser = likedByUser;
         this.buyerId = bike.getBuyerId();
-        this.isInVidharbha = bike.getIsInVidharbha();
+       
         this.vidharbhaFlag = bike.getVidharbhaFlag();
         
     }

@@ -1,4 +1,4 @@
-package com.sellpurchase.bikeDekho.Dto;
+  package com.sellpurchase.bikeDekho.Dto;
 
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 
@@ -43,7 +43,6 @@ public class FevBikeDTO {
             this.location = bike.getLocation();
             this.vehicalNo = bike.getVehicalNo();
             this.price = bike.getPrice();
-            this.colour = bike.getColour();
             this.insurance = bike.getInsurance();
             this.bike1imageName = bike.getBike1imageName();
             this.bike2imageName = bike.getBike2imageName();
@@ -52,13 +51,11 @@ public class FevBikeDTO {
             this.fuel = bike.getFuel();
             this.noOfOwner = bike.getNoOfOwner();
             this.rto = bike.getRto();
-            this.state = bike.getState();
-            this.district = bike.getDistrict();
+           
             this.statusOfBike = bike.getStatusOfBike();
             this.soldPlatform = bike.getSoldPlatform();
             this.finalAmount = bike.getFinalAmount();
             this.buyerId = bike.getBuyerId();
-            this.isInVidharbha = bike.getIsInVidharbha();
             this.vidharbhaFlag = bike.getVidharbhaFlag();
         }
         this.isLikedByUser = isLikedByUser;

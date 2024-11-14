@@ -93,7 +93,7 @@ public class AddBikeController {
 
 	    // Set default or updated values for both new and updated bikes
 	    bike.setStatusOfBike("Available");
-	    bike.setVidharbhaFlag("Yes".equals(bike.getIsInVidharbha()) ? "Yes" : "No");
+	    bike.setVidharbhaFlag("NO");
 
 	    // Set bike images, keeping old data if new images are not provided
 	    if (isUpdate) {
@@ -137,9 +137,6 @@ public class AddBikeController {
 	    if (newBike.getPrice() != null && !newBike.getPrice().isEmpty()) {
 	        existingBike.setPrice(newBike.getPrice());
 	    }
-	    if (newBike.getColour() != null && !newBike.getColour().isEmpty()) {
-	        existingBike.setColour(newBike.getColour());
-	    }
 	    if (newBike.getInsurance() != null && !newBike.getInsurance().isEmpty()) {
 	        existingBike.setInsurance(newBike.getInsurance());
 	    }
@@ -152,12 +149,6 @@ public class AddBikeController {
 	    if (newBike.getRto() != null && !newBike.getRto().isEmpty()) {
 	        existingBike.setRto(newBike.getRto());
 	    }
-	    if (newBike.getState() != null && !newBike.getState().isEmpty()) {
-	        existingBike.setState(newBike.getState());
-	    }
-	    if (newBike.getDistrict() != null && !newBike.getDistrict().isEmpty()) {
-	        existingBike.setDistrict(newBike.getDistrict());
-	    }
 	    if (newBike.getStatusOfBike() != null && !newBike.getStatusOfBike().isEmpty()) {
 	        existingBike.setStatusOfBike(newBike.getStatusOfBike());
 	    }
@@ -169,9 +160,6 @@ public class AddBikeController {
 	    }
 	    if (newBike.getBuyerId() != null) {
 	        existingBike.setBuyerId(newBike.getBuyerId());
-	    }
-	    if (newBike.getIsInVidharbha() != null && !newBike.getIsInVidharbha().isEmpty()) {
-	        existingBike.setIsInVidharbha(newBike.getIsInVidharbha());
 	    }
 	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
 	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());

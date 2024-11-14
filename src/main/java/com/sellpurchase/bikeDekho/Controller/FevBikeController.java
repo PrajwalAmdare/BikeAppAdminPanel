@@ -122,17 +122,18 @@ public class FevBikeController {
 	    return ResponseEntity.ok().body(response);
 	}
 
-	@GetMapping("/getAllAvailableBikesInVidharbhaAdmin")
-	public ResponseEntity<Map<String, Object>> getAllAvailableBikesInVidharbha() {
-	    String statusOfBike = "Available";
-	    String isInVidharbha = "Yes"; // Using "Yes" as the value for isInVidharbha
-	    List<AddBike> bikes = fevBikeService.getAllAvailableBikesInVidharbha(statusOfBike, isInVidharbha);
-	    
-	    Map<String, Object> response = new HashMap<>();
-	    response.put("bikesData", bikes);
-	    
-	    return ResponseEntity.ok().body(response);
-	}
+	/*
+	 * @GetMapping("/getAllAvailableBikesInVidharbhaAdmin") public
+	 * ResponseEntity<Map<String, Object>> getAllAvailableBikesInVidharbha() {
+	 * String statusOfBike = "Available"; String isInVidharbha = "Yes"; // Using
+	 * "Yes" as the value for isInVidharbha List<AddBike> bikes =
+	 * fevBikeService.getAllAvailableBikesInVidharbha(statusOfBike, isInVidharbha);
+	 * 
+	 * Map<String, Object> response = new HashMap<>(); response.put("bikesData",
+	 * bikes);
+	 * 
+	 * return ResponseEntity.ok().body(response); }
+	 */
 
 
 
