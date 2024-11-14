@@ -55,7 +55,7 @@ class AddBikeData {
         this.location = addBike.getLocation();
         this.vehicalNo = addBike.getVehicalNo();
         this.price = addBike.getPrice();
-        this.colour = addBike.getColour();
+       
         this.insurance = addBike.getInsurance();
         this.bike1imageName = addBike.getBike1imageName();
         this.bike2imageName = addBike.getBike2imageName();
@@ -64,8 +64,7 @@ class AddBikeData {
         this.fuel = addBike.getFuel();
         this.noOfOwner = addBike.getNoOfOwner();
         this.rto = addBike.getRto();
-        this.state = addBike.getState();
-        this.district = addBike.getDistrict();
+        
         this.statusOfBike = addBike.getStatusOfBike();
         this.userId = addBike.getUser().getId();
         this.soldPlatform = addBike.getSoldPlatform();

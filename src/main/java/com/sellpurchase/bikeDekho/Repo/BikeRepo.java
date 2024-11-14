@@ -33,7 +33,7 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 	List<AddBike> findByStatusOfBike(@Param("status") String status);
 	/* Addbike findByemail(String email); */
 
-	List<AddBike> findByStatusOfBikeAndIsInVidharbha(String statusOfBike, String isInVidharbha);
+	//List<AddBike> findByStatusOfBikeAndIsInVidharbha(String statusOfBike, String isInVidharbha);
 
 	List<AddBike> findByUserIdAndStatusOfBikeAndVidharbhaFlag(Long userId, String statusOfBike, String vidharbhaFlag);
 
