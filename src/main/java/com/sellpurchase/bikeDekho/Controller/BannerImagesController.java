@@ -1,6 +1,8 @@
-package com.sellpurchase.bikeDekho.Controller;
+ package com.sellpurchase.bikeDekho.Controller;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -38,71 +40,61 @@ public class BannerImagesController {
 	private String uploadDirectory;
 	
 	@PostMapping("/saveBannerImage")
-	public ResponseEntity<?> saveBannerImage(@RequestPart("photo") MultipartFile photo) {
-	    String bannerImageName;
-
-	    try {
-	        String originalFilename = photo.getOriginalFilename();
-	        if (originalFilename == null) {
-	            throw new IOException("File name is missing");
+	 public ResponseEntity<?> uploadFile(@RequestParam("photo") MultipartFile file) {
+	        Map<String, Object> response = new HashMap<>();
+	        
+	        // Check if file is empty
+	        if (file.isEmpty()) {
+	            response.put("status", "error");
+	            response.put("message", "File is empty");
+	            return ResponseEntity.badRequest().body(response);
 	        }
 
-	        Path filePath = Paths.get(uploadDirectory + originalFilename);
+	        try {
+	            // Ensure upload directory exists
+	            File directory = new File(uploadDirectory);
+	            if (!directory.exists()) {
+	                directory.mkdirs(); // Create directory if it doesn't exist
+	            }
 
-	        // Handle conflicts by appending a counter if the file exists
-	        int counter = 1;
-	        while (Files.exists(filePath)) {
-	            String newFilename = addCounterToFilename(originalFilename, counter++);
-	            filePath = Paths.get(uploadDirectory + newFilename);
-	            originalFilename = newFilename;
+	            // Get original file name
+	            String originalFilename = file.getOriginalFilename();
+	            Path filePath = Paths.get(uploadDirectory, originalFilename);
+
+	            // Handle duplicate filenames
+	            int counter = 1;
+	            while (Files.exists(filePath)) {
+	                originalFilename = addCounterToFilename(originalFilename, counter++);
+	                filePath = Paths.get(uploadDirectory, originalFilename);
+	            }
+
+	            // Save file to the upload directory
+	            Files.copy(file.getInputStream(), filePath);
+
+	            // Return success response
+	            response.put("status", "success");
+	            response.put("message", "File uploaded successfully");
+	            response.put("filePath", filePath.toString());
+	            return ResponseEntity.ok(response);
+
+	        } catch (IOException e) {
+	            // Handle errors during file save
+	            response.put("status", "error");
+	            response.put("message", "File upload failed: " + e.getMessage());
+	            return ResponseEntity.internalServerError().body(response);
 	        }
-
-	        // Copy the file to the specified path
-	        Files.copy(photo.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-
-	        // Store the resolved filename (for database)
-	        bannerImageName = originalFilename;
-	    } catch (IOException e) {
-	        // Handle file save error
-	        Map<String, Object> errorResponse = new HashMap<>();
-	        errorResponse.put("status", "error");
-	        errorResponse.put("message", "Failed to save photo: " + e.getMessage());
-	        errorResponse.put("data", null);
-	        return new ResponseEntity<>(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR);
 	    }
 
-	    // Create a new BannerImages entry
-	    BannerImages bannerImages = new BannerImages();
-	    bannerImages.setBannerImages(bannerImageName);
-
-	    // Save the BannerImages entity
-	    BannerImages savedBannerImages = bannerImagesService.addBannerImages(bannerImages);
-
-	    // Build the response with id and bannerImages in a single data object
-	    Map<String, Object> data = new HashMap<>();
-	    data.put("id", savedBannerImages.getId());
-	    data.put("bannerImages", savedBannerImages.getBannerImages());
-
-	    // Create the response
-	    Map<String, Object> successResponse = new HashMap<>();
-	    successResponse.put("status", "success");
-	    successResponse.put("message", "Banner image saved successfully");
-	    successResponse.put("data", data);
-
-	    return new ResponseEntity<>(successResponse, HttpStatus.CREATED);
-	}
-
-	// Helper method to add a counter to the filename to handle conflicts
-	private String addCounterToFilename(String filename, int counter) {
-	    String fileExtension = "";
-	    int dotIndex = filename.lastIndexOf(".");
-	    if (dotIndex > 0) {
-	        fileExtension = filename.substring(dotIndex);
-	        filename = filename.substring(0, dotIndex);
+	    // Helper method to handle duplicate filenames
+	    private String addCounterToFilename(String filename, int counter) {
+	        int dotIndex = filename.lastIndexOf(".");
+	        if (dotIndex == -1) {
+	            return filename + "_" + counter; // No file extension
+	        }
+	        String name = filename.substring(0, dotIndex);
+	        String extension = filename.substring(dotIndex);
+	        return name + "_" + counter + extension;
 	    }
-	    return filename + "_" + counter + fileExtension;
-	}
-
 
 	@GetMapping("/getAllBannerImages")
 	public ResponseEntity<?> getAllBannerImages() {
