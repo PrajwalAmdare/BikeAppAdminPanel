@@ -44,6 +44,7 @@ public class AddBike implements Serializable {
     private String finalAmount;
     private Long buyerId;
     private String vidharbhaFlag;
+    private String serviceWarrenty;
 
 
     @ManyToOne
@@ -61,6 +62,14 @@ public class AddBike implements Serializable {
 
 
 
+
+	public String getServiceWarrenty() {
+		return serviceWarrenty;
+	}
+
+	public void setServiceWarrenty(String serviceWarrenty) {
+		this.serviceWarrenty = serviceWarrenty;
+	}
 
 	public Long getId() {
 		return id;

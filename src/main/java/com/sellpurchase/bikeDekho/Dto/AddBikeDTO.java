@@ -32,6 +32,7 @@ public class AddBikeDTO {
     private String isInVidharbha;
     private String vidharbhaFlag;
     private boolean likedByUser;
+    private String serviceWarrenty;
 
     public AddBikeDTO(AddBike bike, boolean likedByUser) {
         this.id = bike.getId();
@@ -53,7 +54,7 @@ public class AddBikeDTO {
         this.noOfOwner = bike.getNoOfOwner();
         this.rto = bike.getRto();
         
-       
+        this.serviceWarrenty = bike.getServiceWarrenty();
         this.statusOfBike = bike.getStatusOfBike();
         this.userId = bike.getUser().getId();
         this.soldPlatform = bike.getSoldPlatform();
@@ -64,6 +65,14 @@ public class AddBikeDTO {
         this.vidharbhaFlag = bike.getVidharbhaFlag();
         
     }
+
+	public String getServiceWarrenty() {
+		return serviceWarrenty;
+	}
+
+	public void setServiceWarrenty(String serviceWarrenty) {
+		this.serviceWarrenty = serviceWarrenty;
+	}
 
 	public Long getUserId() {
 		return userId;

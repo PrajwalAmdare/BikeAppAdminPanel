@@ -30,6 +30,7 @@ public class FevBikeDTO {
     private String isInVidharbha;
     private String vidharbhaFlag;
     private boolean isLikedByUser;
+    private String serviceWarrenty;
 
     // Constructor that accepts AddBike and isLikedByUser
     public FevBikeDTO(AddBike bike, boolean isLikedByUser) {
@@ -52,6 +53,7 @@ public class FevBikeDTO {
             this.noOfOwner = bike.getNoOfOwner();
             this.rto = bike.getRto();
            
+            this.serviceWarrenty = bike.getServiceWarrenty();
             this.statusOfBike = bike.getStatusOfBike();
             this.soldPlatform = bike.getSoldPlatform();
             this.finalAmount = bike.getFinalAmount();
@@ -278,4 +280,12 @@ public class FevBikeDTO {
     public void setLikedByUser(boolean isLikedByUser) {
         this.isLikedByUser = isLikedByUser;
     }
+
+	public String getServiceWarrenty() {
+		return serviceWarrenty;
+	}
+
+	public void setServiceWarrenty(String serviceWarrenty) {
+		this.serviceWarrenty = serviceWarrenty;
+	}
 }

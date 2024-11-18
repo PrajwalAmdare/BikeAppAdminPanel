@@ -94,6 +94,7 @@ public class AddBikeController {
 	    // Set default or updated values for both new and updated bikes
 	    bike.setStatusOfBike("Available");
 	    bike.setVidharbhaFlag("NO");
+	    bike.setServiceWarrenty("6 MONTH WARRANTY | 1 SERVICE FREE");
 
 	    // Set bike images, keeping old data if new images are not provided
 	    if (isUpdate) {
@@ -163,6 +164,9 @@ public class AddBikeController {
 	    }
 	    if (newBike.getVidharbhaFlag() != null && !newBike.getVidharbhaFlag().isEmpty()) {
 	        existingBike.setVidharbhaFlag(newBike.getVidharbhaFlag());
+	    }
+	    if (newBike.getServiceWarrenty() != null && !newBike.getServiceWarrenty().isEmpty()) {
+	        existingBike.setServiceWarrenty(newBike.getServiceWarrenty());
 	    }
 	    // Add more fields if needed
 	    return existingBike;
