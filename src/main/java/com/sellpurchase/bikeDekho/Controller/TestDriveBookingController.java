@@ -34,11 +34,9 @@ public class TestDriveBookingController {
 	    }
 	 
 	 @GetMapping("/getAllBookingData")
-	    public ResponseEntity<Map<String, Object>> getAllBookings() {
-	        // Fetch all bookings with bike and owner data
-	        Map<String, Object> response = testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
+	 public ResponseEntity<Map<String, Object>> getAllBookings() {
+	     Map<String, Object> response = testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
+	     return ResponseEntity.ok(response);
+	 }
 
-	        // Return the response wrapped in ResponseEntity with status 200 OK
-	        return ResponseEntity.ok(response);
-	    }
 }

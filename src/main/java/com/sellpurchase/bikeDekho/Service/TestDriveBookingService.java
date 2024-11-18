@@ -2,9 +2,11 @@ package com.sellpurchase.bikeDekho.Service;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,8 @@ import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Repo.BikeRepo;
 import com.sellpurchase.bikeDekho.Repo.TestDriveBookingRepository;
 import com.sellpurchase.bikeDekho.Repo.UserRepo;
+import java.util.logging.Logger;
+
 
 @Service
 public class TestDriveBookingService {
@@ -48,52 +52,63 @@ public class TestDriveBookingService {
 
 	
 
-	   // Method to fetch all bookings with bike and owner user data
-	    public Map<String, Object> getAllBookingsWithBikeAndOwnerData() {
-	        // Fetch all test drive bookings
-	        List<TestDriveBooking> bookings = testDriveBookingRepository.findAll();
+	 public Map<String, Object> getAllBookingsWithBikeAndOwnerData() {
+		    Logger logger = Logger.getLogger(TestDriveBookingService.class.getName());
+		    List<Map<String, Object>> bookingList = new ArrayList<>();
 
-	        // Convert each booking to the response format
-	        List<Map<String, Object>> bookingList = bookings.stream().map(booking -> {
-	            // User data
-	            Long userId = booking.getUserRegistration().getId();
-	            String mobileNo = booking.getMobileNo();
+		    try {
+		        // Fetch all test drive bookings
+		        List<TestDriveBooking> bookings = testDriveBookingRepository.findAll();
 
-	            // Bike data - Fetch the bike details using bikeId from AddBike entity
-	            Long bikeId = booking.getBike().getId();  // Get the bikeId from TestDriveBooking
-	            AddBike bike = bikeRepo.findById(bikeId)
-	                    .orElseThrow(() -> new RuntimeException("Bike not found for ID: " + bikeId));
+		        // Process each booking
+		        bookings.forEach(booking -> {
+		            Map<String, Object> bookingData = new HashMap<>();
+		            Map<String, Object> bikeData = new HashMap<>();
+		            
+		            // User data
+		            Long userId = booking.getUserRegistration() != null ? booking.getUserRegistration().getId() : null;
+		            String mobileNo = booking.getMobileNo();
+		            bookingData.put("userId", userId);
+		            bookingData.put("mobileNo", mobileNo);
 
-	            // Fetch bike owner details using the bikeOwnerId (from AddBike)
-	            Long bikeOwnerId = bike.getUser().getId();  // Assuming 'getUser()' gets the owner of the bike
-	            UserRegistration bikeOwner = uesrrepo.findById(bikeOwnerId)
-	                    .orElseThrow(() -> new RuntimeException("Bike owner not found for ID: " + bikeOwnerId));
+		            // Bike data - Fetch the bike details if present
+		            Long bikeId = booking.getBike() != null ? booking.getBike().getId() : null;
+		            if (bikeId != null) {
+		                Optional<AddBike> bikeOpt = bikeRepo.findById(bikeId);
+		                if (bikeOpt.isPresent()) {
+		                    AddBike bike = bikeOpt.get();
+		                    bikeData.put("bikeId", bikeId);
+		                    bikeData.put("brand", bike.getBrand());
+		                    bikeData.put("model", bike.getModels());
+		                    bikeData.put("verient", bike.getVeriant());
+		                    bikeData.put("price", bike.getPrice());
 
-	            String bikeOwnerMobileNo = bikeOwner.getMobileNo();
+		                    // Fetch bike owner details if present
+		                    Long bikeOwnerId = bike.getUser() != null ? bike.getUser().getId() : null;
+		                    if (bikeOwnerId != null) {
+		                        Optional<UserRegistration> bikeOwnerOpt = uesrrepo.findById(bikeOwnerId);
+		                        if (bikeOwnerOpt.isPresent()) {
+		                            String bikeOwnerMobileNo = bikeOwnerOpt.get().getMobileNo();
+		                            bikeData.put("bikeOwnerMobileNo", bikeOwnerMobileNo);
+		                        } else {
+		                            logger.warning("Bike owner not found for ID: " + bikeOwnerId);
+		                        }
+		                    }
+		                } else {
+		                    logger.warning("Bike not found for ID: " + bikeId);
+		                }
+		            }
 
-	            // Extract bike details
-	            String brand = bike.getBrand();
-	            String model = bike.getModels();
-	            String verient = bike.getVeriant();
-	            String price = bike.getPrice(); // Price should be treated as a numeric value
+		            bookingData.put("bike", bikeData);
+		            bookingList.add(bookingData);
+		        });
 
-	            // Return the data in a Map format
-	            return Map.of(
-	                    "userId", userId,
-	                    "mobileNo", mobileNo,
-	                    "bike", Map.of(
-	                            "bikeId", bikeId,
-	                            "brand", brand,
-	                            "model", model,
-	                            "verient", verient,
-	                            "price", price,
-	                            "bikeOwnerMobileNo", bikeOwnerMobileNo  // Add owner mobile number
-	                    )
-	            );
-	        }).collect(Collectors.toList());
+		    } catch (Exception e) {
+		        logger.severe("Error fetching booking data: " + e.getMessage());
+		    }
 
-	        // Return the response wrapped in a map with the key "bookingsList"
-	        return Map.of("bookingsList", bookingList);
-	    }
+		    // Return the response wrapped in a map with the key "bookingsList"
+		    return Map.of("bookingsList", bookingList);
+		}
 	
 }
