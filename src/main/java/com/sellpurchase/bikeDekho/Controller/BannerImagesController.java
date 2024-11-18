@@ -70,6 +70,11 @@ public class BannerImagesController {
 
 	            // Save file to the upload directory
 	            Files.copy(file.getInputStream(), filePath);
+	            
+	         // Save file information to the database
+	            BannerImages bannerImages = new BannerImages();
+	            bannerImages.setBannerImages(originalFilename); // Save the file name
+	            bannerImagesService.addBannerImages(bannerImages);
 
 	            // Return success response
 	            response.put("status", "success");
