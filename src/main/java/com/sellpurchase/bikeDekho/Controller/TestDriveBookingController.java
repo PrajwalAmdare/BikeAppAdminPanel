@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sellpurchase.bikeDekho.Dto.AllBookingDataDto;
 import com.sellpurchase.bikeDekho.Dto.TestDriveBookingRequestDto;
 import com.sellpurchase.bikeDekho.Entities.TestDriveBooking;
 import com.sellpurchase.bikeDekho.Service.TestDriveBookingService;
@@ -35,8 +36,12 @@ public class TestDriveBookingController {
 	 
 	 @GetMapping("/getAllBookingData")
 	 public ResponseEntity<Map<String, Object>> getAllBookings() {
-	     Map<String, Object> response = testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
+	     List<AllBookingDataDto> bookingList = testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
+	     
+	     // Wrap the list in a map with a custom key
+	     Map<String, Object> response = Map.of("bookingsList", bookingList);
 	     return ResponseEntity.ok(response);
 	 }
+
 
 }
