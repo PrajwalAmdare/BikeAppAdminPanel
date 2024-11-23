@@ -37,6 +37,13 @@ public class MasterController {
 		List<BrandMaster> data = masterService.findAllBrand();
 		return data;
 	}
+	
+	
+	@GetMapping("/getAllModel")
+	public List<ModelMaster> getAllModel(ModelMaster modelMaster) {
+		List<ModelMaster> data = masterService.getAllModelMasterData();
+		return data;
+	}
 
 	@PostMapping("/deleteBrand")
 	public ResponseEntity<String> deleteBrand(@RequestBody BrandMaster brandMaster) {

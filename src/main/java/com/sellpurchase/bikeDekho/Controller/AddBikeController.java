@@ -89,24 +89,22 @@ public class AddBikeController {
 	        }
 	        // Merge existing details with new details
 	        bike = updateBikeDetails(existingBike, bike);
+	    } else {
+	        // For new bike, set default warranty value
+	        bike.setServiceWarrenty("6 MONTH WARRANTY | 1 SERVICE FREE");
+	        bike.setStatusOfBike("Available");
+		    bike.setVidharbhaFlag("NO");
 	    }
 
 	    // Set default or updated values for both new and updated bikes
-	    bike.setStatusOfBike("Available");
-	    bike.setVidharbhaFlag("NO");
-	    bike.setServiceWarrenty("6 MONTH WARRANTY | 1 SERVICE FREE");
+	   
 
 	    // Set bike images, keeping old data if new images are not provided
-	    if (isUpdate) {
-	        bike = setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image);
-	    } else {
-	        bike = setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
-	    }
+	    bike = isUpdate ? setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image)
+	                    : setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
 
 	    // Save or update the bike
 	    AddBike savedBike = bikeSellerService.saveOrUpdateBike(bike);
-
-	    
 
 	    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
 	    response = new ApiResponse<>(HttpStatus.OK, message, savedBike);
@@ -168,7 +166,7 @@ public class AddBikeController {
 	    if (newBike.getServiceWarrenty() != null && !newBike.getServiceWarrenty().isEmpty()) {
 	        existingBike.setServiceWarrenty(newBike.getServiceWarrenty());
 	    }
-	    // Add more fields if needed
+
 	    return existingBike;
 	}
 
