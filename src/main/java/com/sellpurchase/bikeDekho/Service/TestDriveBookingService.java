@@ -7,10 +7,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.sellpurchase.bikeDekho.Dto.AllBookingDataDto;
 import com.sellpurchase.bikeDekho.Dto.TestDriveBookingRequestDto;
 import com.sellpurchase.bikeDekho.Entities.AddBike;
 import com.sellpurchase.bikeDekho.Entities.TestDriveBooking;
@@ -45,70 +45,53 @@ public class TestDriveBookingService {
 	        booking.setBike(bike);
 	        booking.setMobileNo(requestDto.getMobileNo());
 	        booking.setBookingDate(LocalDate.now());
-	        booking.setBookingtime(LocalTime.now());
+	        booking.setBookingtime(LocalTime.now()); 
 
 	        return testDriveBookingRepository.save(booking);
 	    }
 
-	
-
-	 public Map<String, Object> getAllBookingsWithBikeAndOwnerData() {
-		    Logger logger = Logger.getLogger(TestDriveBookingService.class.getName());
-		    List<Map<String, Object>> bookingList = new ArrayList<>();
+	 public List<AllBookingDataDto> getAllBookingsWithBikeAndOwnerData() {
+		    List<AllBookingDataDto> bookingList = new ArrayList<>();
 
 		    try {
 		        // Fetch all test drive bookings
 		        List<TestDriveBooking> bookings = testDriveBookingRepository.findAll();
 
-		        // Process each booking
-		        bookings.forEach(booking -> {
-		            Map<String, Object> bookingData = new HashMap<>();
-		            Map<String, Object> bikeData = new HashMap<>();
-		            
-		            // User data
-		            Long userId = booking.getUserRegistration() != null ? booking.getUserRegistration().getId() : null;
-		            String mobileNo = booking.getMobileNo();
-		            bookingData.put("userId", userId);
-		            bookingData.put("mobileNo", mobileNo);
+		        for (TestDriveBooking booking : bookings) {
+		        	AllBookingDataDto dto = new AllBookingDataDto();
 
-		            // Bike data - Fetch the bike details if present
-		            Long bikeId = booking.getBike() != null ? booking.getBike().getId() : null;
-		            if (bikeId != null) {
-		                Optional<AddBike> bikeOpt = bikeRepo.findById(bikeId);
-		                if (bikeOpt.isPresent()) {
-		                    AddBike bike = bikeOpt.get();
-		                    bikeData.put("bikeId", bikeId);
-		                    bikeData.put("brand", bike.getBrand());
-		                    bikeData.put("model", bike.getModels());
-		                    bikeData.put("verient", bike.getVeriant());
-		                    bikeData.put("price", bike.getPrice());
+		            // Populate user details
+		            if (booking.getUserRegistration() != null) {
+		                dto.setUserId(booking.getUserRegistration().getId());
+		            }
+		            dto.setMobileNo(booking.getMobileNo());
 
-		                    // Fetch bike owner details if present
-		                    Long bikeOwnerId = bike.getUser() != null ? bike.getUser().getId() : null;
-		                    if (bikeOwnerId != null) {
-		                        Optional<UserRegistration> bikeOwnerOpt = uesrrepo.findById(bikeOwnerId);
-		                        if (bikeOwnerOpt.isPresent()) {
-		                            String bikeOwnerMobileNo = bikeOwnerOpt.get().getMobileNo();
-		                            bikeData.put("bikeOwnerMobileNo", bikeOwnerMobileNo);
-		                        } else {
-		                            logger.warning("Bike owner not found for ID: " + bikeOwnerId);
-		                        }
-		                    }
-		                } else {
-		                    logger.warning("Bike not found for ID: " + bikeId);
+		            // Populate bike details
+		            if (booking.getBike() != null) {
+		                AddBike bike = booking.getBike();
+		                dto.setBikeId(bike.getId());
+		                dto.setBikeBrand(bike.getBrand());
+		                dto.setBikeModel(bike.getModels());
+		                dto.setBikeVerient(bike.getVeriant());
+		                dto.setBikePrice(bike.getPrice());
+
+		                // Populate bike owner details
+		                if (bike.getUser() != null) {
+		                    dto.setBikeOwnerMobileNo(bike.getUser().getMobileNo());
 		                }
 		            }
 
-		            bookingData.put("bike", bikeData);
-		            bookingList.add(bookingData);
-		        });
-
+		            bookingList.add(dto);
+		        }
 		    } catch (Exception e) {
-		        logger.severe("Error fetching booking data: " + e.getMessage());
+		        // Log the error
+		        Logger.getLogger(TestDriveBookingService.class.getName()).severe("Error fetching booking data: " + e.getMessage());
 		    }
 
-		    // Return the response wrapped in a map with the key "bookingsList"
-		    return Map.of("bookingsList", bookingList);
+		    return bookingList;
 		}
+
+	
+
 	
 }
