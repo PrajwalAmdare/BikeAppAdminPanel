@@ -33,16 +33,15 @@ public class MasterController {
 
 
 	@GetMapping("/getAllBrand")
-	public List<BrandMaster> getAllBrand(BrandMaster brandMaster) {
-		List<BrandMaster> data = masterService.findAllBrand();
-		return data;
+	public Map<String, List<BrandMaster>> getAllBrand(BrandMaster brandMaster) {
+	    List<BrandMaster> data = masterService.findAllBrand();
+	    return Map.of("Brands", data);
 	}
-	
-	
+
 	@GetMapping("/getAllModel")
-	public List<ModelMaster> getAllModel(ModelMaster modelMaster) {
-		List<ModelMaster> data = masterService.getAllModelMasterData();
-		return data;
+	public Map<String, List<ModelMaster>> getAllModel(ModelMaster modelMaster) {
+	    List<ModelMaster> data = masterService.getAllModelMasterData();
+	    return Map.of("models", data);
 	}
 
 	@PostMapping("/deleteBrand")
