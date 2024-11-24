@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.sellpurchase.bikeDekho.Dto.BrandResponse;
 import com.sellpurchase.bikeDekho.Entities.BrandMaster;
 import com.sellpurchase.bikeDekho.Entities.ModelMaster;
 import com.sellpurchase.bikeDekho.Repo.BrandMasterRepository;
@@ -27,9 +28,10 @@ public class MasterService {
 	}
 
 	public List<BrandMaster> findAllBrand() {
-		// TODO Auto-generated method stub
-		return brandMasterRepository.findAll();
-	}
+        // Fetch all Brand entities from the database
+		return  brandMasterRepository.findAll();
+		 
+    }
 
 	public int deleteBrand(Long id) {
 		// TODO Auto-generated method stub

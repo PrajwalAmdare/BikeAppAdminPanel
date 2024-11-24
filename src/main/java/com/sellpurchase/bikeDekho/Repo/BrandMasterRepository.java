@@ -5,6 +5,7 @@ import java.util.List;
 import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.sellpurchase.bikeDekho.Entities.BrandMaster;
@@ -19,7 +20,12 @@ public interface BrandMasterRepository extends JpaRepository<BrandMaster,Long>{
 
 	List<BrandMaster> findByfuelType(String fuelType);
 
-	
+	/*
+	 * @Query("SELECT b.brandName FROM BrandMaster b") List<String>
+	 * findAllBrandNames();
+	 */
+
+
 
 	//List<BrandMaster> findBymodel(String model);
 }
