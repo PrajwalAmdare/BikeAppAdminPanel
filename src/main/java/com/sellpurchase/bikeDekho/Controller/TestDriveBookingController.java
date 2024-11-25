@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sellpurchase.bikeDekho.Dto.AllBookingDataDto;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Dto.TestDriveBookingRequestDto;
 import com.sellpurchase.bikeDekho.Entities.TestDriveBooking;
 import com.sellpurchase.bikeDekho.Service.TestDriveBookingService;
@@ -35,12 +37,24 @@ public class TestDriveBookingController {
 	    }
 	 
 	 @GetMapping("/getAllBookingData")
-	 public ResponseEntity<Map<String, Object>> getAllBookings() {
+	 public ResponseEntity<ApiResponse<List<AllBookingDataDto>>> getAllBookings() {
 	     List<AllBookingDataDto> bookingList = testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
-	     
-	     // Wrap the list in a map with a custom key
-	     Map<String, Object> response = Map.of("bookingsList", bookingList);
-	     return ResponseEntity.ok(response);
+
+	     if (!bookingList.isEmpty()) {
+	         ApiResponse<List<AllBookingDataDto>> response = new ApiResponse<>(
+	             HttpStatus.OK,
+	             "Bookings fetched successfully",
+	             bookingList
+	         );
+	         return ResponseEntity.ok(response);
+	     } else {
+	         ApiResponse<List<AllBookingDataDto>> response = new ApiResponse<>(
+	             HttpStatus.NO_CONTENT,
+	             "No bookings found",
+	             bookingList
+	         );
+	         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+	     }
 	 }
 
 
