@@ -88,6 +88,7 @@ public class AddBikeController {
 	            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	        }
 	        // Merge existing details with new details
+	        bike.setVidharbhaFlag("YES");
 	        bike = updateBikeDetails(existingBike, bike);
 	    } else {
 	        // For new bike, set default warranty value
@@ -95,10 +96,7 @@ public class AddBikeController {
 	        bike.setStatusOfBike("Available");
 		    bike.setVidharbhaFlag("NO");
 	    }
-
-	    // Set default or updated values for both new and updated bikes
-	   
-
+	    
 	    // Set bike images, keeping old data if new images are not provided
 	    bike = isUpdate ? setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image)
 	                    : setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
@@ -284,4 +282,11 @@ public class AddBikeController {
 	    return response;
 	}
 
+	@GetMapping("/getAllCitys")
+	public Map<String , List<Statedistricts>> getAllCitys() {
+		List<Statedistricts> data = districtsMasterRepo.findAll();
+		Map<String,List<Statedistricts>> responce = new HashMap<>();
+		responce.put("AllCitys", data);
+		return responce;
+	}
 }
