@@ -45,6 +45,7 @@ public class AddBike implements Serializable {
     private Long buyerId;
     private String vidharbhaFlag;
     private String serviceWarrenty;
+    private String cityName;
 
 
     @ManyToOne
@@ -62,6 +63,18 @@ public class AddBike implements Serializable {
 
 
 
+
+	public String getCityName() {
+		return cityName;
+	}
+
+	public void setCityName(String cityName) {
+		this.cityName = cityName;
+	}
+
+	public static long getSerialversionuid() {
+		return serialVersionUID;
+	}
 
 	public String getServiceWarrenty() {
 		return serviceWarrenty;
