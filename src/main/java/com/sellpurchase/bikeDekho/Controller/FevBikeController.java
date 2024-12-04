@@ -52,10 +52,10 @@ public class FevBikeController {
 	}
 
 	@GetMapping("/getFavoriteBikesByUserId")
-	public ResponseEntity<Map<String, Object>> getFavoriteBikesByUserId(@RequestParam Long userId) {
+	public ResponseEntity<Map<String, Object>> getFavoriteBikesByUserId(@RequestParam Long userId, @RequestParam(required = false) String cityName) {
 	    Map<String, Object> response = new HashMap<>();
 	    try {
-	        List<FevBikeDTO> favoriteBikes = fevBikeService.getFavoriteBikesByBuyerId(userId);
+	        List<FevBikeDTO> favoriteBikes = fevBikeService.getFavoriteBikesByBuyerId(userId,cityName);
 	        response.put("bikesData", favoriteBikes);
 	        return ResponseEntity.ok().body(response);
 	    } catch (Exception e) {
