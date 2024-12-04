@@ -165,6 +165,9 @@ public class AddBikeController {
 	    if (newBike.getServiceWarrenty() != null && !newBike.getServiceWarrenty().isEmpty()) {
 	        existingBike.setServiceWarrenty(newBike.getServiceWarrenty());
 	    }
+	    if (newBike.getCityName() != null && !newBike.getCityName().isEmpty()) {
+	        existingBike.setCityName(newBike.getCityName());
+	    }
 
 	    return existingBike;
 	}

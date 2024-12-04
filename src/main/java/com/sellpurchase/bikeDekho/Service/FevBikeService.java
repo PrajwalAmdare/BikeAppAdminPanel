@@ -66,8 +66,8 @@ public class FevBikeService {
         }
 	}
 
-	public List<FevBikeDTO> getFavoriteBikesByBuyerId(Long userId) {
-	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBikeAndVidharbhaFlag("Available", "No"); // Retrieve bikes with status 'Available' and vidharbha_flag 'No'
+	public List<FevBikeDTO> getFavoriteBikesByBuyerId(Long userId, String cityName) {
+	    List<AddBike> availableBikes = bikeRepo.findByStatusOfBikeAndVidharbhaFlag("Available", "YES"); // Retrieve bikes with status 'Available' and vidharbha_flag 'No'
 	    List<FevBikeDTO> favoriteBikes = new ArrayList<>();
 
 	    for (AddBike bike : availableBikes) {
@@ -146,12 +146,6 @@ public class FevBikeService {
         if (variant != null && !variant.trim().isEmpty()) {
             bikeStream = bikeStream.filter(bike -> bike.getVeriant().equalsIgnoreCase(variant.trim()));
         }
-
-		/*
-		 * if (colour != null && !colour.trim().isEmpty()) { bikeStream =
-		 * bikeStream.filter(bike -> bike.getColour().equalsIgnoreCase(colour.trim()));
-		 * }
-		 */
 
         if (noOfOwner != null && !noOfOwner.trim().isEmpty()) {
             bikeStream = bikeStream.filter(bike -> bike.getNoOfOwner().equalsIgnoreCase(noOfOwner.trim()));
