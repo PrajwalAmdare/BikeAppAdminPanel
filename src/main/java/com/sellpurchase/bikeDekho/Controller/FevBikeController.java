@@ -166,43 +166,46 @@ public class FevBikeController {
 
 
 
-	@GetMapping("/universalSearchOfBikes")
-	public ResponseEntity<Map<String, Object>> searchBikes(@RequestParam(required = false) String search,
-	                                                      @RequestParam(required = false) Long userId) {
+	 @GetMapping("/universalSearchOfBikes")
+	 public ResponseEntity<Map<String, Object>> searchBikes(
+	         @RequestParam(required = false) String search,
+	         @RequestParam(required = false) Long userId,
+	         @RequestParam(required = false) String cityName) {
 
-	    List<AddBikeDTO> searchedBikes = fevBikeService.searchBikes(search, userId);
-	    
-	    Map<String, Object> response = new HashMap<>();
-	    response.put("bikesData", searchedBikes);
-	    
-	    return ResponseEntity.ok(response);
-	}
+	     List<AddBikeDTO> searchedBikes = fevBikeService.searchBikes(search, userId, cityName);
 
-	@GetMapping("/filterBikes")
-	public ResponseEntity<Map<String, Object>> filterBikes(
-	        @RequestParam Long userId,
-	        @RequestParam(required = false) String brand,
-	        @RequestParam(required = false) String fuel,
-	        @RequestParam(required = false) String models,
-	        @RequestParam(required = false) String variant,
-	        @RequestParam(required = false) String colour,
-	        @RequestParam(required = false) String noOfOwner,
-	        @RequestParam(required = false) Integer minYear,
-	        @RequestParam(required = false) Integer maxYear,
-	        @RequestParam(required = false) Double minPrice,
-	        @RequestParam(required = false) Double maxPrice,
-	        @RequestParam(required = false) Integer minDrivenKms,
-	        @RequestParam(required = false) Integer maxDrivenKms) {
+	     Map<String, Object> response = new HashMap<>();
+	     response.put("bikesData", searchedBikes);
 
-	    List<AddBikeDTO> result = fevBikeService.filterBikes(
-	            brand, fuel, models, variant, colour, noOfOwner,
-	            minYear, maxYear, minPrice, maxPrice, minDrivenKms, maxDrivenKms, userId
-	    );
+	     return ResponseEntity.ok(response);
+	 }
 
-	    Map<String, Object> response = new HashMap<>();
-	    response.put("bikesData", result);
+	 @GetMapping("/filterBikes")
+	 public ResponseEntity<Map<String, Object>> filterBikes(
+	         @RequestParam Long userId,
+	         @RequestParam(required = false) String brand,
+	         @RequestParam(required = false) String fuel,
+	         @RequestParam(required = false) String models,
+	         @RequestParam(required = false) String variant,
+	         @RequestParam(required = false) String colour,
+	         @RequestParam(required = false) String noOfOwner,
+	         @RequestParam(required = false) Integer minYear,
+	         @RequestParam(required = false) Integer maxYear,
+	         @RequestParam(required = false) Double minPrice,
+	         @RequestParam(required = false) Double maxPrice,
+	         @RequestParam(required = false) Integer minDrivenKms,
+	         @RequestParam(required = false) Integer maxDrivenKms,
+	         @RequestParam(required = false) String cityName) { 
 
-	    return ResponseEntity.ok(response);
-	}
+	     List<AddBikeDTO> result = fevBikeService.filterBikes(
+	             brand, fuel, models, variant, colour, noOfOwner,
+	             minYear, maxYear, minPrice, maxPrice, minDrivenKms, maxDrivenKms, userId, cityName
+	     );
+
+	     Map<String, Object> response = new HashMap<>();
+	     response.put("bikesData", result);
+
+	     return ResponseEntity.ok(response);
+	 }
 
 }
