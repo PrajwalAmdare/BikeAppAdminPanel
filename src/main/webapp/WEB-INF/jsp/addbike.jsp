@@ -116,7 +116,7 @@
 						</div>
 					</div>
 
-						<div class="col-lg-3">
+						<!-- <div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Colour</label> <select id="colour"
 								name="colour" required="required"
@@ -125,7 +125,7 @@
 								<option value="Blue">Blue</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -138,7 +138,7 @@
 						<div class="d-flex flex-column formFields">
 							<label for="">Fuel</label> <select id="fuelType" name="fuelType"
 								required="required" class="form-control selectField"
-								onchange="getBrandByFuelType();">
+								onchange="fetchBrandsByFuelType();">
 								<option>Select Fuel Type</option>
 								<option value="Petrol">Petrol</option>
 								<option>Electric (EV)</option>
@@ -158,7 +158,7 @@
 								<div class="content" id="contentBrand">
 									<div class="search">
 										<input type="text" class="m-0" name="brand" id="brandInput"
-											placeholder="Search Brand" />
+											placeholder="Search Brand"  oninput="filterDropdown(this, '#contentBrand .options')" />
 									</div>
 									<ul class="options">
 
@@ -327,7 +327,7 @@
 						</div>
 					</div>
 
-					<div class="col-lg-3">
+				<!-- 	<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Select State</label> <select id="state"
 								name="state" required="required"
@@ -356,7 +356,7 @@
 								<option value="NO">NO</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 				</div>
 
 				<div class="row mt-4">

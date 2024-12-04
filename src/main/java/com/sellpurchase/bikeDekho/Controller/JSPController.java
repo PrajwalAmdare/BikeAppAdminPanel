@@ -84,4 +84,14 @@ public class JSPController {
 	public String getViewOfBikeEnquiry() {
 		return "getViewOfBikeEnquiry";
 	}
+	
+	@GetMapping("/testDriveBooking")
+	public String getTestDriveBookingData() {
+	    return "testDriveBooking";
+	}
+	
+	@GetMapping("/updateOrBlockBike")
+	public String getupdateOrBlockBike() {
+	    return "updateOrBlockBike";
+	}
 }

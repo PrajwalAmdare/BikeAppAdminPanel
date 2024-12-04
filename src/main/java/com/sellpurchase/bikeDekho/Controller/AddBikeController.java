@@ -71,6 +71,7 @@ public class AddBikeController {
 	    // Set the UserRegistration reference
 	    UserRegistration user = userService.findUserById(userId);
 	    if (user == null) {
+	    	
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User not found", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }

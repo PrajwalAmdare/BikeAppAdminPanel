@@ -23,7 +23,7 @@ $(document).ready(function() {
                     const bike1imagePreview = value.bike1imageName ? `uploads/${value.bike1imageName}` : '';
                     const bike2imagePreview = value.bike2imageName ? `uploads/${value.bike2imageName}` : '';
                     return (
-                        `<tr style="text-align: center">
+                        `<tr style="text-align:">
                             <td>${j++}</td>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
@@ -36,14 +36,8 @@ $(document).ready(function() {
                             <td>${value.price}</td>
                             <td>${value.userPhoneNo}</td>
                             <td>
-                                <a href="#" class="view-details" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                    data-bike1imagePreview="${bike1imagePreview}" data-veriant="${value.veriant}"
-                                    data-year="${value.year}" data-brand="${value.brand}" data-price="${value.price}"
-                                    data-models="${value.models}" data-engine="${value.engineNo}" data-chassis="${value.chassisNo}"
-                                    data-regstate="${value.regState}" data-vehicleno="${value.vehicalNo}" data-kms="${value.drivenKms}"
-                                    data-colour="${value.colour}" data-mileage="${value.milliage}" data-sellername="${value.sellername}"
-                                    data-phonenumber="${value.phoneNo}" data-email="${value.email}" data-location="${value.location}">
-                                    <i class="fas fa-eye" type="button" style="padding-right: 10px;"></i>
+                                <a href="updateOrBlockBike" 
+                                    <button class="btn btn-success">Update</button>
                                 </a>
                             </td>
                         </tr>`
@@ -60,7 +54,7 @@ $(document).ready(function() {
     }
     populateEnquiryDetails();
 
-    $(document).on("click", ".view-details", function() {
+ /*   $(document).on("click", ".view-details", function() {
         // Set the image source directly from data attribute
         $("#bike1imagePreview").attr("src", $(this).data("bike1imageName"));
         $("#veriant").text($(this).data("veriant"));
@@ -79,7 +73,7 @@ $(document).ready(function() {
         $("#phoneNo").text($(this).data("phonenumber"));
         $("#email").text($(this).data("email"));
         $("#location").text($(this).data("location"));
-    });
+    });*/
 });
 
 

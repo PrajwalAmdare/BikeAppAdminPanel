@@ -119,7 +119,7 @@ pageEncoding="ISO-8859-1"%>
 			  >
 				<option>Select Fuel Type</option>
 				<option>Petrol</option>
-				<option>Electric (EV)</option>
+				<option>Electric(EV)</option>
 			  </select>
 			</div>
 		  </div>
