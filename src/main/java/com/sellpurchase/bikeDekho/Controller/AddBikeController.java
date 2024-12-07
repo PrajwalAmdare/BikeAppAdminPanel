@@ -71,6 +71,7 @@ public class AddBikeController {
 	    // Set the UserRegistration reference
 	    UserRegistration user = userService.findUserById(userId);
 	    if (user == null) {
+	    	
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User not found", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
@@ -212,13 +213,19 @@ public class AddBikeController {
 	// GET ALL seller DATA
 
 	@GetMapping("/getAllBikesData")
-	@ResponseBody
-	public List<AddBike> getAllBikesData(AddBike bike) {
-		List<AddBike> data = bikeSellerService.getAllBickSellerData();
-
-		return data;
-	}
 	
+	
+	public Map<String, Object> getAllBikesData() {
+	    List<Map<String, Object>> bikes = bikeSellerService.getAllBikesData();
+
+	    // Prepare the response structure
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("status", "success");
+	    response.put("message", "Bike data retrieved successfully");
+	    response.put("data", bikes);
+
+	    return response;
+	}
 
 	// delete seller By ID
 

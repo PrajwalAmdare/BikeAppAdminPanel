@@ -52,36 +52,24 @@
 						<div class="d-flex flex-column formFields">
 							<label for="exampleFormControlSelect1">Records</label>
 							<select class="form-control selectField" id="exampleFormControlSelect1">
-								<option>1</option>
-								<option>2</option>
-								<option>3</option>
-								<option>4</option>
-								<option>5</option>
+								<option>10</option>
+								<option>50</option>
+								<option>100</option>
+								<option>200</option>
+								<option>300</option>
+								<option>400</option>
+								<option>500</option>
+								<option>700</option>
+								<option>1000</option>
+								
 							</select>
 						</div>
 					</div>
+					
 					<div class="col-lg-2">
 						<div class="d-flex flex-column formFields">
-							<label for="">Enter User</label>
-							<input type="text" name="" id="searchName" placeholder="Search By Buyer" oninput="searchByColumn(1, 'searchName');">
-						</div>
-					</div>
-					<div class="col-lg-2">
-						<div class="d-flex flex-column formFields">
-							<label for="">Enter Name</label>
-							<input type="text" name="" id="searchDob" placeholder="Search By DOB" oninput="searchByColumn(2, 'searchDob');">
-						</div>
-					</div>
-					<div class="col-lg-2">
-						<div class="d-flex flex-column formFields">
-							<label for="">Enter Name</label>
-							<input type="text" name="" id="searchEmail" placeholder="Search By Email" oninput="searchByColumn(3, 'searchEmail');">
-						</div>
-					</div>
-					<div class="col-lg-2">
-						<div class="d-flex flex-column formFields">
-							<label for="">Enter Name</label>
-							<input type="text" name="" id="searchMobile" placeholder="Search By Mobile" oninput="searchByColumn(4, 'searchMobile');">
+							<label for="">Enter Mobile No</label>
+							<input type="text" name="" id="searchMobile" placeholder="Search By Mobile" oninput="searchByColumn(2, 'searchMobile');">
 						</div>
 					</div>
 				</div>
@@ -155,11 +143,10 @@
 									<thead class='table-light' style="position: sticky; top: 0; left: 0;">
 										<tr style="font-family: 'Poppins', sans-serif;text-align: center;">
 											<th scope='col'>Sr No</th>
-											<th scope='col'>User Name</th>
-											<th scope='col'>Date of Birth</th>
-											<th scope='col'>Email Id</th>
+											<th scope='col'>User ID</th>
+											
 											<th scope="col">Mobile No</th>
-											<th scope="col">Location</th>
+											
 											<th scope='col'>Action</th>
 										</tr>
 									</thead>

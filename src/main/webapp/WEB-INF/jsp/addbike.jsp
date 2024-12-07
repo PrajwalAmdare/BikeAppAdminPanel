@@ -25,6 +25,8 @@
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <style>
@@ -108,6 +110,26 @@
 						</div>
 					</div>
 
+                    <div class="col-lg-3">
+    <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+        <label>City-Name</label>
+        <div class="position-relative">
+            <div class="select-btn1" style="cursor: pointer;">
+                <span name="cityName" id="cityNameId">Select City</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+            <div class="content" id="contentCityName" style="display: none;">
+                <div class="search">
+                    <input type="text" id="city-search"  class="m-0" placeholder="Search City" />
+                </div>
+                <ul class="options" id="city-options">
+                    <!-- Options will be dynamically added here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Enter Location</label> <input type="text"
@@ -116,7 +138,7 @@
 						</div>
 					</div>
 
-						<div class="col-lg-3">
+						<!-- <div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Colour</label> <select id="colour"
 								name="colour" required="required"
@@ -125,7 +147,7 @@
 								<option value="Blue">Blue</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -138,10 +160,10 @@
 						<div class="d-flex flex-column formFields">
 							<label for="">Fuel</label> <select id="fuelType" name="fuelType"
 								required="required" class="form-control selectField"
-								onchange="getBrandByFuelType();">
+								onchange="fetchBrandsByFuelType();">
 								<option>Select Fuel Type</option>
 								<option value="Petrol">Petrol</option>
-								<option>Electric (EV)</option>
+								<option>Electric(EV)</option>
 							</select>
 						</div>
 					</div>
@@ -152,15 +174,15 @@
 							<label>Brand</label>
 							<div class="position-relative">
 								<div class="select-btn2">
-									<span >Select Brand</span> <i
+									<span name="brand" id="brandInput" >Select Brand</span> <i
 										class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentBrand">
 									<div class="search">
-										<input type="text" class="m-0" name="brand" id="brandInput"
-											placeholder="Search Brand" />
+										<input type="text" class="m-0" 
+											placeholder="Search Brand"  id="brand-search" />
 									</div>
-									<ul class="options">
+									<ul class="options" id="brand-options">
 
 									</ul>
 								</div>
@@ -173,17 +195,15 @@
 							<label>Model</label>
 							<div class="position-relative">
 								<div class="select-btn3">
-									<span>Select Model</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="models" id="models">Select Model</span> <i class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentModel">
 									<div class="search">
-										<input type="text" class="m-0" />
+										<input type="text" id="model-search" 
+										class="m-0" />
 									</div>
-									<ul class="options">
-										<li>apple</li>
-										<li>apple</li>
-										<li>apple</li>
-										<li>apple</li>
+									<ul class="options" id="model-options">
+										
 									</ul>
 								</div>
 							</div>
@@ -196,17 +216,14 @@
 							<label>Variant</label>
 							<div class="position-relative">
 								<div class="select-btn4">
-									<span>Select Variant</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="veriant" id="veriant">Select Variant</span> <i class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentVariant">
 									<div class="search">
-										<input type="text" class="m-0" />
+										<input type="text" class="m-0" id="verient-search" />
 									</div>
-									<ul class="options">
-										<li>apple</li>
-										<li>apple</li>
-										<li>apple</li>
-										<li>apple</li>
+									<ul class="options" id="verient-options">
+										
 									</ul>
 								</div>
 							</div>
@@ -288,8 +305,8 @@
 							<label for="">Insurance Validation</label> <select id="insurance"
 								name="insurance" required="required"
 								class="form-control selectField">
-								<option value="yes">Yes</option>
-								<option value="no">No</option>
+								<option value="Yes">Yes</option>
+								<option value="No">No</option>
 							</select>
 						</div>
 					</div>
@@ -311,11 +328,11 @@
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">No.Of Owner</label> <select id="fuel" name="fuel"
+							<label for="">No.Of Owner</label> <select id="noOfOwner" name="noOfOwner"
 								required="required" class="form-control selectField">
-								<option value="1st Ownership">1st Ownership</option>
-								<option value="2nd Ownership">2nd Ownership</option>
-								<option value="3rd Ownership">3rd Ownership and Above</option>
+								<option value="1st owner">1st Ownership</option>
+								<option value="2nd owner">2nd Ownership</option>
+								<option value="Other">3rd Ownership and Above</option>
 							</select>
 						</div>
 					</div>
@@ -327,7 +344,7 @@
 						</div>
 					</div>
 
-					<div class="col-lg-3">
+				<!-- 	<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Select State</label> <select id="state"
 								name="state" required="required"
@@ -356,7 +373,7 @@
 								<option value="NO">NO</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 				</div>
 
 				<div class="row mt-4">
@@ -448,6 +465,102 @@
 	</main>
 	<script src="js/adminscript.js"></script>
 	<script src="js/addbike.js"></script>
+<script type="text/javascript">
+function filterCitys() {
+    var filter = $("#city-search").val().toLowerCase();
+
+    // First, show all options (reset visibility)
+    $("#city-options li").each(function() {
+        var item = $(this).data("value"); // Get the value from the data-value attribute
+
+        // Ensure that the item is defined and has a valid value
+        if (item && item.toLowerCase().indexOf(filter) > -1) {
+            $(this).show(); // Show the item if it matches the filter
+        } else {
+            $(this).hide(); // Hide the item if it doesn't match the filter
+        }
+    });
+}
+
+// Trigger filterCitys when the input changes
+$("#city-search").on("input", function() {
+    filterCitys();
+});
+</script>
+
+<script type="text/javascript">
+function filterBrands() {
+    var filter = $("#brand-search").val().toLowerCase();
+
+    // First, show all options (reset visibility)
+    $("#brand-options li").each(function() {
+        var item = $(this).data("value"); // Get the value from the data-value attribute
+
+        // Ensure that the item is defined and has a valid value
+        if (item && item.toLowerCase().indexOf(filter) > -1) {
+            $(this).show(); // Show the item if it matches the filter
+        } else {
+            $(this).hide(); // Hide the item if it doesn't match the filter
+        }
+    });
+}
+
+// Trigger filterCitys when the input changes
+$("#brand-search").on("input", function() {
+	filterBrands();
+});
+</script>
+
+<script type="text/javascript">
+function filterModels() {
+    var filter = $("#model-search").val().toLowerCase();
+
+    // First, show all options (reset visibility)
+    $("#model-options li").each(function() {
+        var item = $(this).data("value"); // Get the value from the data-value attribute
+
+        // Ensure that the item is defined and has a valid value
+        if (item && item.toLowerCase().indexOf(filter) > -1) {
+            $(this).show(); // Show the item if it matches the filter
+        } else {
+            $(this).hide(); // Hide the item if it doesn't match the filter
+        }
+    });
+}
+
+// Trigger filterCitys when the input changes
+$("#model-search").on("input", function() {
+	filterModels();
+});
+</script>
+
+<script type="text/javascript">
+function filterVerient() {
+    var filter = $("#verient-search").val().toLowerCase();
+
+    // First, show all options (reset visibility)
+    $("#verient-options li").each(function() {
+        var item = $(this).data("value"); // Get the value from the data-value attribute
+
+        // Ensure that the item is defined and has a valid value
+        if (item && item.toLowerCase().indexOf(filter) > -1) {
+            $(this).show(); // Show the item if it matches the filter
+        } else {
+            $(this).hide(); // Hide the item if it doesn't match the filter
+        }
+    });
+}
+
+// Trigger filterCitys when the input changes
+$("#verient-search").on("input", function() {
+	filterVerient();
+});
+</script>
+
+
+
+
+
 
 
 </body>

@@ -32,12 +32,14 @@ $(document).ready(function () {
       type: "GET",
       contentType: "application/json",
       url: "getAllBrand",
-      success: function (data) {
-        console.log(JSON.stringify(data));
-        $("#tablebodydata").empty();
-        const tableData1 = data
-          .map(function (value, index) {
-            return `
+      success: function (response) {
+        if (response.status === "OK" && response.data) {
+          console.log(JSON.stringify(response));
+          $("#tablebodydata").empty();
+
+          const tableData1 = response.data
+            .map(function (value, index) {
+              return `
                         <tr>
                             <td>${index + 1}</td>
                             <td style="color: #c06c84; font-weight: 600;">${
@@ -46,26 +48,31 @@ $(document).ready(function () {
                             <td class='text-primary' style="font-weight: 600;">${
                               value.brand
                             }</td>
-                            
                             <td>
                                 <button onclick="deleteBrandById(${
                                   value.id
                                 })" class="fa fa-trash-o" style="font-size:15px;border:none;color:red;"></button>
                             </td>
                         </tr>`;
-          })
-          .join("");
+            })
+            .join("");
 
-        $("#tablebodydata").html(tableData1);
+          $("#tablebodydata").html(tableData1);
+        } else {
+          console.error("Unexpected response format", response);
+          alert("Failed to fetch brands: " + response.message);
+        }
       },
       error: function (xhr, status, error) {
-        console.error("Error fetching Feature data", error);
-        alert("Error fetching Feature data: " + error); // Provide more specific error message
+        console.error("Error fetching brands", error);
+        alert("Error fetching brands: " + error); // Provide more specific error message
       },
     });
   }
-  getAllBrands(brand);
+
+  getAllBrands();
 });
+
 
 function deleteBrandById(id) {
   const obj = {
@@ -93,32 +100,35 @@ function deleteBrandById(id) {
 
 // get brand by fuelType
 
-function getBrandByFuelType(){
-    var selectedBrand = $("#fuelType").val();
+function getBrandByFuelType() {
+    var selectedFuelType = $("#fuelType").val();
   
     $.ajax({
         type: "GET",
-        url : "getBrandByFuelType",
-        data: { fuelType: selectedBrand },
-        success: function(data){
-            console.log(data);
+        url: "getBrandByFuelType",
+        data: { fuelType: selectedFuelType },
+        success: function(response) {
+            console.log(response);
             $("#brand").empty();
-             $("#brand").append(`<option value="">Select Brand</option>`);
-            if (Array.isArray(data)) {
-                data.forEach(function(item) {
-                    $("#brand").append(`<option value="${item.brand}">${item.brand}</option>`);
+            $("#brand").append(`<option value="">Select Brand</option>`);
+
+            // Check if the response contains the 'allBrands' property and is an array
+            if (response && Array.isArray(response.allBrands)) {
+                response.allBrands.forEach(function(brand) {
+                    $("#brand").append(`<option value="${brand}">${brand}</option>`);
                 });
             } else {
-                console.error('Unexpected data format:', data);
-                alert("Error: Unexpected data format");
+                console.error('Unexpected response format:', response);
+                alert("Error: Unexpected response format");
             }
         },
         error: function(xhr, status, error) {
-            console.error('Error fetching brand data for dropdown', error);
-            alert("Error fetching item data: " + error);
+            console.error('Error fetching brand data for dropdown:', error);
+            alert("Error fetching brand data: " + error);
         }
     });
 }
+
 
 $(document).ready(function () {
   $("#saveModel").click(function (event) {

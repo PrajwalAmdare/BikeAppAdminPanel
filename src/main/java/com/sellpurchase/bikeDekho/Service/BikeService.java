@@ -1,7 +1,9 @@
 package com.sellpurchase.bikeDekho.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -75,6 +77,38 @@ public class BikeService {
 	public boolean existsBikeById(Long id) {
 		// TODO Auto-generated method stub
 		return bikeSellerRepo.existsById(id);
+	}
+
+	public List<Map<String, Object>> getAllBikesData() {
+		 List<Object[]> results = bikeSellerRepo.findAllBikesWithImagesAndMobileNo();
+		    List<Map<String, Object>> bikesWithDetails = new ArrayList<>();
+
+		    for (Object[] row : results) {
+		        AddBike bike = (AddBike) row[0]; // AddBike entity
+		        String mobileNo = (String) row[1]; // Mobile number
+
+		        // Create a response map with bike details, images, and mobile number
+		        Map<String, Object> bikeData = new HashMap<>();
+		        bikeData.put("id", bike.getId());
+		        bikeData.put("brand", bike.getBrand());
+		        bikeData.put("models", bike.getModels());
+		        bikeData.put("location", bike.getLocation());
+		        bikeData.put("year", bike.getYear());
+		        bikeData.put("cityName", bike.getCityName());
+		        bikeData.put("price", bike.getPrice());
+		        
+		        bikeData.put("mobileNo", mobileNo);
+
+		        // Add images
+		        bikeData.put("bike1imageName", bike.getBike1imageName());
+		        bikeData.put("bike2imageName", bike.getBike2imageName());
+		        bikeData.put("bike3imageName", bike.getBike3imageName());
+		        bikeData.put("bike4imageName", bike.getBike4imageName());
+
+		        bikesWithDetails.add(bikeData);
+		    }
+
+		    return bikesWithDetails;
 	}
 
 	
