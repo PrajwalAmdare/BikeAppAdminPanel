@@ -42,7 +42,7 @@ public class AddBike implements Serializable {
     private String statusOfBike;
     private String soldPlatform;
     private String finalAmount;
-    private Long buyerId;
+    private Long   buyerId;
     private String vidharbhaFlag;
     private String serviceWarrenty;
     private String cityName;

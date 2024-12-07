@@ -175,6 +175,16 @@ pageEncoding="ISO-8859-1"%>
             <span style="font-family: 'Poppins', sans-serif">Add Own Bike</span>
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="testDriveBooking"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-regular fa-address-book" style="color: #9f1e49;"></i>
+            <span style="font-family: 'Poppins', sans-serif">Test Drive Booking List</span>
+          </a>
+        </li>
 
         <li class="nav-item">
           <a

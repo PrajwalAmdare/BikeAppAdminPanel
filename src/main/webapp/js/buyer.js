@@ -10,11 +10,10 @@ function getAllBuyersData() {
 				const tableData1 = data.map(function(value, index) {
 					return `<tr>
                             <td style="text-align: center; font-size: 17px;">${index + 1}</td>
-                            <td style="text-align: center; font-size: 17px;">${value.fullName}</td>
-                            <td style="text-align: center; font-size: 17px;">${value.dateOfBirth}</td>
-                            <td style="text-align: center; font-size: 17px;">${value.email}</td>
+                            <td style="text-align: center; font-size: 17px;">${value.id}</td>
+                            
                             <td style="text-align: center; font-size: 17px;">${value.mobileNo}</td>
-                            <td style="text-align: center; font-size: 17px;">${value.address}</td>
+                           
                             <td style="text-align: center;">
                                 <button onclick="deleteBuyerById(${value.id})" class="fa fa-trash-o" style="font-size:15px;border:none;color:red;"></button>
                             </td>
@@ -75,4 +74,28 @@ function searchByColumn(columnIndex, inputId) {
             }
         }
     }
+}
+
+// Event Listener for Records Dropdown
+document.getElementById("exampleFormControlSelect1").addEventListener("change", function () {
+    const selectedValue = parseInt(this.value); // Get the selected number of records
+    filterTable(selectedValue); // Call the filter function with the selected value
+});
+
+/**
+ * Function to filter and display table rows based on the selected number of records.
+ * @param {number} recordsToShow - The number of records to display.
+ */
+function filterTable(recordsToShow) {
+    const tableBody = document.getElementById("tableBodyBuyer");
+    const allRows = tableBody.querySelectorAll("tr"); // Get all rows in the table body
+
+    // Loop through all rows and show/hide based on the index
+    allRows.forEach((row, index) => {
+        if (index < recordsToShow) {
+            row.style.display = ""; // Show the row
+        } else {
+            row.style.display = "none"; // Hide the row
+        }
+    });
 }

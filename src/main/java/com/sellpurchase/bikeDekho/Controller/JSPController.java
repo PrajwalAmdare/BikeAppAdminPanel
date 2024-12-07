@@ -90,4 +90,13 @@ public class JSPController {
 		return "advertisement";
 	}
 	
+	@GetMapping("/testDriveBooking")
+	public String getTestDriveBookingData() {
+	    return "testDriveBooking";
+	}
+	
+	@GetMapping("/updateOrBlockBike")
+	public String getupdateOrBlockBike() {
+	    return "updateOrBlockBike";
+	}
 }

@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1" />
-<title>Update Bike</title>
+<title>Add Own Bike</title>
 <link rel="stylesheet" href="css/admin.css" />
 <script src="https://kit.fontawesome.com/ae73087723.js"
 	crossorigin="anonymous"></script>
@@ -87,18 +87,20 @@
 	<jsp:include page="header.jsp"></jsp:include>
 	<main id="main" class="main">
 		<div class="pagetitle">
-			<h1>Update Bike</h1>
+			<h1>Add Own Bike</h1>
 			<nav>
 				<ol class="breadcrumb">
 					<li class="breadcrumb-item"><a href="/"> <i
 							class="fa-regular fa-address-book"></i>
 					</a></li>
-					<li class="breadcrumb-item action">Update Bike</li>
+					<li class="breadcrumb-item action">Add Own Bike</li>
 				</ol>
 			</nav>
 		</div>
 		<div>
 			<form id="formid">
+			
+			<input type="hidden"  id="bikeId" name="id">
 				<div class="row">
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -108,6 +110,27 @@
 						</div>
 					</div>
 
+
+                        <div class="col-lg-3">
+    <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
+        <label>City-Name</label>
+        <div class="position-relative">
+            <div class="select-btn1" style="cursor: pointer;">
+                <span name="cityName" id="cityNameId">Select City</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+            <div class="content" id="contentCityName" style="display: none;">
+                <div class="search">
+                    <input type="text" id="city-search"  class="m-0" placeholder="Search City" />
+                </div>
+                <ul class="options" id="city-options">
+                    <!-- Options will be dynamically added here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Enter Location</label> <input type="text"
@@ -116,16 +139,7 @@
 						</div>
 					</div>
 
-						<div class="col-lg-3">
-						<div class="d-flex flex-column formFields">
-							<label for="">Colour</label> <select id="colour"
-								name="colour" required="required"
-								class="form-control selectField">
-								<option value=""> Select Colour</option>
-								<option value="Blue">Blue</option>
-							</select>
-						</div>
-					</div>
+						
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -138,7 +152,7 @@
 						<div class="d-flex flex-column formFields">
 							<label for="">Fuel</label> <select id="fuelType" name="fuelType"
 								required="required" class="form-control selectField"
-								onchange="getBrandByFuelType();">
+								>
 								<option>Select Fuel Type</option>
 								<option value="Petrol">Petrol</option>
 								<option>Electric (EV)</option>
@@ -152,15 +166,15 @@
 							<label>Brand</label>
 							<div class="position-relative">
 								<div class="select-btn2">
-									<span >Select Brand</span> <i
+									<span name="brand" id="brandInput" >Select Brand</span> <i
 										class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentBrand">
 									<div class="search">
-										<input type="text" class="m-0" name="brand" id="brandInput"
-											placeholder="Search Brand" />
+										<input type="text" class="m-0" 
+											placeholder="Search Brand"  id="brand-search" />
 									</div>
-									<ul class="options">
+									<ul class="options" id="brand-options">
 
 									</ul>
 								</div>
@@ -173,13 +187,14 @@
 							<label>Model</label>
 							<div class="position-relative">
 								<div class="select-btn3">
-									<span>Select Model</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="models" id="models">Select Model</span> <i class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentModel">
 									<div class="search">
-										<input type="text" class="m-0" />
+										<input type="text" id="model-search" 
+										class="m-0" />
 									</div>
-									<ul class="options">
+									<ul class="options" id="model-options">
 										
 									</ul>
 								</div>
@@ -193,17 +208,24 @@
 							<label>Variant</label>
 							<div class="position-relative">
 								<div class="select-btn4">
-									<span>Select Variant</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="veriant" id="veriant">Select Variant</span> <i class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentVariant">
 									<div class="search">
-										<input type="text" class="m-0" />
+										<input type="text" class="m-0" id="verient-search" />
 									</div>
-									<ul class="options">
+									<ul class="options" id="verient-options">
 										
 									</ul>
 								</div>
 							</div>
+						</div>
+					</div>
+					<div class="col-lg-3">
+						<div class="d-flex flex-column formFields">
+							<label for="">Update Service Warranty</label> <input type="text"
+								name="serviceWarrenty" id="serviceWarrenty" required="required"
+								placeholder="Enter Vehicle No" />
 						</div>
 					</div>
 
@@ -282,8 +304,9 @@
 							<label for="">Insurance Validation</label> <select id="insurance"
 								name="insurance" required="required"
 								class="form-control selectField">
-								<option value="yes">Yes</option>
-								<option value="no">No</option>
+								<option>Select Yes/No</option>
+								<option value="Yes">Yes</option>
+								<option value="No">No</option>
 							</select>
 						</div>
 					</div>
@@ -305,11 +328,12 @@
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">No.Of Owner</label> <select id="fuel" name="fuel"
+							<label for="">No.Of Owner</label> <select id="noOfOwner" name="noOfOwner"
 								required="required" class="form-control selectField">
-								<option value="1st Ownership">1st Ownership</option>
-								<option value="2nd Ownership">2nd Ownership</option>
-								<option value="3rd Ownership">3rd Ownership and Above</option>
+								<option>Select No Of Owner</option>
+								<option value="1st owner">1st Ownership</option>
+								<option value="2nd owner">2nd Ownership</option>
+								<option value="other">3rd Ownership and Above</option>
 							</select>
 						</div>
 					</div>
@@ -321,31 +345,15 @@
 						</div>
 					</div>
 
-					<div class="col-lg-3">
-						<div class="d-flex flex-column formFields">
-							<label for="">Select State</label> <select id="state"
-								name="state" required="required"
-								onchange="getDistrictAccordingToState();"
-								class="form-control selectField">
-								<option value="">Select State</option>
-							</select>
-						</div>
-					</div>
+					
 
+					
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">Select District</label> <select id="district"
-								name="district" required="required"
+							<label for="">Show Bike On App (Yes/No)</label> <select id="vidharbhaFlag"
+								name="vidharbhaFlag" required="required"
 								class="form-control selectField">
-								<option value="">Select District</option>
-							</select>
-						</div>
-					</div>
-					<div class="col-lg-3">
-						<div class="d-flex flex-column formFields">
-							<label for="">From Vidarbha</label> <select id="isInVidharbha"
-								name="isInVidharbha" required="required"
-								class="form-control selectField">
+								<option>Select YES/NO</option>
 								<option value="YES"> YES</option>
 								<option value="NO">NO</option>
 							</select>
@@ -434,14 +442,15 @@
 				</div>
 				<div class="row">
 					<div class="col-12 text-center">
-						<button id="saveBtn" class="btnStyle bg-primary">Save</button>
+						<button id="updateBtn" class="btnStyle bg-success mx-3">Update</button>
+						<button id="deleteBtn" class="btnStyle bg-danger mx-3">Block</button>
 					</div>
 				</div>
 			</form>
 		</div>
 	</main>
 	<script src="js/adminscript.js"></script>
-	<script src="js/updatebike.js"></script>
+	<script src="js/updateBikeData.js"></script>
 
 
 </body>

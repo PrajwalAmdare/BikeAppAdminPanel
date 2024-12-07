@@ -39,5 +39,8 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 
 	List<AddBike> findByStatusOfBikeAndVidharbhaFlag(String status, String flag);
 
+	@Query("SELECT b, u.mobileNo FROM AddBike b JOIN b.user u WHERE b.user.id = u.id")
+	List<Object[]> findAllBikesWithImagesAndMobileNo();
+
 
 }
