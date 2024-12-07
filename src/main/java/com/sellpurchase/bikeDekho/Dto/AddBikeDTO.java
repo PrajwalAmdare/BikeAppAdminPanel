@@ -45,7 +45,7 @@ public class AddBikeDTO {
         this.location = bike.getLocation();
         this.vehicalNo = bike.getVehicalNo();
         this.price = bike.getPrice();
-       
+        this.cityName = bike.getCityName();
         this.insurance = bike.getInsurance();
         this.bike1imageName = bike.getBike1imageName();
         this.bike2imageName = bike.getBike2imageName();
@@ -66,6 +66,14 @@ public class AddBikeDTO {
         this.vidharbhaFlag = bike.getVidharbhaFlag();
         
     }
+
+	public String getCityName() {
+		return cityName;
+	}
+
+	public void setCityName(String cityName) {
+		this.cityName = cityName;
+	}
 
 	public String getServiceWarrenty() {
 		return serviceWarrenty;
