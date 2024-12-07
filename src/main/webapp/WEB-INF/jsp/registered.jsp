@@ -108,10 +108,10 @@
                       <tr style="font-family: 'Poppins', sans-serif">
                         <th>Sr No</th>
                         <th>Vehicle</th>
-                        <th>Customer</th>
+                        <th>Mobile No</th>
                         <th>Year of Purchase</th>
                         <th>Price</th>
-                        <th>Mobile No</th>
+                        <th>City Name</th>
                         <th>Show More Details</th>
                       </tr>
                     </thead>

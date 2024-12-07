@@ -41,5 +41,8 @@ public interface BikeRepo extends JpaRepository<AddBike, Long> {
 		       "AND (:cityName IS NULL OR :cityName = '' OR b.cityName = :cityName)")
 		List<AddBike> findByStatusOfBikeAndVidharbhaFlag(@Param("status") String status, @Param("flag") String flag);
 
+	@Query("SELECT b, u.mobileNo FROM AddBike b JOIN b.user u WHERE b.user.id = u.id")
+	List<Object[]> findAllBikesWithImagesAndMobileNo();
+
 
 }

@@ -33,6 +33,7 @@ public class AddBikeDTO {
     private String vidharbhaFlag;
     private boolean likedByUser;
     private String serviceWarrenty;
+    private String cityName;
 
     public AddBikeDTO(AddBike bike, boolean likedByUser) {
         this.id = bike.getId();
@@ -61,7 +62,7 @@ public class AddBikeDTO {
         this.finalAmount = bike.getFinalAmount();
         this.likedByUser = likedByUser;
         this.buyerId = bike.getBuyerId();
-       
+       this.cityName = bike.getCityName();
         this.vidharbhaFlag = bike.getVidharbhaFlag();
         
     }
@@ -304,6 +305,14 @@ public class AddBikeDTO {
 
 	public void setStateId(int stateId) {
 		this.stateId = stateId;
+	}
+
+	public String getCityName() {
+		return cityName;
+	}
+
+	public void setCityName(String cityName) {
+		this.cityName = cityName;
 	}
 
 	

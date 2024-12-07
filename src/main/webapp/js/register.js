@@ -16,65 +16,53 @@ $(document).ready(function() {
             type: "GET",
             contentType: "application/json",
             url: 'getAllBikesData',
-            success: function(data) {
-                var j = 1;
-                const tableData1 = data.map(function(value) {
-                    // Construct the image URL using the image name and folder path
-                    const bike1imagePreview = value.bike1imageName ? `uploads/${value.bike1imageName}` : '';
-                    const bike2imagePreview = value.bike2imageName ? `uploads/${value.bike2imageName}` : '';
-                    return (
-                        `<tr style="text-align:">
-                            <td>${j++}</td>
-                            <td>
-                                <div style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
-                                    <img src="${bike2imagePreview}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-                                    <label>${value.brand} ${value.models}</label>
-                                </div>
-                            </td>
-                            <td>${value.userFullName}</td>
-                            <td>${value.year}</td>
-                            <td>${value.price}</td>
-                            <td>${value.userPhoneNo}</td>
-                            <td>
-                                <a href="updateOrBlockBike" 
-                                    <button class="btn btn-success">Update</button>
-                                </a>
-                            </td>
-                        </tr>`
-                    );
-                }).join('');
-                const tableBody1 = $("#tableBodySeller");
-                tableBody1.html(tableData1);
+            success: function(response) {
+                if (response.status === "success" && Array.isArray(response.data)) {
+                    let j = 1;
+                    const tableData1 = response.data.map(function(value) {
+                        // Construct the image URLs using the image names and folder path
+                        const bike1imagePreview = value.bike1imageName ? `uploads/${value.bike1imageName}` : '';
+                        const bike2imagePreview = value.bike2imageName ? `uploads/${value.bike2imageName}` : '';
+                        const bike3imagePreview = value.bike3imageName ? `uploads/${value.bike3imageName}` : '';
+                        const bike4imagePreview = value.bike4imageName ? `uploads/${value.bike4imageName}` : '';
+                        
+                        return (
+                            `<tr style="text-align: center;">
+                                <td>${j++}</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 10px; text-align: center;">
+                                        <img src="${bike2imagePreview}" alt="Bike Image" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                        <label>${value.brand} ${value.models}</label>
+                                    </div>
+                                </td>
+                                <td>${value.mobileNo || 'N/A'}</td>
+                                <td>${value.year || 'N/A'}</td>
+                                <td>${value.price || 'N/A'}</td>
+                                <td>${value.cityName || 'N/A'}</td>
+                                <td>
+                                    <a href="updateOrBlockBike?id=${value.id}">
+                                        <button class="btn btn-success">Update</button>
+                                    </a>
+                                </td>
+                            </tr>`
+                        );
+                    }).join('');
+                    const tableBody1 = $("#tableBodySeller");
+                    tableBody1.html(tableData1);
+                } else {
+                    console.error('Invalid response format:', response);
+                    alert("Failed to fetch bike data.");
+                }
             },
             error: function(xhr, status, error) {
-                console.error('Error fetching Feature data', error);
-                alert("Device control failed");
+                console.error('Error fetching bike data:', error);
+                alert("Device control failed.");
             }
         });
     }
     populateEnquiryDetails();
-
- /*   $(document).on("click", ".view-details", function() {
-        // Set the image source directly from data attribute
-        $("#bike1imagePreview").attr("src", $(this).data("bike1imageName"));
-        $("#veriant").text($(this).data("veriant"));
-        $("#engineNo").text($(this).data("engine"));
-        $("#chassisNo").text($(this).data("chassis"));
-        $("#regState").text($(this).data("regstate"));
-        $("#vehicalNo").text($(this).data("vehicleno"));
-        $("#drivenKms").text($(this).data("kms"));
-        $("#brand").text($(this).data("brand"));
-        $("#models").text($(this).data("models"));
-        $("#price").text($(this).data("price"));
-        $("#colour").text($(this).data("colour"));
-        $("#milliage").text($(this).data("mileage"));
-        $("#year").text($(this).data("year"));
-        $("#sellername").text($(this).data("sellername"));
-        $("#phoneNo").text($(this).data("phonenumber"));
-        $("#email").text($(this).data("email"));
-        $("#location").text($(this).data("location"));
-    });*/
 });
+
 
 
 

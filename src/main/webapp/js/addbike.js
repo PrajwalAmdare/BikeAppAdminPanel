@@ -37,21 +37,11 @@ $(document).ready(function() {
         // Get form data
         var formData = new FormData();
 
-        // Get selected values from dropdowns
-        var brand = $('#brandInput').val();
-        alert(brand);
-        var model = $('#models').val();
-        var variant = $('#veriant').val();
-
-        // Log values to check if they're correct
-        console.log("Brand:", brand);
-        console.log("Model:", model);
-        console.log("Variant:", variant);
-
-        // Ensure that dropdown values are not null or undefined, use empty string if not selected
-        formData.append("brand", brand && brand !== "Select Brand" ? brand : ""); // Set empty if 'Select Brand' is chosen
-        formData.append("models", model && model !== "Select Model" ? model : ""); // Set empty if 'Select Model' is chosen
-        formData.append("veriant", variant && variant !== "Select Variant" ? variant : ""); // Set empty if 'Select Variant' is chosen
+       formData.append("cityName", document.getElementById("cityNameId").innerText); // Selected City
+       
+    formData.append("brand", document.getElementById("brandInput").innerText); // Selected Brand
+    formData.append("models", document.getElementById("models").innerText); // Selected Model
+    formData.append("veriant", document.getElementById("veriant").innerText); // Selected Variant
 
         // Append other form data
         formData.append("year", $('#year').val());
@@ -79,54 +69,53 @@ $(document).ready(function() {
         if (bike4Image) formData.append("bike4image", bike4Image);
 
         // Make the AJAX request
-        $.ajax({
-            type: 'POST',
-            url: '/saveORupdateBike',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                alert(response);
-                location.reload();
-            },
-            error: function(xhr, status, error) {
-                console.log(xhr.responseText);
-                alert('An error occurred while saving the data.');
-            }
-        });
+      $.ajax({
+    type: 'POST',
+    url: '/saveORupdateBike',
+    data: formData,
+    processData: false,
+    contentType: false,
+    success: function(response) {
+        if (response.status === "OK") {
+            alert(response.message); // Success message from the API
+            location.reload(); // Reload the page after success
+        } else {
+            alert("Error: " + response.message); // Handle API errors
+        }
+    },
+    error: function(xhr, status, error) {
+        console.error("Error: ", xhr.responseText); // Log the error details
+        alert('An error occurred while saving the data. Please try again.');
+    }
+});
+
     });
 });
 
 
+    // Dropdown toggle and handlers
+    $(".select-btn1").on("click", function () {
+        $("#contentCityName").toggle(); // Toggle city dropdown
+    });
 
-
-$(document).ready(function () {
-    // Toggle dropdowns
     $(".select-btn2").click(function () {
-        $("#contentBrand").toggle(); // Show/hide the brand dropdown
+        $("#contentBrand").toggle(); // Toggle brand dropdown
     });
 
     $(".select-btn3").click(function () {
-        $("#contentModel").toggle(); // Show/hide the model dropdown
+        $("#contentModel").toggle(); // Toggle model dropdown
     });
 
     $(".select-btn4").click(function () {
-        $("#contentVariant").toggle(); // Show/hide the variant dropdown
+        $("#contentVariant").toggle(); // Toggle variant dropdown
     });
 
-    // Handle the input field for brand search
-    $("#brandInput").on("input", function () {
-        filterDropdown($(this), "#contentBrand .options");
-    });
-
-    // Handle fuelType selection and fetch brands
-    $(".select-btn1").on("click", function () {
-        const selectedFuelType = $(".select-btn1 span").text();
-        if (selectedFuelType && selectedFuelType !== "Select Fuel Type") {
-            fetchBrandsByFuelType(selectedFuelType);
-        } else {
-            alert("Please select a fuel type first.");
-        }
+    // Handle city selection
+    $("#contentCityName").on("click", ".options li", function () {
+        const selectedCity = $(this).text();
+        $(".select-btn1 span").text(selectedCity);
+        $("#contentCityName").hide();
+        fetchBrandsByFuelType(selectedCity);
     });
 
     // Handle brand selection
@@ -151,16 +140,41 @@ $(document).ready(function () {
         $(".select-btn4 span").text(selectedVariant);
         $("#contentVariant").hide();
     });
-});
 
-// Filter dropdown options based on input
-function filterDropdown(input, optionsSelector) {
-    const filterText = input.val().toLowerCase(); // Get the input text
-    $(optionsSelector).children("li").each(function () {
-        const text = $(this).text().toLowerCase(); // Get the text of each option
-        $(this).toggle(text.includes(filterText)); // Show/hide the option based on the filter
+// Generic function to populate dropdowns
+// Generic function to populate dropdowns
+function populateDropdown(selector, items) {
+    const dropdown = $(selector);
+    dropdown.empty(); // Clear existing options
+
+    items.forEach(item => {
+        const listItem = $("<li>").text(item).data("value", item.toLowerCase());
+        dropdown.append(listItem);
+
+        // Ensure event handlers work for new list items
+        listItem.on("click", function () {
+            const selectedItem = $(this).text();
+            if (selector.includes("CityName")) {
+                $(".select-btn1 span").text(selectedItem);
+                $("#contentCityName").hide();
+                fetchBrandsByFuelType(selectedItem);
+            } else if (selector.includes("Brand")) {
+                $(".select-btn2 span").text(selectedItem);
+                $("#contentBrand").hide();
+                fetchModelsByBrand(selectedItem);
+            } else if (selector.includes("Model")) {
+                $(".select-btn3 span").text(selectedItem);
+                $("#contentModel").hide();
+                fetchVariantsByModel(selectedItem);
+            } else if (selector.includes("Variant")) {
+                $(".select-btn4 span").text(selectedItem);
+                $("#contentVariant").hide();
+            }
+        });
     });
 }
+
+
 
 
 // Fetch brands based on the selected fuel type
@@ -172,6 +186,8 @@ function fetchBrandsByFuelType() {
         console.error("Fuel type is not selected.");
         return;
     }
+
+    // Make the AJAX request to fetch brands based on fuel type
     $.ajax({
         type: "GET",
         url: "/getBrandByFuelType", // Your API endpoint for fetching brands
@@ -188,6 +204,7 @@ function fetchBrandsByFuelType() {
         }
     });
 }
+
 
 // Fetch models based on the selected brand
 function fetchModelsByBrand(brand) {
@@ -242,14 +259,50 @@ function fetchVariantsByModel(model) {
 }
 
 
-// Populate a dropdown with data
-function populateDropdown(selector, data, key) {
-    const $dropdown = $(selector);
-    $dropdown.empty(); // Clear existing options
-    data.forEach(item => {
-        $dropdown.append(`<li>${key ? item[key] : item}</li>`); // Add each item as a list element
+
+
+function fetchAllCitys() {
+    $.ajax({
+        type: "GET",
+        url: "/getAllCitys", // Your API endpoint
+        success: function (response) {
+            // Debug the response to confirm the structure
+            console.log("API Response for Cities:", response);
+
+            // Check if the response contains 'AllCitys' as an array
+            if (response.AllCitys && Array.isArray(response.AllCitys)) {
+                // Extract only the district names
+                const districtNames = response.AllCitys.map(item => item.districtName);
+                console.log("District Names extracted:", districtNames);
+
+                // Sort the district names alphabetically
+                const sortedDistrictNames = districtNames.sort((a, b) => a.localeCompare(b));
+                console.log("Sorted District Names:", sortedDistrictNames);
+
+                // Populate the dropdown with the sorted district names
+                populateDropdown("#contentCityName .options", sortedDistrictNames);
+            } else {
+                console.error("Unexpected response format", response);
+            }
+        },
+        error: function () {
+            alert("Failed to fetch cities.");
+        }
     });
 }
+
+
+$(document).ready(function () {
+    // Call fetchAllCitys when the page loads
+    fetchAllCitys();
+
+    // Other initialization logic, if any
+});
+
+
+
+
+
 
 
 
