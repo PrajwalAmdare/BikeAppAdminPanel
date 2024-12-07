@@ -84,4 +84,10 @@ public class JSPController {
 	public String getViewOfBikeEnquiry() {
 		return "getViewOfBikeEnquiry";
 	}
+	
+	@GetMapping("/advertisement")
+	public String getAdvertisement() {
+		return "advertisement";
+	}
+	
 }

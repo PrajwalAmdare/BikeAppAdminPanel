@@ -11,6 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @SpringBootApplication
 @EnableConfigurationProperties
+
 public class BikeDekhoApplication {
 
 	public static void main(String[] args) {

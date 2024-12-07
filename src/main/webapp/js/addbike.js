@@ -30,6 +30,7 @@ function bike4Preview() {
 	bike4imagePreview.style.borderRadius = "20px"
 }
 
+
 $(document).ready(function() {
 	$('#saveBtn').click(function(event) {
 		event.preventDefault();

@@ -40,66 +40,67 @@ public class BannerImagesController {
 	private String uploadDirectory;
 	
 	@PostMapping("/saveBannerImage")
-	 public ResponseEntity<?> uploadFile(@RequestParam("photo") MultipartFile file) {
-	        Map<String, Object> response = new HashMap<>();
-	        
-	        // Check if file is empty
-	        if (file.isEmpty()) {
-	            response.put("status", "error");
-	            response.put("message", "File is empty");
-	            return ResponseEntity.badRequest().body(response);
-	        }
-
-	        try {
-	            // Ensure upload directory exists
-	            File directory = new File(uploadDirectory);
-	            if (!directory.exists()) {
-	                directory.mkdirs(); // Create directory if it doesn't exist
-	            }
-
-	            // Get original file name
-	            String originalFilename = file.getOriginalFilename();
-	            Path filePath = Paths.get(uploadDirectory, originalFilename);
-
-	            // Handle duplicate filenames
-	            int counter = 1;
-	            while (Files.exists(filePath)) {
-	                originalFilename = addCounterToFilename(originalFilename, counter++);
-	                filePath = Paths.get(uploadDirectory, originalFilename);
-	            }
-
-	            // Save file to the upload directory
-	            Files.copy(file.getInputStream(), filePath);
-	            
-	         // Save file information to the database
-	            BannerImages bannerImages = new BannerImages();
-	            bannerImages.setBannerImages(originalFilename); // Save the file name
-	            bannerImagesService.addBannerImages(bannerImages);
-
-	            // Return success response
-	            response.put("status", "success");
-	            response.put("message", "File uploaded successfully");
-	            response.put("filePath", filePath.toString());
-	            return ResponseEntity.ok(response);
-
-	        } catch (IOException e) {
-	            // Handle errors during file save
-	            response.put("status", "error");
-	            response.put("message", "File upload failed: " + e.getMessage());
-	            return ResponseEntity.internalServerError().body(response);
-	        }
+	public ResponseEntity<?> uploadFile(@RequestParam("photo") MultipartFile file) {
+	    Map<String, Object> response = new HashMap<>();
+	    
+	    // Check if file is empty
+	    if (file.isEmpty()) {
+	        response.put("status", "error");
+	        response.put("message", "File is empty");
+	        return ResponseEntity.badRequest().body(response);
 	    }
 
-	    // Helper method to handle duplicate filenames
-	    private String addCounterToFilename(String filename, int counter) {
-	        int dotIndex = filename.lastIndexOf(".");
-	        if (dotIndex == -1) {
-	            return filename + "_" + counter; // No file extension
+	    try {
+	        // Ensure upload directory exists
+	        File directory = new File(uploadDirectory);
+	        if (!directory.exists()) {
+	            directory.mkdirs(); // Create directory if it doesn't exist
 	        }
-	        String name = filename.substring(0, dotIndex);
-	        String extension = filename.substring(dotIndex);
-	        return name + "_" + counter + extension;
+
+	        // Get original file name
+	        String originalFilename = file.getOriginalFilename();
+	        Path filePath = Paths.get(uploadDirectory, originalFilename);
+
+	        // Handle duplicate filenames
+	        int counter = 1;
+	        while (Files.exists(filePath)) {
+	            originalFilename = addCounterToFilename(originalFilename, counter++);
+	            filePath = Paths.get(uploadDirectory, originalFilename);
+	        }
+
+	        // Save file to the upload directory
+	        Files.copy(file.getInputStream(), filePath);
+
+	        // Save file information to the database
+	        BannerImages bannerImages = new BannerImages();
+	        bannerImages.setBannerImages(originalFilename); // Save the file name
+	        bannerImagesService.addBannerImages(bannerImages);
+
+	        // Return success response
+	        response.put("status", "success");
+	        response.put("message", "File uploaded successfully");
+	        response.put("filePath", filePath.toString());
+	        return ResponseEntity.ok(response);
+
+	    } catch (IOException e) {
+	        // Handle errors during file save
+	        response.put("status", "error");
+	        response.put("message", "File upload failed: " + e.getMessage());
+	        return ResponseEntity.internalServerError().body(response);
 	    }
+	}
+
+	// Helper method to handle duplicate filenames
+	private String addCounterToFilename(String filename, int counter) {
+	    int dotIndex = filename.lastIndexOf(".");
+	    if (dotIndex == -1) {
+	        return filename + "_" + counter; // No file extension
+	    }
+	    String name = filename.substring(0, dotIndex);
+	    String extension = filename.substring(dotIndex);
+	    return name + "_" + counter + extension;
+	}
+
 
 	@GetMapping("/getAllBannerImages")
 	public ResponseEntity<?> getAllBannerImages() {

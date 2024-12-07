@@ -187,6 +187,18 @@ pageEncoding="ISO-8859-1"%>
             >
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="advertisement"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-solid fa-bars-progress" style="color: #ff0000;"></i>
+            <span style="font-family: 'Poppins', sans-serif"
+              >Manage Adv Image</span
+            >
+          </a>
+        </li>
 
         <li class="nav-item">
           <a href="/" class="nav-link collapsed d-flex justify-content-start">
