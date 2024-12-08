@@ -52,6 +52,80 @@ $(document).ready(function() {
     });
 });
 
+let uploadDirectory;
+
+$(document).ready(function () {
+  // Fetch the upload directory from the server
+  $.ajax({
+    url: 'config/upload-directory',
+    type: 'GET',
+    success: function (response) {
+      uploadDirectory = response; // Assign the directory value
+      console.log('Upload Directory:', uploadDirectory);
+    },
+    error: function (xhr, status, error) {
+      console.error('Error fetching upload directory:', error);
+    }
+  });
+});
+
+// Example: Using the fetched directory for image paths
+function fetchBannerImages() {
+  $.ajax({
+    url: 'getAllBannerImages', // API endpoint
+    type: 'GET',
+    dataType: 'json',
+    success: function (response) {
+      if (response.status === 'success' && response.data.length > 0) {
+        let bannerTableBody = $('#bannerTableBody');
+        bannerTableBody.empty(); // Clear existing rows
+
+        $.each(response.data, function (index, item) {
+          let row = $('<tr></tr>'); // Create a new table row
+
+          // Sr No column
+          row.append('<td>' + (index + 1) + '</td>');
+
+          // Image column with preview
+          let imgCell = $('<td></td>');
+          let img = $('<img />')
+            .attr('src', uploadDirectory + '/' + item.bannerImages) // Use dynamic directory
+            .attr('alt', 'Advertisment Image')
+            .css({
+              width: '300px',
+              height: 'auto',
+              cursor: 'pointer',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              padding: '5px'
+            });
+          imgCell.append(img);
+          row.append(imgCell);
+
+          // Action column (Edit and Delete)
+          let actionCell = $('<td></td>');
+          let deleteButton = $('<button></button>')
+            .addClass('btn btn-danger')
+            .text('Delete')
+            .on('click', function () {
+              deleteBannerImage(item.id, row);
+            });
+
+          actionCell.append(deleteButton);
+          row.append(actionCell);
+
+          // Append the row to the table body
+          bannerTableBody.append(row);
+        });
+      } else {
+        console.error('No Advertisment images found.');
+      }
+    },
+    error: function (xhr, status, error) {
+      console.error('Error fetching Advertisment images:', error);
+    }
+  });
+}
 
 
 function fetchBannerImages() {
