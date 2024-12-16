@@ -25,6 +25,7 @@
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <style>
@@ -98,9 +99,10 @@
 			</nav>
 		</div>
 		<div>
-			<form id="formid">
+			<form id="updateBikeForm">
 			
 			<input type="hidden"  id="bikeId" name="id">
+			<input type="hidden"  id="userId" name="userId">
 				<div class="row">
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -442,7 +444,7 @@
 				</div>
 				<div class="row">
 					<div class="col-12 text-center">
-						<button id="updateBtn" class="btnStyle bg-success mx-3">Update</button>
+						<button id="updateBtn"  class="btnStyle bg-success mx-3" >Update</button>
 						<button id="deleteBtn" class="btnStyle bg-danger mx-3">Block</button>
 					</div>
 				</div>
