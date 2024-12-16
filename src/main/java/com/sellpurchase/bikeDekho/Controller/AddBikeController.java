@@ -70,8 +70,12 @@ public class AddBikeController {
 
 	    // Set the UserRegistration reference
 	    UserRegistration user = userService.findUserById(userId);
+	    
+
+	    
 	    if (user == null) {
-	    	
+		    System.out.println("Received userId: " + userId);  // Log the userId received in the request
+
 	        response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "User not found", null);
 	        return ResponseEntity.badRequest().body(response);
 	    }
@@ -168,7 +172,11 @@ public class AddBikeController {
 	    if (newBike.getCityName() != null && !newBike.getCityName().isEmpty()) {
 	        existingBike.setCityName(newBike.getCityName());
 	    }
-
+          
+	    
+	    System.out.println("Updating bike with ID: " + existingBike.getId());
+	    
+	    
 	    return existingBike;
 	}
 
