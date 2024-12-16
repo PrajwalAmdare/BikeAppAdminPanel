@@ -67,19 +67,13 @@ public class FevBikeService {
 	}
 
 	public List<FevBikeDTO> getFavoriteBikesByBuyerId(Long userId, String cityName) {
-		List<AddBike> availableBikes = bikeRepo.findByStatusOfBikeAndVidharbhaFlag("Available", "YES"); // Retrieve
-																										// bikes with
-																										// status
-																										// 'Available'
-																										// and
-																										// vidharbha_flag
-																										// 'No'
+		List<AddBike> availableBikes = bikeRepo.findByStatusOfBikeAndVidharbhaFlag("Available", "YES"); 
 		List<FevBikeDTO> favoriteBikes = new ArrayList<>();
 
 		for (AddBike bike : availableBikes) {
 			// Check if the bike is added by the same user
 			if (!isBikeAddedByUser(bike, userId)) {
-				if (cityName == null || cityName.equals(bike.getCityName())) {
+				if (cityName == null || cityName.equalsIgnoreCase("null") || cityName.isEmpty() || cityName.equals(bike.getCityName())) {
 					boolean isLikedByUser = isBikeLikedByUser(bike, userId);
 					FevBikeDTO bikeDTO = new FevBikeDTO(bike, isLikedByUser); // Create DTO with like status
 					favoriteBikes.add(bikeDTO);

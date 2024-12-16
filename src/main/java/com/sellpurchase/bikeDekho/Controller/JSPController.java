@@ -99,4 +99,8 @@ public class JSPController {
 	public String getupdateOrBlockBike() {
 	    return "updateOrBlockBike";
 	}
+	@GetMapping("/privacy")
+	public String getprivacy() {
+	    return "privacy";
+	}
 }
