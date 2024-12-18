@@ -172,6 +172,9 @@ public class AddBikeController {
 	    if (newBike.getCityName() != null && !newBike.getCityName().isEmpty()) {
 	        existingBike.setCityName(newBike.getCityName());
 	    }
+	    if (newBike.getUser() != null) {
+	    	existingBike.setUser(newBike.getUser());
+	    }
           
 	    
 	    System.out.println("Updating bike with ID: " + existingBike.getId());

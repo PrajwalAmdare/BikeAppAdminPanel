@@ -94,7 +94,7 @@
 					<li class="breadcrumb-item"><a href="/"> <i
 							class="fa-regular fa-address-book"></i>
 					</a></li>
-					<li class="breadcrumb-item action">Add Own Bike</li>
+					<li class="breadcrumb-item action">Update Bike</li>
 				</ol>
 			</nav>
 		</div>
@@ -157,7 +157,8 @@
 								>
 								<option>Select Fuel Type</option>
 								<option value="Petrol">Petrol</option>
-								<option>Electric (EV)</option>
+								<option>Electric(EV)</option>
+								
 							</select>
 						</div>
 					</div>
