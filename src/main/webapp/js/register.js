@@ -35,6 +35,7 @@ $(document).ready(function() {
                                         <label>${value.brand} ${value.models}</label>
                                     </div>
                                 </td>
+                                <td>${value.id || 'N/A'}</td>
                                 <td>${value.mobileNo || 'N/A'}</td>
                                 <td>${value.year || 'N/A'}</td>
                                 <td>${value.price || 'N/A'}</td>
@@ -62,6 +63,7 @@ $(document).ready(function() {
     }
     populateEnquiryDetails();
 });
+
 
 
 
@@ -104,5 +106,31 @@ function filterTable() {
 }
 
 
+/*function filterTable1() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("input1");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("tableBodySeller");
+  tr = table.getElementsByTagName("tr");
+
+  for (i = 0; i < tr.length; i++) {
+    // Get the specific column (Bike ID column is assumed to be the first column)
+    var bikeId = tr[i].getElementsByTagName("td")[2];
+
+    if (bikeId) {
+      var bikeIdValue = bikeId.textContent || bikeId.innerText;
+
+      // Convert to string and make it case-insensitive
+      var bikeIdUpperCase = bikeIdValue.toUpperCase();
+
+      // If the Bike ID matches the search filter, show the row; otherwise, hide it
+      if (bikeIdUpperCase.includes(filter)) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }
+  }
+}*/
 
 
