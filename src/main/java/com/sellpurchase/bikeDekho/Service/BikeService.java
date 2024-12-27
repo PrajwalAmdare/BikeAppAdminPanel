@@ -80,36 +80,80 @@ public class BikeService {
 	}
 
 	public List<Map<String, Object>> getAllBikesData() {
-		 List<Object[]> results = bikeSellerRepo.findAllBikesWithImagesAndMobileNo();
-		    List<Map<String, Object>> bikesWithDetails = new ArrayList<>();
+	    // Fetch all bike data
+	    List<Object[]> results = bikeSellerRepo.findAllBikesWithImagesAndMobileNo();
+	    List<Map<String, Object>> bikesWithDetails = new ArrayList<>();
 
-		    for (Object[] row : results) {
-		        AddBike bike = (AddBike) row[0]; // AddBike entity
-		        String mobileNo = (String) row[1]; // Mobile number
+	    for (Object[] row : results) {
+	        AddBike bike = (AddBike) row[0]; // AddBike entity
+	        String mobileNo = (String) row[1]; // Mobile number
 
-		        // Create a response map with bike details, images, and mobile number
-		        Map<String, Object> bikeData = new HashMap<>();
-		        bikeData.put("id", bike.getId());
-		        bikeData.put("brand", bike.getBrand());
-		        bikeData.put("models", bike.getModels());
-		        bikeData.put("location", bike.getLocation());
-		        bikeData.put("year", bike.getYear());
-		        bikeData.put("cityName", bike.getCityName());
-		        bikeData.put("price", bike.getPrice());
-		        
-		        bikeData.put("mobileNo", mobileNo);
+	        // Filter bikes where vidarbhaflag is "NO"
+	        if ("NO".equalsIgnoreCase(bike.getVidharbhaFlag())) {
 
-		        // Add images
-		        bikeData.put("bike1imageName", bike.getBike1imageName());
-		        bikeData.put("bike2imageName", bike.getBike2imageName());
-		        bikeData.put("bike3imageName", bike.getBike3imageName());
-		        bikeData.put("bike4imageName", bike.getBike4imageName());
+	            // Create a response map with bike details, images, and mobile number
+	            Map<String, Object> bikeData = new HashMap<>();
+	            bikeData.put("id", bike.getId());
+	            bikeData.put("brand", bike.getBrand());
+	            bikeData.put("models", bike.getModels());
+	            bikeData.put("location", bike.getLocation());
+	            bikeData.put("year", bike.getYear());
+	            bikeData.put("cityName", bike.getCityName());
+	            bikeData.put("price", bike.getPrice());
+	            bikeData.put("mobileNo", mobileNo);
 
-		        bikesWithDetails.add(bikeData);
-		    }
+	            // Add images
+	            bikeData.put("bike1imageName", bike.getBike1imageName());
+	            bikeData.put("bike2imageName", bike.getBike2imageName());
+	            bikeData.put("bike3imageName", bike.getBike3imageName());
+	            bikeData.put("bike4imageName", bike.getBike4imageName());
 
-		    return bikesWithDetails;
+	            // Add the bike data to the list
+	            bikesWithDetails.add(bikeData);
+	        }
+	    }
+
+	    return bikesWithDetails;
 	}
+
+	public List<Map<String, Object>> getAllBikesDataShownInApp() {
+		// TODO Auto-generated method stub
+		 // Fetch all bike data
+	    List<Object[]> results = bikeSellerRepo.findAllBikesWithImagesAndMobileNo();
+	    List<Map<String, Object>> bikesWithDetails = new ArrayList<>();
+
+	    for (Object[] row : results) {
+	        AddBike bike = (AddBike) row[0]; // AddBike entity
+	        String mobileNo = (String) row[1]; // Mobile number
+
+	        // Filter bikes where vidarbhaflag is "NO"
+	        if ("YES".equalsIgnoreCase(bike.getVidharbhaFlag())) {
+
+	            // Create a response map with bike details, images, and mobile number
+	            Map<String, Object> bikeData = new HashMap<>();
+	            bikeData.put("id", bike.getId());
+	            bikeData.put("brand", bike.getBrand());
+	            bikeData.put("models", bike.getModels());
+	            bikeData.put("location", bike.getLocation());
+	            bikeData.put("year", bike.getYear());
+	            bikeData.put("cityName", bike.getCityName());
+	            bikeData.put("price", bike.getPrice());
+	            bikeData.put("mobileNo", mobileNo);
+
+	            // Add images
+	            bikeData.put("bike1imageName", bike.getBike1imageName());
+	            bikeData.put("bike2imageName", bike.getBike2imageName());
+	            bikeData.put("bike3imageName", bike.getBike3imageName());
+	            bikeData.put("bike4imageName", bike.getBike4imageName());
+
+	            // Add the bike data to the list
+	            bikesWithDetails.add(bikeData);
+	        }
+	    }
+
+	    return bikesWithDetails;
+	}
+
 
 	
 

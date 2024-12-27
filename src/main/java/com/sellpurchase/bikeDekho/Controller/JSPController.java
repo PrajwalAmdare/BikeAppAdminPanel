@@ -103,4 +103,9 @@ public class JSPController {
 	public String getprivacy() {
 	    return "privacy";
 	}
+	
+	@GetMapping("/bikesShownInApp")
+	public String getBikesShownInApp() {
+	    return "bikesShownInApp";
+	}
 }

@@ -237,6 +237,20 @@ public class AddBikeController {
 
 	    return response;
 	}
+	
+	@GetMapping("/getAllBikesDataShownInApp")
+	public Map<String, Object> getAllBikesDataShownInApp() {
+	    List<Map<String, Object>> bikes = bikeSellerService.getAllBikesDataShownInApp();
+
+	    // Prepare the response structure
+	    Map<String, Object> response = new HashMap<>();
+	    response.put("status", "success");
+	    response.put("message", "Bike data retrieved successfully");
+	    response.put("data", bikes);
+
+	    return response;
+	}
+	
 
 	// delete seller By ID
 

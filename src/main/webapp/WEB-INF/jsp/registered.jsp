@@ -81,7 +81,7 @@
           </div>
           <div class="col-lg-2">
             <div class="d-flex flex-column formFields">
-              <label for="">Search</label>
+              <label for="">Universal Search</label>
               <input
                 type="text"
                 name="input"
@@ -90,7 +90,21 @@
                 oninput="filterTable();"
               />
             </div>
-          </div>
+            </div>
+            <!-- <div class="col-lg-2">
+             <div class="d-flex flex-column formFields">
+              <label for="">Search By BikeId</label>
+              <input
+                type="text"
+                name="input1"
+                id="input1"
+                placeholder="Search"
+                oninput="filterTable1();"
+              />
+            </div>
+            
+            </div> -->
+          
         </div>
         <div class="dashboard mt-5">
           <div class="row">
@@ -108,6 +122,7 @@
                       <tr style="font-family: 'Poppins', sans-serif">
                         <th>Sr No</th>
                         <th>Vehicle</th>
+                        <th>Bike ID</th>
                         <th>Mobile No</th>
                         <th>Year of Purchase</th>
                         <th>Price</th>

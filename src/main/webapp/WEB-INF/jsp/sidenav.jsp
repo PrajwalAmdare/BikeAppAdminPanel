@@ -155,6 +155,18 @@ pageEncoding="ISO-8859-1"%>
             >
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="bikesShownInApp"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-regular fa-id-card" style="color: #f76b8a;"></i>
+            <span style="font-family: 'Poppins', sans-serif"
+              >Bikes Shown In App</span
+            >
+          </a>
+        </li>
 
         <li class="nav-item">
           <a
