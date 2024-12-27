@@ -216,6 +216,9 @@ pageEncoding="ISO-8859-1"%>
             <span style="font-family: 'Poppins', sans-serif">Logout</span>
           </a>
         </li>
+        <li class="nav-item">
+         <p>Developed by Infosai Software</p>
+        </li>
       </ul>
     </aside>
   </body>
