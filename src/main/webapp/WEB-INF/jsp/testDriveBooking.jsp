@@ -46,19 +46,19 @@ pageEncoding="ISO-8859-1"%>
       </div>
      
       <div class="row">
-        <div class="col-lg-2">
-          <div class="d-flex flex-column formFields">
-            <label for="">Enter Name</label>
-            <input
-              type="text"
-              name=""
-              id="searchBrand"
-              placeholder="Search By Brand"
-              oninput="searchByColumn(1, 'searchBrand');"
-            />
-          </div>
-        </div>
-        <div class="col-lg-2">
+       <div class="col-lg-2">
+            <div class="d-flex flex-column formFields">
+              <label for="">Universal Search</label>
+              <input
+                type="text"
+                name="input"
+                id="input"
+                placeholder="Search"
+                oninput="filterTable();"
+              />
+            </div>
+            </div>
+    <!--     <div class="col-lg-2">
           <div class="d-flex flex-column formFields">
             <label for="">Enter Name</label>
             <input
@@ -93,7 +93,7 @@ pageEncoding="ISO-8859-1"%>
               oninput="searchByColumn(4, 'searchPrice');"
             />
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="dashboard mt-5">
         <div class="row">
