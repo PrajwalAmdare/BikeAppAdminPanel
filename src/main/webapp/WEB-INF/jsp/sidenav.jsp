@@ -125,14 +125,14 @@ pageEncoding="ISO-8859-1"%>
           </a>
         </li>
 
-        <li class="nav-item">
+      <!--   <li class="nav-item">
           <a href="sellers" class="nav-link collapsed d-flex justify-content-start">
             <i class="fa-solid fa-shop" style="color: #32de84;"></i>
             <span style="font-family: 'Poppins', sans-serif">Registered Sellers</span>
           </a>
-        </li>
+        </li> -->
 
-        <li class="nav-item">
+       <!--  <li class="nav-item">
           <a
             href="enquiry"
             class="nav-link collapsed d-flex justify-content-start"
@@ -142,7 +142,7 @@ pageEncoding="ISO-8859-1"%>
               >Enquiry For Sale</span
             >
           </a>
-        </li>
+        </li> -->
 
         <li class="nav-item">
           <a
@@ -168,7 +168,7 @@ pageEncoding="ISO-8859-1"%>
           </a>
         </li>
 
-        <li class="nav-item">
+     <!--    <li class="nav-item">
           <a
             href="sold"
             class="nav-link collapsed d-flex justify-content-start"
@@ -176,7 +176,7 @@ pageEncoding="ISO-8859-1"%>
             <i class="fa-brands fa-sellcast" style="color: #9d53c3;"></i>
             <span style="font-family: 'Poppins', sans-serif">Bikes Sold</span>
           </a>
-        </li>
+        </li> -->
 
         <li class="nav-item">
           <a

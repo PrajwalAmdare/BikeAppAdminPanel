@@ -79,13 +79,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 const noOfOwner = bike.noOfOwner || "1st Ownership"; // Default value if no data
                 document.getElementById("noOfOwner").value = noOfOwner;
 
-                // Set Show Bike On App dropdown value
-                const vidharbhaFlag = bike.isInVidharbha || "YES"; // Default value if no data
-                document.getElementById("vidharbhaFlag").value = vidharbhaFlag;
+                
 
                 // Set Insurance dropdown value
                 document.getElementById("insurance").value = bike.insurance || "Yes";
-
+                
                 // Populate image previews
                 document.getElementById("bike1imagePreview").src = `uploads/${bike.bike1imageName}`;
                 document.getElementById("bike2imagePreview").src = `uploads/${bike.bike2imageName}`;
@@ -250,7 +248,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function fetchAllCitys() {
         $.ajax({
             type: "GET",
-            url: "/getAllCitys", // Your API endpoint
+            url: "getAllCitys", // Your API endpoint
             success: function(response) {
                 if (response.AllCitys && Array.isArray(response.AllCitys)) {
                     const cityNames = response.AllCitys.map(item => item.districtName);
@@ -353,7 +351,7 @@ document.getElementById("updateBikeForm").addEventListener("submit", function (e
     formData.append("noOfOwner", document.getElementById("noOfOwner").value || "1st Ownership");
     formData.append("rto", document.getElementById("rto").value || "");
     formData.append("statusOfBike", "Available");
-    formData.append("vidharbhaFlag", document.getElementById("vidharbhaFlag").value || "YES");
+    
     formData.append("serviceWarrenty", document.getElementById("serviceWarrenty").value || "");
     formData.append("cityName", document.getElementById("cityNameId").innerText || "Select City");
     formData.append("models", document.getElementById("models").innerText || "Select Model");
@@ -374,7 +372,7 @@ document.getElementById("updateBikeForm").addEventListener("submit", function (e
     const userId = document.getElementById("userId").value;
 
     // Send the request
-    fetch(`/saveORupdateBike?userId=${userId}`, {
+    fetch(`saveORupdateBike?userId=${userId}`, {
         method: "POST",
         body: formData
     })
@@ -382,7 +380,7 @@ document.getElementById("updateBikeForm").addEventListener("submit", function (e
     .then(data => {
         console.log("Success:", data);
         alert(data.message); // Display response message
-        window.location.href="/registered"
+        window.location.href="registered"
     })
     .catch(error => console.error("Error:", error));
 });
@@ -406,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // Send DELETE request to the server
-        fetch("/deleteBikeDataById", {
+        fetch("deleteBikeDataById", {
             method: "POST", // Use POST as per your API
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded"
