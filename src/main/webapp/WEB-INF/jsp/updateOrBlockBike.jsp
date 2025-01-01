@@ -351,7 +351,7 @@
 					
 
 					
-					<div class="col-lg-3">
+					<!-- <div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Show Bike On App (Yes/No)</label> <select id="vidharbhaFlag"
 								name="vidharbhaFlag" required="required"
@@ -361,7 +361,7 @@
 								<option value="NO">NO</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 				</div>
 
 				<div class="row mt-4">
