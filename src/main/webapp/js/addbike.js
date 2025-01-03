@@ -72,7 +72,7 @@ $(document).ready(function() {
         // Make the AJAX request
       $.ajax({
     type: 'POST',
-    url: '/saveORupdateBike',
+    url: 'saveORupdateBike',
     data: formData,
     processData: false,
     contentType: false,
@@ -191,7 +191,7 @@ function fetchBrandsByFuelType() {
     // Make the AJAX request to fetch brands based on fuel type
     $.ajax({
         type: "GET",
-        url: "/getBrandByFuelType", // Your API endpoint for fetching brands
+        url: "getBrandByFuelType", // Your API endpoint for fetching brands
         data: { fuelType: fuelType }, // Pass the selected fuel type as a parameter
         success: function (response) {
             if (response.allBrands && Array.isArray(response.allBrands)) {
@@ -265,7 +265,7 @@ function fetchVariantsByModel(model) {
 function fetchAllCitys() {
     $.ajax({
         type: "GET",
-        url: "/getAllCitys", // Your API endpoint
+        url: "getAllCitys", // Your API endpoint
         success: function (response) {
             // Debug the response to confirm the structure
             console.log("API Response for Cities:", response);

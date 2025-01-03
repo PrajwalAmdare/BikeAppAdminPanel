@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // API endpoint
-  const apiUrl = "/getAllBookingData";
+  const apiUrl = "getAllBookingData";
 
   // Fetch data from the API
   fetch(apiUrl)

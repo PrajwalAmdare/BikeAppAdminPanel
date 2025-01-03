@@ -127,32 +127,28 @@ public class UserController {
 	
 	
 	 
-	   @GetMapping("/getAllTollFreeNo")
-		public ResponseEntity<Map<String, List<String>>> getAllPlants() {
-		 Logger logger = LoggerFactory.getLogger(MasterController.class);
-
-			Map<String, List<String>> response = new HashMap<>();
-
-			try {
-				logger.info("Fetching all plants from the service.");
-				List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
-				  List<String> tollFreeNoList = new ArrayList<>();
-
-				if (list != null) {
-					for (TollFreeNoList tollFreeNo : list) {
-						tollFreeNoList.add(tollFreeNo.getTollFreeNo());
-					}
-				} else {
-					logger.warn("Received null list"); 
-				}
-
-				response.put("TollFreeNo", tollFreeNoList);
-				logger.info("Successfully fetched all Nos.");
-				return ResponseEntity.ok(response);
-			} catch (Exception e) {
-				logger.error("An error occurred while retrieving toll free no data.", e);
-				response.put("error", Collections.singletonList("An error occurred while retrieving toll free no data."));
-				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
-			}
-		}
+	/*
+	 * @GetMapping("/getAllTollFreeNo") public ResponseEntity<Map<String,
+	 * List<String>>> getAllPlants() { Logger logger =
+	 * LoggerFactory.getLogger(MasterController.class);
+	 * 
+	 * Map<String, List<String>> response = new HashMap<>();
+	 * 
+	 * try { logger.info("Fetching all plants from the service.");
+	 * List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
+	 * List<String> tollFreeNoList = new ArrayList<>();
+	 * 
+	 * if (list != null) { for (TollFreeNoList tollFreeNo : list) {
+	 * tollFreeNoList.add(tollFreeNo.getTollFreeNo()); } } else {
+	 * logger.warn("Received null list"); }
+	 * 
+	 * response.put("TollFreeNo", tollFreeNoList);
+	 * logger.info("Successfully fetched all Nos."); return
+	 * ResponseEntity.ok(response); } catch (Exception e) {
+	 * logger.error("An error occurred while retrieving toll free no data.", e);
+	 * response.put("error", Collections.
+	 * singletonList("An error occurred while retrieving toll free no data."));
+	 * return
+	 * ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response); } }
+	 */
 }
