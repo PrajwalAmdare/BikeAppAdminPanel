@@ -31,6 +31,7 @@ import com.sellpurchase.bikeDekho.Repo.DistrictsMasterRepo;
 import com.sellpurchase.bikeDekho.Repo.StateMasterRepo;
 import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
+import com.sellpurchase.bikeDekho.Service.TestDriveBookingService;
 import com.sellpurchase.bikeDekho.Service.UserService;
 
 @RestController
@@ -56,6 +57,9 @@ public class AddBikeController {
 	
 	@Autowired
 	FevBikeService fevBikeService;
+	
+	@Autowired
+	TestDriveBookingService testDriveBookingService;
 
 	
 	@PostMapping("/saveORupdateBike")
@@ -259,7 +263,10 @@ public class AddBikeController {
 	public ResponseEntity<Map<String, Object>> deleteBikeSellerDataById(@RequestParam("bikeId") Long id) {
 	    Map<String, Object> response = new HashMap<>();
 	    
-	    // Delete records from favorite_bike first
+	    // Delete related records in test_drive_booking first
+	    testDriveBookingService.deleteByBikeId(id);  // Assuming you have a method to delete test_drive_booking records
+	    
+	    // Delete records from favorite_bike
 	    fevBikeService.deleteByAddBikeId(id);
 	    
 	    // Then delete the record from add_bike
@@ -275,6 +282,7 @@ public class AddBikeController {
 	        return ResponseEntity.badRequest().body(response);
 	    }
 	}
+
 
 
 

@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (data.status === "success") {
                     alert(data.message); // Show success message
                     // Optionally, redirect or update the UI
-                    window.location.href = "/registered"; // Redirect to the bike list page
+                    window.location.href = "registered"; // Redirect to the bike list page
                 } else {
                     alert(data.message || "Failed to delete the bike.");
                 }
