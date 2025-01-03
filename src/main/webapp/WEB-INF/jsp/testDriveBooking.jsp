@@ -101,7 +101,7 @@ pageEncoding="ISO-8859-1"%>
             <div class="card recent-sales overflow-auto">
               <div
                 class="card-body p-0"
-                style="height: 300px; width: 100%; overflow: auto"
+                style="height: 500px; width: 100%; overflow: auto"
               >
                 <table class="table table-borderless datatable">
                   <thead

@@ -32,6 +32,8 @@ public class TestDriveBookingService {
 	
 	@Autowired
 	BikeRepo bikeRepo;
+	
+	
 
 	 public TestDriveBooking createBooking(TestDriveBookingRequestDto requestDto) {
 	        UserRegistration user = uesrrepo.findById(requestDto.getUserId())
@@ -89,6 +91,10 @@ public class TestDriveBookingService {
 		    }
 
 		    return bookingList;
+		}
+
+	 public void deleteByBikeId(Long bikeId) {
+		    testDriveBookingRepository.deleteByBike_Id(bikeId);  // Corrected method call
 		}
 
 	
