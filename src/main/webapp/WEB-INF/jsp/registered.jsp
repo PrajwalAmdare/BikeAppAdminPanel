@@ -36,7 +36,7 @@
 			<h1>Bikes Registered</h1>
 			<nav>
 				<ol class="breadcrumb">
-					<li class="breadcrumb-item"><a href="/"> <i
+					<li class="breadcrumb-item"><a href="registered"> <i
 							class="fa-regular fa-id-card"></i>
 					</a></li>
 					<li class="breadcrumb-item action">Bikes Registered</li>

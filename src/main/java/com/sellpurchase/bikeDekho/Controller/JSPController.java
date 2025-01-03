@@ -21,11 +21,7 @@ public class JSPController {
 	public String getIndex(Model model) {
 
 
-		int countRegisteredBuyer = bikeBuyerService.getCount();
-		int countRegisteredSellers = bikeSellerService.getCount();
-
-		model.addAttribute("countRegisteredBuyer", countRegisteredBuyer);
-		model.addAttribute("countRegisteredSellers", countRegisteredSellers);
+	
 	    return "index";
 	}
 
@@ -107,5 +103,10 @@ public class JSPController {
 	@GetMapping("/bikesShownInApp")
 	public String getBikesShownInApp() {
 	    return "bikesShownInApp";
+	}
+	
+	@GetMapping("/contactNo")
+	public String getContactNo() {
+	    return "contactNo";
 	}
 }

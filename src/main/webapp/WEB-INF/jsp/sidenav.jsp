@@ -73,7 +73,7 @@ pageEncoding="ISO-8859-1"%>
     <aside id="sidebar" class="sidebar">
       <ul class="sidebar-nav" id="sidebar-nav">
         <li class="nav-item">
-          <a href="/" class="nav-link" style="display: block">
+          <a href="home" class="nav-link" style="display: block">
             <i class="bi bi-house-door" style="color: orange;"></i>
             <span style="font-family: 'Poppins', sans-serif">Dashboard</span>
           </a>
@@ -221,9 +221,21 @@ pageEncoding="ISO-8859-1"%>
             >
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="contactNo"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-solid fa-bars-progress" style="color: #ff0000;"></i>
+            <span style="font-family: 'Poppins', sans-serif"
+              >Add Contact Numbers</span
+            >
+          </a>
+        </li>
 
         <li class="nav-item">
-          <a href="/" class="nav-link collapsed d-flex justify-content-start">
+          <a href="welcome" class="nav-link collapsed d-flex justify-content-start">
             <i class="fa-solid fa-arrow-right-from-bracket" style="color: #002d62;"></i>
             <span style="font-family: 'Poppins', sans-serif">Logout</span>
           </a>

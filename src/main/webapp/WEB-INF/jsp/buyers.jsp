@@ -39,7 +39,7 @@
 					<nav>
 					  <ol class="breadcrumb">
 						<li class="breadcrumb-item">
-						  <a href="/">
+						  <a href="buyers">
 							<i class="bi bi-r-circle"></i>
 						  </a>
 						</li>
