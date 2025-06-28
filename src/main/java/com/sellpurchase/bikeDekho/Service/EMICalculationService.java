@@ -7,27 +7,21 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EMICalculationService {
-
-    public EMIResult computeFlatEMI(double principal, double annualRate, int termMonths, double downPayment) {
-        
-        double loanAmount = principal - downPayment;
-        double monthlyRate = (annualRate / 100) / 12;
-        double totalInterest = loanAmount * monthlyRate * termMonths;
-        double totalPayment = loanAmount + totalInterest;
-        
-        // Calculate EMI
-        double emi = totalPayment / termMonths;
-        BigDecimal bd = new BigDecimal(emi).setScale(2, RoundingMode.HALF_UP);
-        double formattedEmiBigDecimal = bd.doubleValue();
-
-        EMIResult result = new EMIResult();
-        result.setEmi(formattedEmiBigDecimal);
-        result.setTaxableAmount(loanAmount);
-        result.setFinalAmount(totalPayment);
-        result.setTotalInterest(totalInterest);
-
-        return result;
-    }
+  public EMIResult computeFlatEMI(double principal, double annualRate, int termMonths, double downPayment) {
+    double loanAmount = principal - downPayment;
+    double monthlyRate = annualRate / 100.0D / 12.0D;
+    double totalInterest = loanAmount * monthlyRate * termMonths;
+    double totalPayment = loanAmount + totalInterest;
+    double emi = totalPayment / termMonths;
+    BigDecimal bd = (new BigDecimal(emi)).setScale(2, RoundingMode.HALF_UP);
+    double formattedEmiBigDecimal = bd.doubleValue();
+    EMIResult result = new EMIResult();
+    result.setEmi(formattedEmiBigDecimal);
+    result.setTaxableAmount(loanAmount);
+    result.setFinalAmount(totalPayment);
+    result.setTotalInterest(totalInterest);
+    return result;
+  }
 
     public static class EMIResult {
         private double emi;

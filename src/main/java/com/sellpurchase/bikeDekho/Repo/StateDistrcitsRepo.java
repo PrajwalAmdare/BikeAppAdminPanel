@@ -9,8 +9,5 @@ import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 
 @Repository
 public interface StateDistrcitsRepo extends JpaRepository<Statedistricts, Integer> {
-
-	List<Statedistricts> findByStateName(String stateName);
-	
-	
+  List<Statedistricts> findByStateName(String paramString);
 }

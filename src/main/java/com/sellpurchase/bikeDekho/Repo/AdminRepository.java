@@ -7,9 +7,7 @@ import com.sellpurchase.bikeDekho.Entities.LoginAdmin;
 
 
 @Repository
-public interface AdminRepository extends JpaRepository<LoginAdmin, Integer>{
-
-	LoginAdmin findByUserNameAndPassWord(String username, String password);
-
-	
+public interface AdminRepository extends JpaRepository<LoginAdmin, Integer> {
+  LoginAdmin findByUserNameAndPassWord(String paramString1, String paramString2);
 }
+

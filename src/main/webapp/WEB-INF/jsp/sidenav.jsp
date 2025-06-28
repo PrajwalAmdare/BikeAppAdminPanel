@@ -151,7 +151,7 @@ pageEncoding="ISO-8859-1"%>
           >
             <i class="fa-regular fa-id-card" style="color: #f76b8a;"></i>
             <span style="font-family: 'Poppins', sans-serif"
-              >Bikes Registered</span
+              >Verify Seller</span
             >
           </a>
         </li>
@@ -235,7 +235,7 @@ pageEncoding="ISO-8859-1"%>
         </li>
 
         <li class="nav-item">
-          <a href="welcome" class="nav-link collapsed d-flex justify-content-start">
+          <a href="admin" class="nav-link collapsed d-flex justify-content-start">
             <i class="fa-solid fa-arrow-right-from-bracket" style="color: #002d62;"></i>
             <span style="font-family: 'Poppins', sans-serif">Logout</span>
           </a>

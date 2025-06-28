@@ -1,14 +1,19 @@
 package com.sellpurchase.bikeDekho.Controller;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.UserDTO;
+import com.sellpurchase.bikeDekho.Dto.UserDataDTO;
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Repo.BikeRepo;
+import com.sellpurchase.bikeDekho.Repo.BikeSoldRepo;
+import com.sellpurchase.bikeDekho.Repo.FevBikeRepo;
+import com.sellpurchase.bikeDekho.Service.FevBikeService;
+import com.sellpurchase.bikeDekho.Service.TollFreeNoService;
+import com.sellpurchase.bikeDekho.Service.UserService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,137 +23,92 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sellpurchase.bikeDekho.Dto.ApiResponse;
-import com.sellpurchase.bikeDekho.Dto.UserDTO;
-import com.sellpurchase.bikeDekho.Entities.BrandMaster;
-import com.sellpurchase.bikeDekho.Entities.TollFreeNoList;
-import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Service.UserService;
-
-
-import com.sellpurchase.bikeDekho.Service.FevBikeService;
-import com.sellpurchase.bikeDekho.Service.TollFreeNoService;
-
 @RestController
 public class UserController {
-
-	@Autowired
-	UserService bikeBuyerService;
-	
-	@Autowired
-	TollFreeNoService tollFreeNoService;
-	
-	@Autowired
-	FevBikeService fevBikeService;
-	
-	/*
-	 * @PostMapping("/userRegister") public
-	 * ResponseEntity<ApiResponse<UserRegistration>> userRegister(@RequestBody
-	 * UserRegistration userRegistration) { ApiResponse<UserRegistration> response;
-	 * if (userRegistration == null) { response = new
-	 * ApiResponse<>(HttpStatus.BAD_REQUEST,
-	 * "User registration failed: Invalid request body.", null); return
-	 * ResponseEntity.badRequest().body(response); }
-	 * 
-	 * String email = userRegistration.getEmail();
-	 * 
-	 * 
-	 * // Check if the email already exists in BikeBuyer service if
-	 * (bikeBuyerService.findBuyerByEmail(email) != null) { response = new
-	 * ApiResponse<>(HttpStatus.BAD_REQUEST,
-	 * "User registration failed: Email already exists.", null); return
-	 * ResponseEntity.badRequest().body(response); }
-	 * 
-	 * try { // Save the UserRegistration first UserRegistration savedUser =
-	 * bikeBuyerService.userRegister(userRegistration);
-	 * 
-	 * 
-	 * response = new ApiResponse<>(HttpStatus.OK,
-	 * "User Registered Successfully !!!", savedUser); return
-	 * ResponseEntity.ok(response); } catch (Exception e) { response = new
-	 * ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "User registration failed.",
-	 * userRegistration); return
-	 * ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response); } }
-	 */
-
-	
-	// for admin
-	@GetMapping("/getAllUserData")
-	public List<UserRegistration> getAllBrand(UserRegistration userRegistration) {
-		List<UserRegistration> data = bikeBuyerService.findAllUserData();
-		return data;
-	}
-	
-	
-	@GetMapping("/findAllUserData")
-	public ResponseEntity<Map<String, Object>> getAllBuyer(@RequestParam Long userId) {
-	    List<UserRegistration> data = bikeBuyerService.getAllUsersExceptByid(userId);
-
-	    // Convert UserRegistration list to UserDTO list
-	    List<UserDTO> userDTOs = data.stream()
-	        .map(user -> new UserDTO(
-	            user.getId(),
-	            user.getMobileNo(),
-	            user.getOtp()))
-	        .collect(Collectors.toList());
-
-	    Map<String, Object> response = new HashMap<>();
-	    response.put("UserData", userDTOs);
-	    return ResponseEntity.ok().body(response);
-	}
-	
-	@GetMapping("/getAllUserDataByUserId")
-	public ResponseEntity<Map<String, Object>> getAllUserDataByUserId(@RequestParam Long userId) {
-	    UserRegistration data = bikeBuyerService.getAllUserDataByUserId(userId);
-
-	    // Convert UserRegistration to UserDTO
-	    UserDTO userDTO = new UserDTO(
-	        data.getId(),
-	        
-	        data.getMobileNo(),
-	        data.getOtp()
-	       
-	    );
-
-	    Map<String, Object> response = new HashMap<>();
-	    response.put("UserData", userDTO);
-	    return ResponseEntity.ok().body(response);
-	}
+  @Autowired
+  UserService bikeBuyerService;
+  
+  @Autowired
+  TollFreeNoService tollFreeNoService;
+  
+  @Autowired
+  FevBikeService fevBikeService;
+  
+  @Autowired
+  FevBikeRepo favoriteBikeRepo;
+  
+  @Autowired
+  BikeSoldRepo bikeSoldRepo;
+  
+  @Autowired
+  BikeRepo addBikeRepo;
+  
+  
+  @GetMapping({"/getAllUserData"})
+  public List<UserRegistration> getAllBrand(UserRegistration userRegistration) {
+    List<UserRegistration> data = this.bikeBuyerService.findAllUserData();
+    return data;
+  }
+  
+  @GetMapping("/findAllRegistarUserData")
+  public ResponseEntity<ApiResponse<List<UserDataDTO>>> getAllBuyers() {
+      // Fetch all users
+      List<UserRegistration> data = this.bikeBuyerService.getAllUsers();
+      
+      // Convert to UserDataDTO
+      List<UserDataDTO> userDTOs = data.stream()
+                                        .map(user -> new UserDataDTO(
+                                            user.getId(), 
+                                            user.getMobileNo(), 
+                                            user.getCity(),
+                                            user.getOtp(), 
+                                            user.getCreatedAt()))  // Assuming createdAt is a field in UserRegistration
+                                        .collect(Collectors.toList());
+      
+      // Create ApiResponse with success message
+      ApiResponse<List<UserDataDTO>> response = new ApiResponse<>(
+          HttpStatus.OK, 
+          "Successfully fetched all users", 
+          userDTOs
+      );
+      
+      return ResponseEntity.ok().body(response);
+  }
 
 
-	@PostMapping("/deleteBuyer")
-	public ResponseEntity<String> deleteBuyer(@RequestBody UserRegistration bikeBuyer) {
-		int i = bikeBuyerService.deleteBuyer(bikeBuyer.getId());
-		if (i > 0) {
-			return ResponseEntity.ok("Data Deleted Successfully!!");
-		} else
-			return ResponseEntity.badRequest().body("Data Not Found");
-	}
-	
-	
-	 
-	/*
-	 * @GetMapping("/getAllTollFreeNo") public ResponseEntity<Map<String,
-	 * List<String>>> getAllPlants() { Logger logger =
-	 * LoggerFactory.getLogger(MasterController.class);
-	 * 
-	 * Map<String, List<String>> response = new HashMap<>();
-	 * 
-	 * try { logger.info("Fetching all plants from the service.");
-	 * List<TollFreeNoList> list = tollFreeNoService.getAllTollFreeNo();
-	 * List<String> tollFreeNoList = new ArrayList<>();
-	 * 
-	 * if (list != null) { for (TollFreeNoList tollFreeNo : list) {
-	 * tollFreeNoList.add(tollFreeNo.getTollFreeNo()); } } else {
-	 * logger.warn("Received null list"); }
-	 * 
-	 * response.put("TollFreeNo", tollFreeNoList);
-	 * logger.info("Successfully fetched all Nos."); return
-	 * ResponseEntity.ok(response); } catch (Exception e) {
-	 * logger.error("An error occurred while retrieving toll free no data.", e);
-	 * response.put("error", Collections.
-	 * singletonList("An error occurred while retrieving toll free no data."));
-	 * return
-	 * ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response); } }
-	 */
+  
+  @GetMapping({"/findAllUserData"})
+  public ResponseEntity<Map<String, Object>> getAllBuyer(@RequestParam Long userId) {
+    List<UserRegistration> data = this.bikeBuyerService.getAllUsersExceptByid(userId);
+    List<UserDTO> userDTOs = (List<UserDTO>)data.stream().map(user -> new UserDTO(user.getId(), user.getMobileNo(), user.getOtp())).collect(Collectors.toList());
+    Map<String, Object> response = new HashMap<>();
+    response.put("UserData", userDTOs);
+    return ResponseEntity.ok().body(response);
+  }
+  
+  @GetMapping({"/getAllUserDataByUserId"})
+  public ResponseEntity<Map<String, Object>> getAllUserDataByUserId(@RequestParam Long userId) {
+    UserRegistration data = this.bikeBuyerService.getAllUserDataByUserId(userId);
+    UserDTO userDTO = new UserDTO(data.getId(), data.getMobileNo(), data.getOtp());
+    Map<String, Object> response = new HashMap<>();
+    response.put("UserData", userDTO);
+    return ResponseEntity.ok().body(response);
+  }
+  
+  @PostMapping({"/deleteBuyer"})
+  public ResponseEntity<ApiResponse<String>> deleteBuyer(@RequestParam Long userId) {
+      try {
+    	  UserRegistration user = bikeBuyerService.findById(userId);
+    	// First delete related entities
+    	    favoriteBikeRepo.deleteAll(user.getFavoriteBikes());
+    	    bikeSoldRepo.deleteAll(user.getSoldBikes());
+    	    addBikeRepo.deleteAll(user.getBikes());
+    	  bikeBuyerService.deleteBuyer(userId);
+          return ResponseEntity.ok(new ApiResponse<>(HttpStatus.OK, "Buyer deleted successfully", null));
+      } catch (Exception e) {
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                  .body(new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Error deleting buyer: " + e.getMessage(), null));
+      }
+  }
+
 }

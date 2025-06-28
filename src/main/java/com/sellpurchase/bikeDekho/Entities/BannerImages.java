@@ -7,23 +7,26 @@ import javax.persistence.Id;
 
 @Entity
 public class BannerImages {
- 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	private String bannerImages;
-	
-	public Long getId() {
-		return id;
-	}
-	public void setId(Long id) {
-		this.id = id;
-	}
-	public String getBannerImages() {
-		return bannerImages;
-	}
-	public void setBannerImages(String bannerImages) {
-		this.bannerImages = bannerImages;
-	}
-	
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+  
+  private String bannerImages;
+  
+  public Long getId() {
+    return this.id;
+  }
+  
+  public void setId(Long id) {
+    this.id = id;
+  }
+  
+  public String getBannerImages() {
+    return this.bannerImages;
+  }
+  
+  public void setBannerImages(String bannerImages) {
+    this.bannerImages = bannerImages;
+  }
 }
+

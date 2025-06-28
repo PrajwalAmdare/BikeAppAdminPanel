@@ -90,7 +90,7 @@
 			<h1>Manage Advertisement Images</h1>
 			<nav>
 				<ol class="breadcrumb">
-					<li class="breadcrumb-item"><a href="/"> <i
+					<li class="breadcrumb-item"><a href=""> <i
 							class="fa-regular fa-address-book"></i>
 					</a></li>
 					<li class="breadcrumb-item action">Manage Advertisement Images</li>

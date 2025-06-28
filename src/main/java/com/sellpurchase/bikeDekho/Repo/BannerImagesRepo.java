@@ -7,8 +7,7 @@ import com.sellpurchase.bikeDekho.Entities.BannerImages;
 
 
 @Repository
-public interface BannerImagesRepo extends JpaRepository<BannerImages, Long>{
-
-	BannerImages findByid(Long id);
-
+public interface BannerImagesRepo extends JpaRepository<BannerImages, Long> {
+  BannerImages findByid(Long paramLong);
 }
+

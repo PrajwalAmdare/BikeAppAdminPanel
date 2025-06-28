@@ -73,7 +73,7 @@ pageEncoding="ISO-8859-1"%>
     <aside id="sidebar" class="sidebar">
       <ul class="sidebar-nav" id="sidebar-nav">
         <li class="nav-item">
-          <a href="/" class="nav-link" style="display: block">
+          <a href="home" class="nav-link" style="display: block">
             <i class="bi bi-house-door" style="color: orange;"></i>
             <span style="font-family: 'Poppins', sans-serif">Dashboard</span>
           </a>
@@ -125,14 +125,14 @@ pageEncoding="ISO-8859-1"%>
           </a>
         </li>
 
-        <li class="nav-item">
+      <!--   <li class="nav-item">
           <a href="sellers" class="nav-link collapsed d-flex justify-content-start">
             <i class="fa-solid fa-shop" style="color: #32de84;"></i>
             <span style="font-family: 'Poppins', sans-serif">Registered Sellers</span>
           </a>
-        </li>
+        </li> -->
 
-        <li class="nav-item">
+       <!--  <li class="nav-item">
           <a
             href="enquiry"
             class="nav-link collapsed d-flex justify-content-start"
@@ -142,7 +142,7 @@ pageEncoding="ISO-8859-1"%>
               >Enquiry For Sale</span
             >
           </a>
-        </li>
+        </li> -->
 
         <li class="nav-item">
           <a
@@ -155,8 +155,20 @@ pageEncoding="ISO-8859-1"%>
             >
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="bikesShownInApp"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-regular fa-id-card" style="color: #f76b8a;"></i>
+            <span style="font-family: 'Poppins', sans-serif"
+              >Bikes Shown In App</span
+            >
+          </a>
+        </li>
 
-        <li class="nav-item">
+     <!--    <li class="nav-item">
           <a
             href="sold"
             class="nav-link collapsed d-flex justify-content-start"
@@ -164,7 +176,7 @@ pageEncoding="ISO-8859-1"%>
             <i class="fa-brands fa-sellcast" style="color: #9d53c3;"></i>
             <span style="font-family: 'Poppins', sans-serif">Bikes Sold</span>
           </a>
-        </li>
+        </li> -->
 
         <li class="nav-item">
           <a
@@ -209,12 +221,27 @@ pageEncoding="ISO-8859-1"%>
             >
           </a>
         </li>
+        
+         <li class="nav-item">
+          <a
+            href="contactNo"
+            class="nav-link collapsed d-flex justify-content-start"
+          >
+            <i class="fa-solid fa-bars-progress" style="color: #ff0000;"></i>
+            <span style="font-family: 'Poppins', sans-serif"
+              >Add Contact Numbers</span
+            >
+          </a>
+        </li>
 
         <li class="nav-item">
-          <a href="/" class="nav-link collapsed d-flex justify-content-start">
+          <a href="welcome" class="nav-link collapsed d-flex justify-content-start">
             <i class="fa-solid fa-arrow-right-from-bracket" style="color: #002d62;"></i>
             <span style="font-family: 'Poppins', sans-serif">Logout</span>
           </a>
+        </li>
+        <li class="nav-item">
+         <p>Developed by Infosai Software</p>
         </li>
       </ul>
     </aside>

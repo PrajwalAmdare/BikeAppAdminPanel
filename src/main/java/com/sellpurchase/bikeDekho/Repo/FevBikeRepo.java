@@ -12,12 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sellpurchase.bikeDekho.Entities.FavoriteBike;
 
 @Repository
-public interface FevBikeRepo extends JpaRepository<FavoriteBike, Long>{
-
-	List<FavoriteBike> findByUserRegistrationIdAndAddbikeId(Long userId, Long bikeId);
-	
-	 @Modifying
-	    @Transactional
-
-	    void deleteByaddbikeId(Long bikeId);
+public interface FevBikeRepo extends JpaRepository<FavoriteBike, Long> {
+  List<FavoriteBike> findByUserRegistrationIdAndAddbikeId(Long paramLong1, Long paramLong2);
+  
+  @Modifying
+  @Transactional
+  void deleteByaddbikeId(Long paramLong);
 }

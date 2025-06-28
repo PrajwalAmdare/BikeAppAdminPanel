@@ -8,9 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.sellpurchase.bikeDekho.Entities.TollFreeNoList;
 
 @Repository
-public interface TollFreeNoRepo extends JpaRepository<TollFreeNoList, Long>{
-
-	@Transactional
-	int deleteByid(Long id);
-
+public interface TollFreeNoRepo extends JpaRepository<TollFreeNoList, Long> {
+  @Transactional
+  int deleteByid(Long paramLong);
 }

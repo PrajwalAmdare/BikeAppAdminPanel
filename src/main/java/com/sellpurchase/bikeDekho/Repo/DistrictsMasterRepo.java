@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.sellpurchase.bikeDekho.Entities.Statedistricts;
 
 @Repository
-public interface DistrictsMasterRepo extends JpaRepository<Statedistricts, Integer>{
-
-	List<Statedistricts> findBystateId(int stateId);
-
+public interface DistrictsMasterRepo extends JpaRepository<Statedistricts, Integer> {
+  List<Statedistricts> findBystateId(int paramInt);
 }
+

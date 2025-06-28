@@ -1,188 +1,31 @@
 package com.sellpurchase.bikeDekho.Controller;
 
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.sellpurchase.bikeDekho.Dto.LoginDto;
-import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.BikeService;
 import com.sellpurchase.bikeDekho.Service.EmailService;
 import com.sellpurchase.bikeDekho.Service.UserService;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class LoginController {
-
-	/*
-	 * @Autowired LoginService loginService;
-	 */	
-	@Autowired
-	UserService userService;
-	
-	@Autowired
-	BikeService bikeSellerService;
-	
-	@Autowired
-	EmailService emailService;
-	/*
-	 * @PostMapping("/loginAction") public ResponseEntity<LoginDto>
-	 * checkLogin(@RequestBody UserRegistration login, HttpServletRequest req,
-	 * HttpServletResponse res) throws IOException { String email =
-	 * login.getEmail(); String mobileNo = login.getMobileNo(); String password =
-	 * login.getPassword();
-	 * 
-	 * UserRegistration loginResult = null; String notFoundMessage =
-	 * "Email or Mobile number not found";
-	 * 
-	 * if (email != null && !email.isEmpty()) { loginResult =
-	 * userService.findByEmail(email); notFoundMessage = "Email not found"; }
-	 * 
-	 * if (loginResult == null && mobileNo != null && !mobileNo.isEmpty()) {
-	 * loginResult = userService.findByMobileNo(mobileNo); notFoundMessage =
-	 * "Mobile number not found"; }
-	 * 
-	 * if (loginResult == null) { return
-	 * ResponseEntity.status(HttpStatus.NOT_FOUND).body(createLoginDto("fail",
-	 * notFoundMessage, null)); } else if
-	 * (loginResult.getPassword().equals(password)) { long userId =
-	 * loginResult.getId(); return ResponseEntity.ok(createLoginDto("success",
-	 * "Login Successful", userId)); } else { return
-	 * ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(createLoginDto("fail",
-	 * "Incorrect password", null)); } }
-	 * 
-	 * private LoginDto createLoginDto(String status, String message, Long userId) {
-	 * return new LoginDto(message, status, userId); }
-	 */
-
-
-
-
-
-    // forgot password
-    
-	/*
-	 * @PostMapping("/forgotPassword") public ResponseEntity<ForgotPasswordResponse>
-	 * forgotPassword(@RequestParam("email") String email) { UserRegistration user =
-	 * userService.findByEmail(email); if (user == null) { return
-	 * ResponseEntity.badRequest().body(new ForgotPasswordResponse("error",
-	 * "User not found", null, null)); }
-	 * 
-	 * String otp = OtpGenerator.generateOTP();
-	 * 
-	 * String subject = "Forgot Password OTP"; String text = "Your OTP is: " + otp;
-	 * 
-	 * userService.saveOtpForLogin(user, otp); emailService.sendEmail(email,
-	 * subject, text);
-	 * 
-	 * ForgotPasswordResponse response = new ForgotPasswordResponse("success",
-	 * "OTP sent successfully", email, otp); return ResponseEntity.ok(response); }
-	 */
-
-    
-    public class ForgotPasswordResponse {
-        private String status;
-        private String message;
-        private String email;
-        private String otp;
-
-        public ForgotPasswordResponse() {
-        }
-
-        public ForgotPasswordResponse(String status, String message, String email, String otp) {
-            this.status = status;
-            this.message = message;
-            this.email = email;
-            this.otp = otp;
-        }
-
-		public String getStatus() {
-			return status;
-		}
-
-		public void setStatus(String status) {
-			this.status = status;
-		}
-
-		public String getMessage() {
-			return message;
-		}
-
-		public void setMessage(String message) {
-			this.message = message;
-		}
-
-		public String getEmail() {
-			return email;
-		}
-
-		public void setEmail(String email) {
-			this.email = email;
-		}
-
-		public String getOtp() {
-			return otp;
-		}
-
-		public void setOtp(String otp) {
-			this.otp = otp;
-		}
-
-      }
-		
-		/*
-		 * @PostMapping("/resetPassword") public Map<String, String>
-		 * resetPasswordWithOTP(@RequestParam("email") String email,
-		 * 
-		 * @RequestParam("otp") String otp,
-		 * 
-		 * @RequestParam("newPassword") String newPassword) { Map<String, String>
-		 * response = new HashMap<>();
-		 * 
-		 * UserRegistration user = userService.findByEmail(email); if (user != null &&
-		 * otp.equals(user.getOtp())) { // Update password and clear OTP in
-		 * UserRegistration user.setPassword(newPassword); user.setOtp(null);
-		 * userService.saveandUpdateUserRegistartion(user);
-		 * 
-		 * response.put("status", "success"); response.put("message",
-		 * "Password reset successfully"); response.put("email", email);
-		 * response.put("password", newPassword); } else { // If OTP or email does not
-		 * match response.put("status", "error"); response.put("message",
-		 * "Invalid OTP or email"); }
-		 * 
-		 * return response; }
-		 */
-
-
-
-    @GetMapping("/findAllLoginData")
-	public List<UserRegistration> getAllBuyer(UserRegistration userRegistration) {
-		List<UserRegistration> data = userService.findAllLoginData();
-		return data;
-	}
-
+  @Autowired
+  UserService userService;
+  
+  @Autowired
+  BikeService bikeSellerService;
+  
+  @Autowired
+  EmailService emailService;
+  
+  @GetMapping({"/findAllLoginData"})
+  public List<UserRegistration> getAllBuyer(UserRegistration userRegistration) {
+    List<UserRegistration> data = this.userService.findAllLoginData();
+    return data;
+  }
 }
+
 

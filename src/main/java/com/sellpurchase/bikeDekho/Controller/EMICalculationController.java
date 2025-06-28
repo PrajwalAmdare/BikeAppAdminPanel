@@ -1,36 +1,27 @@
 package com.sellpurchase.bikeDekho.Controller;
 
+import com.sellpurchase.bikeDekho.Service.EMICalculationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sellpurchase.bikeDekho.Service.EMICalculationService;
-import com.sellpurchase.bikeDekho.Service.EMICalculationService.EMIResult;
-
 @RestController
 public class EMICalculationController {
-
-	@Autowired
-	private EMICalculationService emiCalculationService;
-
-	@PostMapping("/computeFlatEMI")
-	public ResponseEntity<?> computeFlatEMI(@RequestParam double principal, @RequestParam double annualRate,
-			@RequestParam int termMonths, @RequestParam double downPayment) {
-
-		if (downPayment > principal) {
-			return new ResponseEntity<>("Down Payment cannot be greater than the Principal amount.",
-					HttpStatus.BAD_REQUEST);
-		}
-
-		EMIResult result = emiCalculationService.computeFlatEMI(principal, annualRate, termMonths, downPayment);
-		return new ResponseEntity<>(result, HttpStatus.OK);
-	}
-
-	public static class EMIRequest {
+  @Autowired
+  private EMICalculationService emiCalculationService;
+  
+  @PostMapping({"/computeFlatEMI"})
+  public ResponseEntity<?> computeFlatEMI(@RequestParam double principal, @RequestParam double annualRate, @RequestParam int termMonths, @RequestParam double downPayment) {
+    if (downPayment > principal)
+      return new ResponseEntity("Down Payment cannot be greater than the Principal amount.", HttpStatus.BAD_REQUEST); 
+    EMICalculationService.EMIResult result = this.emiCalculationService.computeFlatEMI(principal, annualRate, termMonths, downPayment);
+    return new ResponseEntity(result, HttpStatus.OK);
+  }
+  
+  public static class EMIRequest {
 		private double principal;
 		private double annualRate;
 		private int termMonths;
