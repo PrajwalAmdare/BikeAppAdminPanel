@@ -22,4 +22,7 @@ public interface UserRepo extends JpaRepository<UserRegistration, Long> {
   List<UserRegistration> findByIdNot(Long paramLong);
   
   Optional<UserRegistration> findByMobileNo(String paramString);
+  
+  List<UserRegistration> findAllByOrderByCreatedAtDesc();
+
 }

@@ -21,7 +21,7 @@ function getAllBuyersData() {
 					<td style="text-align: center; font-size: 17px;">${i + 1}</td>
 					<td style="text-align: center; font-size: 17px;">${buyer.id}</td>
 					<td style="text-align: center; font-size: 17px;">${buyer.mobileNo}</td>
-					<td style="text-align: center; font-size: 17px;">${buyer.createdAt}</td> 
+					<td style="text-align: center; font-size: 17px;">${formatDateTime(buyer.createdAt)}</td>
 					<td style="text-align: center; font-size: 17px;">${buyer.city}</td> 
 					<td style="text-align: center;">
 						<button onclick="deleteBuyerById(${buyer.id})" class="fa fa-trash-o" style="font-size:15px;border:none;color:red;"></button>
@@ -43,7 +43,7 @@ function deleteBuyerById(id) {
 	if (confirm("Are you sure to delete press ok ")) {
 		$.ajax({
 			type: "POST",
-			url: 'deleteBuyer?userId=' + id, // send as request param
+			url: 'deleteBuyer?id=' + id, // send as request param
 			success: function(response) {
 				alert('Data Deleted Successfully..!!');
 				getAllBuyersData();
@@ -102,3 +102,43 @@ function filterTable(recordsToShow) {
 		}
 	});
 }
+
+function formatDateTime(dateTimeStr) {
+    if (!dateTimeStr) return "";
+
+    const date = new Date(dateTimeStr);
+
+    // Format time like "02:30AM"
+    let hours = date.getHours();
+    const minutes = date.getMinutes();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12 || 12; // convert 0 -> 12
+    const minutesStr = minutes < 10 ? '0' + minutes : minutes;
+    const timeStr = hours + ':' + minutesStr + " "+ ampm;
+
+    // Format date like "5th July 2025"
+    const day = date.getDate();
+
+    // Function to get ordinal suffix
+    function getOrdinal(n) {
+        if (n > 3 && n < 21) return 'th';
+        switch (n % 10) {
+            case 1: return "st";
+            case 2: return "nd";
+            case 3: return "rd";
+            default: return "th";
+        }
+    }
+    const dayWithOrdinal = day + getOrdinal(day);
+
+    // Month full name
+    const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
+
+    return `${dayWithOrdinal} ${month} ${year} ${timeStr}`;
+}
+

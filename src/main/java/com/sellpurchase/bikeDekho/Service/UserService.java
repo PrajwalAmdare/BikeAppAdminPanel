@@ -61,8 +61,9 @@ public class UserService {
   }
   
   public List<UserRegistration> findAllUserData() {
-    return this.bikeBuyerRepo.findAll();
-  }
+	    return this.bikeBuyerRepo.findAllByOrderByCreatedAtDesc();
+	}
+
   
   public Optional<UserRegistration> findByMobileNo(String phoneNumber) {
     return this.bikeBuyerRepo.findByMobileNo(phoneNumber);
