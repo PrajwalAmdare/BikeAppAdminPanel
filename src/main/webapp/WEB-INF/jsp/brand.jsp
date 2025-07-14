@@ -92,7 +92,7 @@ pageEncoding="ISO-8859-1"%>
         <nav>
           <ol class="breadcrumb">
             <li class="breadcrumb-item">
-              <a href="/">
+              <a href="brand">
                 <i class="fa-brands fa-bandcamp"></i>
               </a>
             </li>
@@ -162,8 +162,7 @@ pageEncoding="ISO-8859-1"%>
               <!-- <label for="">Enter Brand</label> -->
               <input
                 type="text"
-                id=""
-                name=""
+                name="search" id="search" oninput="filterTable();"
                 required="required"
                 placeholder="Search..."
               />

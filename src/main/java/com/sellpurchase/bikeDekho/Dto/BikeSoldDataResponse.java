@@ -44,6 +44,7 @@ class AddBikeData {
     private String statusOfBike;
     private Long userId;
     private String soldPlatform;
+    private String serviceWarrenty;
 
     public AddBikeData(AddBike addBike) {
         this.id = addBike.getId();
@@ -55,7 +56,7 @@ class AddBikeData {
         this.location = addBike.getLocation();
         this.vehicalNo = addBike.getVehicalNo();
         this.price = addBike.getPrice();
-        this.colour = addBike.getColour();
+       
         this.insurance = addBike.getInsurance();
         this.bike1imageName = addBike.getBike1imageName();
         this.bike2imageName = addBike.getBike2imageName();
@@ -64,11 +65,11 @@ class AddBikeData {
         this.fuel = addBike.getFuel();
         this.noOfOwner = addBike.getNoOfOwner();
         this.rto = addBike.getRto();
-        this.state = addBike.getState();
-        this.district = addBike.getDistrict();
+        
         this.statusOfBike = addBike.getStatusOfBike();
         this.userId = addBike.getUser().getId();
         this.soldPlatform = addBike.getSoldPlatform();
+        this.serviceWarrenty = addBike.getServiceWarrenty();
     }
 
 	public Long getId() {
@@ -253,6 +254,14 @@ class AddBikeData {
 
 	public void setSoldPlatform(String soldPlatform) {
 		this.soldPlatform = soldPlatform;
+	}
+
+	public String getServiceWarrenty() {
+		return serviceWarrenty;
+	}
+
+	public void setServiceWarrenty(String serviceWarrenty) {
+		this.serviceWarrenty = serviceWarrenty;
 	}
 
     

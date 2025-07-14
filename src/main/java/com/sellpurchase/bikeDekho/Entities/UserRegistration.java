@@ -1,128 +1,135 @@
 package com.sellpurchase.bikeDekho.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.sellpurchase.bikeDekho.Entities.AddBike;
+import com.sellpurchase.bikeDekho.Entities.BikeSold;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
-import javax.persistence.Transient;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 public class UserRegistration implements Serializable {
+	private static final long serialVersionUID = 1L;
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String fullName;
-    private String email;
-    private String mobileNo;
-    private String address;
-    private String dateOfBirth;
-    private String password;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    private String otp;
+	private String mobileNo;
+	
+	private String city;
 
-    @OneToMany(mappedBy = "user")
-    @JsonManagedReference
-    private List<AddBike> bikes = new ArrayList<>();
+	private String otp;
 
-    @OneToMany(mappedBy = "userRegistration")
-    @JsonIgnoreProperties("userRegistration")
-    private List<BikeSold> soldBikes = new ArrayList<>();
-    
-    
-    public Long getId() {
-        return id;
-    }
+	@CreationTimestamp
+	private LocalDateTime createdAt;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 
-    public String getFullName() {
-        return fullName;
-    }
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonManagedReference
+	private List<AddBike> bikes = new ArrayList<>();
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
+	@OneToMany(mappedBy = "userRegistration", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonIgnoreProperties({ "userRegistration" })
+	private List<BikeSold> soldBikes = new ArrayList<>();
 
-    public String getEmail() {
-        return email;
-    }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	@OneToMany(mappedBy = "userRegistration", cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonManagedReference
+	private List<FavoriteBike> favoriteBikes = new ArrayList<>();
 
-    public String getMobileNo() {
-        return mobileNo;
-    }
+	public String getCity() {
+		return city;
+	}
 
-    public void setMobileNo(String mobileNo) {
-        this.mobileNo = mobileNo;
-    }
+	public void setCity(String city) {
+		this.city = city;
+	}
 
-    public String getAddress() {
-        return address;
-    }
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
 
-    public void setAddress(String address) {
-        this.address = address;
-    }
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
 
-    public String getDateOfBirth() {
-        return dateOfBirth;
-    }
+	public LocalDateTime getUpdatedAt() {
+		return updatedAt;
+	}
 
-    public void setDateOfBirth(String dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
 
-    public String getPassword() {
-        return password;
-    }
+	public List<FavoriteBike> getFavoriteBikes() {
+		return favoriteBikes;
+	}
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+	public void setFavoriteBikes(List<FavoriteBike> favoriteBikes) {
+		this.favoriteBikes = favoriteBikes;
+	}
 
-    public String getOtp() {
-        return otp;
-    }
+	public static long getSerialversionuid() {
+		return serialVersionUID;
+	}
 
-    public void setOtp(String otp) {
-        this.otp = otp;
-    }
+	public Long getId() {
+		return this.id;
+	}
 
-    public List<AddBike> getBikes() {
-        return bikes;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public void setBikes(List<AddBike> bikes) {
-        this.bikes = bikes;
-    }
-    
-    public void addBike(AddBike bike) {
-        bikes.add(bike);
-        bike.setUser(this); // Bidirectional relationship maintenance
-    }
+	public String getMobileNo() {
+		return this.mobileNo;
+	}
+
+	public void setMobileNo(String mobileNo) {
+		this.mobileNo = mobileNo;
+	}
+
+	public List<AddBike> getBikes() {
+		return this.bikes;
+	}
+
+	public void setBikes(List<AddBike> bikes) {
+		this.bikes = bikes;
+	}
+
+	public void addBike(AddBike bike) {
+		this.bikes.add(bike);
+		bike.setUser(this);
+	}
 
 	public List<BikeSold> getSoldBikes() {
-		return soldBikes;
+		return this.soldBikes;
 	}
 
 	public void setSoldBikes(List<BikeSold> soldBikes) {
 		this.soldBikes = soldBikes;
 	}
-    
-    
+
+	public String getOtp() {
+		return this.otp;
+	}
+
+	public void setOtp(String otp) {
+		this.otp = otp;
+	}
 }

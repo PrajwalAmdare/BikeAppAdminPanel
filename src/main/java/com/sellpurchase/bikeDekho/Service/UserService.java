@@ -1,98 +1,80 @@
 package com.sellpurchase.bikeDekho.Service;
 
+import com.sellpurchase.bikeDekho.Entities.UserRegistration;
+import com.sellpurchase.bikeDekho.Repo.UserRepo;
 import java.util.List;
-
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.sellpurchase.bikeDekho.Entities.UserRegistration;
-import com.sellpurchase.bikeDekho.Repo.UserRepo;
-
 @Service
 public class UserService {
+  @Autowired
+  UserRepo bikeBuyerRepo;
+  
+  public List<UserRegistration> findAllBuyers() {
+    return this.bikeBuyerRepo.findAll();
+  }
+  
+  public int deleteBuyer(Long id) {
+    return this.bikeBuyerRepo.deleteByid(id);
+  }
+  
+  public UserRegistration findById(Long id) {
+    return this.bikeBuyerRepo.findByid(id);
+  }
+  
+  public void updateRegisteredBuyer(UserRegistration bikeBuyer) {
+    this.bikeBuyerRepo.save(bikeBuyer);
+  }
+  
+  public int getCount() {
+    return this.bikeBuyerRepo.countById();
+  }
+  
+  public void updateBuyerPassword(UserRegistration user) {
+    this.bikeBuyerRepo.save(user);
+  }
+  
+  public void savePasswordOfBuyer(UserRegistration user) {
+    this.bikeBuyerRepo.save(user);
+  }
+  
+  public UserRegistration findUserById(Long userId) {
+    return this.bikeBuyerRepo.findByid(userId);
+  }
+  
+  public void saveandUpdateUserRegistartion(UserRegistration user) {
+    this.bikeBuyerRepo.save(user);
+  }
+  
+  public List<UserRegistration> findAllLoginData() {
+    return this.bikeBuyerRepo.findAll();
+  }
+  
+  public UserRegistration getAllUserDataByUserId(Long userId) {
+    return this.bikeBuyerRepo.findByid(userId);
+  }
+  
+  public List<UserRegistration> getAllUsersExceptByid(Long userId) {
+    return this.bikeBuyerRepo.findByIdNot(userId);
+  }
+  
+  public List<UserRegistration> findAllUserData() {
+    return this.bikeBuyerRepo.findAll();
+  }
+  
+  public Optional<UserRegistration> findByMobileNo(String phoneNumber) {
+    return this.bikeBuyerRepo.findByMobileNo(phoneNumber);
+  }
+  
+  public void save(UserRegistration newUser) {
+    this.bikeBuyerRepo.save(newUser);
+  }
 
-	@Autowired
-	UserRepo bikeBuyerRepo ;
-
-	
-
-	public UserRegistration userRegister(UserRegistration userRegistration) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.save(userRegistration);
-	}
-	public List<UserRegistration> findAllBuyers() {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findAll();
+  public List<UserRegistration> getAllUsers() {
+	    // Replace with actual code to fetch all users from your database
+	    return bikeBuyerRepo.findAll();
 	}
 
-	public int deleteBuyer(Long id) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.deleteByid(id);
-	}
-
-	public UserRegistration findById(Long id) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByid(id);
-	}
-
-	public void updateRegisteredBuyer(UserRegistration bikeBuyer) {
-		// TODO Auto-generated method stub
-		bikeBuyerRepo.save(bikeBuyer);
-	}
-
-	public int getCount() {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.countById();
-	}
-
-	public UserRegistration findBuyerByEmail(String email) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByemail(email);
-	}
-
-
-
-	public void updateBuyerPassword(UserRegistration user) {
-		// TODO Auto-generated method stub
-		bikeBuyerRepo.save(user);
-	}
-
-	public void savePasswordOfBuyer(UserRegistration user) {
-		// TODO Auto-generated method stub
-		bikeBuyerRepo.save(user);
-	}
-	public UserRegistration findUserById(Long userId) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByid(userId);
-	}
-	public UserRegistration findByEmail(String email) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByemail(email);
-	}
-	public UserRegistration findByMobileNo(String mobileNo) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findBymobileNo(mobileNo);
-	}
-	public void saveOtpForLogin(UserRegistration user, String otp) {
-		user.setOtp(otp);
-		bikeBuyerRepo.save(user);
-		
-	}
-	
-	public void saveandUpdateUserRegistartion(UserRegistration user) {
-		// TODO Auto-generated method stub
-		bikeBuyerRepo.save(user);
-	}
-	public List<UserRegistration> findAllLoginData() {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findAll();
-	}
-	public UserRegistration getAllUserDataByUserId(Long userId) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByid(userId);
-	}
-	public List<UserRegistration> getAllUsersExceptByid(Long userId) {
-		// TODO Auto-generated method stub
-		return bikeBuyerRepo.findByIdNot(userId);
-	}
 }

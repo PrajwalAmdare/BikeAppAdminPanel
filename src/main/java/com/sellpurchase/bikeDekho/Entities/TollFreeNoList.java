@@ -7,24 +7,25 @@ import javax.persistence.Id;
 
 @Entity
 public class TollFreeNoList {
-
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	private String tollFreeNo;
-	public Long getId() {
-		return id;
-	}
-	public void setId(Long id) {
-		this.id = id;
-	}
-	public String getTollFreeNo() {
-		return tollFreeNo;
-	}
-	public void setTollFreeNo(String tollFreeNo) {
-		this.tollFreeNo = tollFreeNo;
-	}
-	
-	
-	
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+  
+  private String tollFreeNo;
+  
+  public Long getId() {
+    return this.id;
+  }
+  
+  public void setId(Long id) {
+    this.id = id;
+  }
+  
+  public String getTollFreeNo() {
+    return this.tollFreeNo;
+  }
+  
+  public void setTollFreeNo(String tollFreeNo) {
+    this.tollFreeNo = tollFreeNo;
+  }
 }

@@ -8,16 +8,15 @@ function preview() {
 
 //get all enquiry
 
-
 $(document).ready(function() {
 	function populateEnquiryDetails() {
 		$.ajax({
 			type: "GET",
 			contentType: "application/json",
-			url: 'getAllBickSellerData',
-			success: function(data) {
+			url: 'getAllAvailableBikesInVidharbhaAdmin',
+			success: function(response) {
 				var j = 1;
-				const tableData1 = data.map(function(value) {
+				const tableData1 = response.bikesData.map(function(value) {
 					const bike1imageUrl = value.bike1imageName ? `/uploads/${value.bike1imageName}` : '';
 					const bike2imageUrl = value.bike2imageName ? `/uploads/${value.bike2imageName}` : '';
 					const bike3imageUrl = value.bike3imageName ? `/uploads/${value.bike3imageName}` : '';
