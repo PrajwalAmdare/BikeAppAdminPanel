@@ -2,6 +2,7 @@
 package com.sellpurchase.bikeDekho.Controller;
 
 import com.sellpurchase.bikeDekho.Dto.AddBikeDTO;
+import java.util.Collections;
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
 import com.sellpurchase.bikeDekho.Dto.FevBikeDTO;
 import com.sellpurchase.bikeDekho.Service.FevBikeService;
@@ -101,7 +102,7 @@ public class FevBikeController {
       return ResponseEntity.ok().body(response);
     } 
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
-      .body(Map.of("message", "Bike not found"));
+      .body(Collections.singletonMap("message", "Bike not found"));
   }
   
   @GetMapping({"/universalSearchOfBikes"})
