@@ -25,7 +25,7 @@
 
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-	
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
@@ -104,31 +104,36 @@
 				<div class="row">
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">Enter Vehicle No</label> <input type="text"
-								name="vehicalNo" id="vehicalNo" required="required"
-								placeholder="Enter Vehicle No" />
+							<label for="vehicalNo">Enter Vehicle No</label> <input
+								type="text" name="vehicalNo" id="vehicalNo" required="required"
+								placeholder="Enter Vehicle No"
+								style="text-transform: uppercase;"
+								oninput="this.value = this.value.toUpperCase();" />
 						</div>
+
 					</div>
 
-                    <div class="col-lg-3">
-    <div class="d-flex flex-column formFields" style="margin-bottom: 30px">
-        <label>City-Name</label>
-        <div class="position-relative">
-            <div class="select-btn1" style="cursor: pointer;">
-                <span name="cityName" id="cityNameId">Select City</span>
-                <i class="fa-solid fa-caret-down"></i>
-            </div>
-            <div class="content" id="contentCityName" style="display: none;">
-                <div class="search">
-                    <input type="text" id="city-search"  class="m-0" placeholder="Search City" />
-                </div>
-                <ul class="options" id="city-options">
-                    <!-- Options will be dynamically added here -->
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
+					<div class="col-lg-3">
+						<div class="d-flex flex-column formFields"
+							style="margin-bottom: 30px">
+							<label>City-Name</label>
+							<div class="position-relative">
+								<div class="select-btn1" style="cursor: pointer;">
+									<span name="cityName" id="cityNameId">Select City</span> <i
+										class="fa-solid fa-caret-down"></i>
+								</div>
+								<div class="content" id="contentCityName" style="display: none;">
+									<div class="search">
+										<input type="text" id="city-search" class="m-0"
+											placeholder="Search City" />
+									</div>
+									<ul class="options" id="city-options">
+										<!-- Options will be dynamically added here -->
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
@@ -138,7 +143,7 @@
 						</div>
 					</div>
 
-						<!-- <div class="col-lg-3">
+					<!-- <div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Colour</label> <select id="colour"
 								name="colour" required="required"
@@ -174,13 +179,13 @@
 							<label>Brand</label>
 							<div class="position-relative">
 								<div class="select-btn2">
-									<span name="brand" id="brandInput" >Select Brand</span> <i
+									<span name="brand" id="brandInput">Select Brand</span> <i
 										class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentBrand">
 									<div class="search">
-										<input type="text" class="m-0" 
-											placeholder="Search Brand"  id="brand-search" />
+										<input type="text" class="m-0" placeholder="Search Brand"
+											id="brand-search" />
 									</div>
 									<ul class="options" id="brand-options">
 
@@ -195,15 +200,15 @@
 							<label>Model</label>
 							<div class="position-relative">
 								<div class="select-btn3">
-									<span name="models" id="models">Select Model</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="models" id="models">Select Model</span> <i
+										class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentModel">
 									<div class="search">
-										<input type="text" id="model-search" 
-										class="m-0" />
+										<input type="text" id="model-search" class="m-0" />
 									</div>
 									<ul class="options" id="model-options">
-										
+
 									</ul>
 								</div>
 							</div>
@@ -216,14 +221,15 @@
 							<label>Variant</label>
 							<div class="position-relative">
 								<div class="select-btn4">
-									<span name="veriant" id="veriant">Select Variant</span> <i class="fa-solid fa-caret-down"></i>
+									<span name="veriant" id="veriant">Select Variant</span> <i
+										class="fa-solid fa-caret-down"></i>
 								</div>
 								<div class="content" id="contentVariant">
 									<div class="search">
 										<input type="text" class="m-0" id="verient-search" />
 									</div>
 									<ul class="options" id="verient-options">
-										
+
 									</ul>
 								</div>
 							</div>
@@ -328,8 +334,9 @@
 
 					<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
-							<label for="">No.Of Owner</label> <select id="noOfOwner" name="noOfOwner"
-								required="required" class="form-control selectField">
+							<label for="">No.Of Owner</label> <select id="noOfOwner"
+								name="noOfOwner" required="required"
+								class="form-control selectField">
 								<option value="1st owner">1st Ownership</option>
 								<option value="2nd owner">2nd Ownership</option>
 								<option value="Other">3rd Ownership and Above</option>
@@ -344,7 +351,7 @@
 						</div>
 					</div>
 
-				<!-- 	<div class="col-lg-3">
+					<!-- 	<div class="col-lg-3">
 						<div class="d-flex flex-column formFields">
 							<label for="">Select State</label> <select id="state"
 								name="state" required="required"
@@ -465,97 +472,97 @@
 	</main>
 	<script src="js/adminscript.js"></script>
 	<script src="js/addbike.js"></script>
-<script type="text/javascript">
-function filterCitys() {
-    var filter = $("#city-search").val().toLowerCase();
+	<script type="text/javascript">
+		function filterCitys() {
+			var filter = $("#city-search").val().toLowerCase();
 
-    // First, show all options (reset visibility)
-    $("#city-options li").each(function() {
-        var item = $(this).data("value"); // Get the value from the data-value attribute
+			// First, show all options (reset visibility)
+			$("#city-options li").each(function() {
+				var item = $(this).data("value"); // Get the value from the data-value attribute
 
-        // Ensure that the item is defined and has a valid value
-        if (item && item.toLowerCase().indexOf(filter) > -1) {
-            $(this).show(); // Show the item if it matches the filter
-        } else {
-            $(this).hide(); // Hide the item if it doesn't match the filter
-        }
-    });
-}
+				// Ensure that the item is defined and has a valid value
+				if (item && item.toLowerCase().indexOf(filter) > -1) {
+					$(this).show(); // Show the item if it matches the filter
+				} else {
+					$(this).hide(); // Hide the item if it doesn't match the filter
+				}
+			});
+		}
 
-// Trigger filterCitys when the input changes
-$("#city-search").on("input", function() {
-    filterCitys();
-});
-</script>
+		// Trigger filterCitys when the input changes
+		$("#city-search").on("input", function() {
+			filterCitys();
+		});
+	</script>
 
-<script type="text/javascript">
-function filterBrands() {
-    var filter = $("#brand-search").val().toLowerCase();
+	<script type="text/javascript">
+		function filterBrands() {
+			var filter = $("#brand-search").val().toLowerCase();
 
-    // First, show all options (reset visibility)
-    $("#brand-options li").each(function() {
-        var item = $(this).data("value"); // Get the value from the data-value attribute
+			// First, show all options (reset visibility)
+			$("#brand-options li").each(function() {
+				var item = $(this).data("value"); // Get the value from the data-value attribute
 
-        // Ensure that the item is defined and has a valid value
-        if (item && item.toLowerCase().indexOf(filter) > -1) {
-            $(this).show(); // Show the item if it matches the filter
-        } else {
-            $(this).hide(); // Hide the item if it doesn't match the filter
-        }
-    });
-}
+				// Ensure that the item is defined and has a valid value
+				if (item && item.toLowerCase().indexOf(filter) > -1) {
+					$(this).show(); // Show the item if it matches the filter
+				} else {
+					$(this).hide(); // Hide the item if it doesn't match the filter
+				}
+			});
+		}
 
-// Trigger filterCitys when the input changes
-$("#brand-search").on("input", function() {
-	filterBrands();
-});
-</script>
+		// Trigger filterCitys when the input changes
+		$("#brand-search").on("input", function() {
+			filterBrands();
+		});
+	</script>
 
-<script type="text/javascript">
-function filterModels() {
-    var filter = $("#model-search").val().toLowerCase();
+	<script type="text/javascript">
+		function filterModels() {
+			var filter = $("#model-search").val().toLowerCase();
 
-    // First, show all options (reset visibility)
-    $("#model-options li").each(function() {
-        var item = $(this).data("value"); // Get the value from the data-value attribute
+			// First, show all options (reset visibility)
+			$("#model-options li").each(function() {
+				var item = $(this).data("value"); // Get the value from the data-value attribute
 
-        // Ensure that the item is defined and has a valid value
-        if (item && item.toLowerCase().indexOf(filter) > -1) {
-            $(this).show(); // Show the item if it matches the filter
-        } else {
-            $(this).hide(); // Hide the item if it doesn't match the filter
-        }
-    });
-}
+				// Ensure that the item is defined and has a valid value
+				if (item && item.toLowerCase().indexOf(filter) > -1) {
+					$(this).show(); // Show the item if it matches the filter
+				} else {
+					$(this).hide(); // Hide the item if it doesn't match the filter
+				}
+			});
+		}
 
-// Trigger filterCitys when the input changes
-$("#model-search").on("input", function() {
-	filterModels();
-});
-</script>
+		// Trigger filterCitys when the input changes
+		$("#model-search").on("input", function() {
+			filterModels();
+		});
+	</script>
 
-<script type="text/javascript">
-function filterVerient() {
-    var filter = $("#verient-search").val().toLowerCase();
+	<script type="text/javascript">
+		function filterVerient() {
+			var filter = $("#verient-search").val().toLowerCase();
 
-    // First, show all options (reset visibility)
-    $("#verient-options li").each(function() {
-        var item = $(this).data("value"); // Get the value from the data-value attribute
+			// First, show all options (reset visibility)
+			$("#verient-options li").each(function() {
+				var item = $(this).data("value"); // Get the value from the data-value attribute
 
-        // Ensure that the item is defined and has a valid value
-        if (item && item.toLowerCase().indexOf(filter) > -1) {
-            $(this).show(); // Show the item if it matches the filter
-        } else {
-            $(this).hide(); // Hide the item if it doesn't match the filter
-        }
-    });
-}
+				// Ensure that the item is defined and has a valid value
+				if (item && item.toLowerCase().indexOf(filter) > -1) {
+					$(this).show(); // Show the item if it matches the filter
+				} else {
+					$(this).hide(); // Hide the item if it doesn't match the filter
+				}
+			});
+		}
 
-// Trigger filterCitys when the input changes
-$("#verient-search").on("input", function() {
-	filterVerient();
-});
-</script>
+		// Trigger filterCitys when the input changes
+		$("#verient-search").on("input", function() {
+			filterVerient();
+		});
+	</script>
 
 
 

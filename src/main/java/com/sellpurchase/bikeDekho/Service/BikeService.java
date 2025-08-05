@@ -42,9 +42,9 @@ public class BikeService {
     return this.bikeSellerRepo.findByid(id);
   }
   
-  public int getCount() {
-    return this.bikeSellerRepo.countById();
-  }
+ public int getCount() {
+	 return this.bikeSellerRepo.countById();
+ }
   
   public void savePasswordOfSeller(AddBike bikeSellerUser) {
     this.bikeSellerRepo.save(bikeSellerUser);
@@ -60,7 +60,7 @@ public class BikeService {
   
   public List<Map<String, Object>> getAllBikesData() {
     List<Object[]> results = this.bikeSellerRepo.findAllBikesWithImagesAndMobileNo();
-    List<Map<String, Object>> bikesWithDetails = new ArrayList<>();
+    List<Map<String, Object>> bikesWithDetails = new ArrayList<>(); 
     for (Object[] row : results) {
       AddBike bike = (AddBike)row[0];
       String mobileNo = (String)row[1];

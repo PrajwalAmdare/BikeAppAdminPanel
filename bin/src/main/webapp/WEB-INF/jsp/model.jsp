@@ -134,8 +134,7 @@ pageEncoding="ISO-8859-1"%>
 				required="required"
 			  >
 				<option>Select Brand</option>
-				<option>Hero</option>
-				<option>Honda</option>
+				
 			  </select>
 			</div>
 		  </div>

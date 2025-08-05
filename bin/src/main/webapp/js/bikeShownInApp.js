@@ -19,6 +19,7 @@ function populateEnquiryDetails() {
         success: function(response) {
             if (response.status === "success" && Array.isArray(response.data)) {
                 let j = 1;
+                 response.data.sort((a, b) => b.id - a.id);
                 const tableData1 = response.data.map(function(value) {
                     // Construct the image URLs using the image names and folder path
                     const bike2imagePreview = value.bike2imageName ? `uploads/${value.bike2imageName}` : '';
