@@ -100,8 +100,10 @@ public class FevBikeController {
       response.put("bikeData", bikeDTO);
       return ResponseEntity.ok().body(response);
     } 
+    Map<String,Object> data = new HashMap<String, Object>();
+    data.put("message", "Bike not found");
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
-      .body(Map.of("message", "Bike not found"));
+      .body(data);
   }
   
   @GetMapping({"/universalSearchOfBikes"})
