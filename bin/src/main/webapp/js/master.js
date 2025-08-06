@@ -187,7 +187,7 @@ $(document).ready(function () {
                             }</td>
                             
                             <td>
-                                <button onclick="deleteBrandById(${
+                                <button onclick="deleteModelId(${
                                   value.id
                                 })" class="fa fa-trash-o" style="font-size:15px;border:none;color:red;"></button>
                             </td>
@@ -205,6 +205,31 @@ $(document).ready(function () {
   }
   getAllModelData(brand);
 });
+
+
+function deleteModelId(id) {
+  const obj = {
+    id: parseInt(id),
+  };
+  if (confirm("Are you sure to delete press ok ")) {
+    $.ajax({
+      type: "POST",
+      contentType: "application/json",
+      url: "deleteModelByid",
+      data: JSON.stringify(obj),
+      success: function (response) {
+        alert("Data Deleted Successfully..!!");
+        location.reload();
+      },
+      error: function (error) {
+        console.error("Error deleting purchase order:", error);
+        console.log("Error Deleting Data");
+      },
+    });
+  } else {
+    alert("No Data Delete");
+  }
+}
 
 function filterTable() {
 	var input = document.getElementById("search");

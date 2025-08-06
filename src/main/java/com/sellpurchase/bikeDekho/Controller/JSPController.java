@@ -105,9 +105,46 @@ public class JSPController {
     return "contactNo";
   }
   
+  @GetMapping({"/applicationlogin"})
+  public String applicationlogin() {
+    return "applicationlogin";
+  }
+  
+  @GetMapping({"/applicationLocation"})
+  public String applicationLocation() {
+	  return "applicationLocation";
+  }
+  
   @GetMapping({"/application"})
   public String getApplication() {
     return "application";
+  }
+  
+  
+  @GetMapping({"/applicationHome"})
+  public String applicationHome() {
+    return "applicationHome";
+  }
+  
+  @GetMapping({"/applicationLoan"})
+  public String applicationLoan() {
+    return "applicationLoan";
+  }
+  
+  
+  @GetMapping({"/addBikeApplication"})
+  public String addBikeApplication() {
+    return "addBikeApplication";
+  }
+  
+  @GetMapping({"/applicationBuyBike"})
+  public String applicationBuyBike() {
+    return "applicationBuyBike";
+  }
+  
+  @GetMapping({"/applicationProfile"})
+  public String applicationProfile() {
+    return "applicationProfile";
   }
   
 }
