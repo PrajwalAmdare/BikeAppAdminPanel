@@ -86,6 +86,3 @@ flatpickr("#yearPicker", {
       })
     ]
   });
-
-  
-
