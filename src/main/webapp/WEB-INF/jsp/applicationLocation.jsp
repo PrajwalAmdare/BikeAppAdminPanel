@@ -157,22 +157,26 @@ async function loadCities() {
     }
 }
 
-// Form Validation & Redirect
 function handleCitySubmit(event) {
     event.preventDefault();
 
     const citySelect = document.getElementById("city");
-    const selectedCity = citySelect.value;
+    const selectedValue = citySelect.value;
 
-    if (!selectedCity) {
+    if (!selectedValue) {
         alert("Please select a city.");
         return false;
     }
 
-    // Redirect to applicationHome.jsp with the city
-    window.location.href = `applicationHome?city=${selectedCity}`;
+    // Get the display text (e.g., "Nagpur") instead of the value (e.g., "nagpur")
+    const selectedText = citySelect.options[citySelect.selectedIndex].text;
+    localStorage.setItem('selectedCity', selectedText);
+
+    // Redirect to applicationHome
+    window.location.href = `applicationHome`;
     return false;
 }
+
 
 // Load cities on DOM ready
 document.addEventListener("DOMContentLoaded", loadCities);
