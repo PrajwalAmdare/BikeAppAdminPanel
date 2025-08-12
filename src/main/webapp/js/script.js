@@ -86,11 +86,3 @@ flatpickr("#yearPicker", {
       })
     ]
   });
-	dateFormat: "Y",
-	plugins: [
-		new flatpickr.plugins.yearSelect({
-			shorthand: false,
-			dateFormat: "Y",
-		})
-	]
-});
