@@ -34,13 +34,13 @@
                     <h5 class="text-uppercase fw-bold">Useful links</h5>
                     <ul class="list-unstyled mt-3">
                         <li class="mt-2" style="cursor: pointer;">
-                            <Link to="applicationBuyBike.jsp" class="text-white-50 text-decoration-none">Buy Bike</Link>
+                            <Link to="applicationBuyBike" class="text-white-50 text-decoration-none">Buy Bike</Link>
                         </li>
                         <li class="mt-2" style="cursor: pointer;">
-                            <Link to="addBikeApplication.jsp" class="text-white-50 text-decoration-none">Sell Bike</Link>
+                            <Link to="addBikeApplication" class="text-white-50 text-decoration-none">Sell Bike</Link>
                         </li>
                         <li class="mt-2" style="cursor: pointer;">
-                            <Link to="loanApplication.jsp" class="text-white-50 text-decoration-none">Loan</Link>
+                            <Link to="loanApplication" class="text-white-50 text-decoration-none">Loan</Link>
                         </li>
                     </ul>
                 </div>
@@ -49,10 +49,10 @@
                     <h5 class="text-uppercase fw-bold">Support</h5>
                     <ul class="list-unstyled mt-3">
                         <li class="mt-2" style="cursor: pointer;">
-                            <Link to="applicationLogin.jsp" class="text-white-50 text-decoration-none">Login</Link>
+                            <Link to="applicationLogin" class="text-white-50 text-decoration-none">Login</Link>
                         </li>
                         <li class="mt-2" style="cursor: pointer;">
-                            <Link to="applicationProfile.jsp" class="text-white-50 text-decoration-none">My Account</Link>
+                            <Link to="applicationProfile" class="text-white-50 text-decoration-none">My Account</Link>
                         </li>
                     </ul>
                 </div>

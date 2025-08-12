@@ -140,6 +140,45 @@
 		crossorigin="anonymous"></script>
 
 	<script src="js/applicationBuyBike.js"></script>
+	<script type="text/javascript">
+	const minSlider = document.querySelector('.min_val');
+	const maxSlider = document.querySelector('.max_val');
+	const minPriceLabel = document.querySelector('.min-price');
+	const maxPriceLabel = document.querySelector('.max-price');
+	const sliderTrack = document.querySelector('.slider-track');
+	const minGap = 1000;
+	const sliderMaxValue = parseInt(minSlider.max);
+
+	function updateSliderTrack() {
+	    const minVal = parseInt(minSlider.value);
+	    const maxVal = parseInt(maxSlider.value);
+	    const percent1 = (minVal / sliderMaxValue) * 100;
+	    const percent2 = (maxVal / sliderMaxValue) * 100;
+	    sliderTrack.style.left = percent1 + "%";
+	    sliderTrack.style.right = (100 - percent2) + "%";
+	}
+
+	function updateLabels() {
+	    minPriceLabel.textContent = "₹ " + minSlider.value;
+	    maxPriceLabel.textContent = "₹ " + maxSlider.value;
+	}
+
+	minSlider.addEventListener('input', () => {
+	    if (parseInt(maxSlider.value) - parseInt(minSlider.value) <= minGap) {
+	        minSlider.value = parseInt(maxSlider.value) - minGap;
+	    }
+	    updateSliderTrack();
+	    updateLabels();
+	});
+
+	maxSlider.addEventListener('input', () => {
+	    if (parseInt(maxSlider.value) - parseInt(minSlider.value) <= minGap) {
+	        maxSlider.value = parseInt(minSlider.value) + minGap;
+	    }
+	    updateSliderTrack();
+	    updateLabels();
+	});
 	
+	</script>
 </body>
 </html>

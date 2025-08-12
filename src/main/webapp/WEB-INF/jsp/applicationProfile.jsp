@@ -3,151 +3,84 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <title>Profile </title>
+    <title>Profile</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f7f9fc;
+            background-color: #f6f7fa;
             margin: 0;
-            padding: 0;
         }
-
         .container {
-            max-width: 500px;
-            margin: 60px auto;
+            max-width: 430px;
+            margin: 66px auto;
             background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
-            padding: 30px 40px;
-        }
-
-        h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #555;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 12px 15px;
-            font-size: 16px;
-            border: 1.8px solid #ccc;
-            border-radius: 5px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+            padding: 40px 36px 32px 36px;
             box-sizing: border-box;
-            transition: border-color 0.3s ease;
         }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #007BFF;
+        h2 {
+            text-align: left;
+            color: #1d2036;
+            letter-spacing: 0.5px;
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin: 0 0 34px 0;
         }
-
-        .button-group {
+        .form-group {
+            margin-bottom: 14px;
             display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
+            flex-direction: column;
         }
-
-        button {
-            font-size: 16px;
-            padding: 12px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.3s ease;
-            user-select: none;
+        label {
+            font-weight: 600;
+            color: #444e5e;
+            margin-bottom: 7px;
+            font-size: 1.06rem;
         }
-
-        #editBtn {
-            background-color: #ffc107;
-            color: #fff;
-        }
-        #editBtn:hover {
-            background-color: #e0a800;
-        }
-
-        #saveBtn {
-            background-color: #28a745;
-            color: #fff;
-        }
-        #saveBtn:hover {
-            background-color: #218838;
-        }
-
-        /* Disable input when not editing */
-        input[readonly] {
-            background-color: #e9ecef;
+        input[type="text"][readonly] {
+            padding: 13px 15px;
+            border: 2px solid #ececec;
+            border-radius: 7px;
+            font-size: 1.13rem;
+            color: #888;
+            outline: none;
+            background: #f1f3f6;
             cursor: not-allowed;
         }
+        .readonly-note {
+            font-size: 0.97rem;
+            color: #666;
+            margin-top: 6px;
+            min-height: 18px;
+        }
     </style>
-
     <script>
         window.onload = function() {
             const mobileInput = document.getElementById("mobileNumber");
-            const editBtn = document.getElementById("editBtn");
-            const saveBtn = document.getElementById("saveBtn");
-
-            // Initially, mobile input is readonly
-            mobileInput.readOnly = true;
-            saveBtn.disabled = true;
-
-            editBtn.addEventListener('click', function() {
-                mobileInput.readOnly = false;
-                mobileInput.focus();
-                saveBtn.disabled = false;
-                editBtn.disabled = true;
-            });
-
-            saveBtn.addEventListener('click', function() {
-                // Basic validation for mobile number (simple digits only check)
-                let mobileVal = mobileInput.value.trim();
-                const mobilePattern = /^[0-9]{10,15}$/; // Allow 10 to 15 digits
-
-                if (!mobilePattern.test(mobileVal)) {
-                    alert("Please enter a valid mobile number (10 to 15 digits).");
-                    mobileInput.focus();
-                    return;
-                }
-
-                mobileInput.readOnly = true;
-                saveBtn.disabled = true;
-                editBtn.disabled = false;
-
-                // Here you can add further logic to submit the mobile number to the server if needed.
-                alert("Mobile number saved: " + mobileVal);
-            });
+            const savedMobile = localStorage.getItem('currentMobileNumber');
+            if (savedMobile) mobileInput.value = savedMobile;
+            else mobileInput.value = "Not Available";
         };
     </script>
 </head>
 <body>
-
-	   <jsp:include page="applicationHeader.jsp"></jsp:include>
+   <jsp:include page="applicationHeader.jsp"></jsp:include>
 
     <div class="container">
-        <h2>Profile Application</h2>
-        <form id="profileForm" method="post" action="saveProfile"> 
-            <!-- action can be modified to your server endpoint -->
-
-            <label for="mobileNumber">Mobile Number</label>
-            <input 
-                type="text" 
-                id="mobileNumber" 
-                name="mobileNumber" 
-                placeholder="Enter your mobile number"
-                maxlength="15"
-                autocomplete="off"
+        <h2>Your Profile</h2>
+        <form id="profileForm" autocomplete="off">
+            <div class="form-group">
+                <label for="mobileNumber">Mobile Number</label>
+                <input 
+                    type="text" 
+                    id="mobileNumber" 
+                    name="mobileNumber" 
+                    placeholder="Mobile number will appear here"
+                    maxlength="15"
+                    readonly
                 />
-
-            <div class="button-group">
-                <button type="button" id="editBtn">Edit</button>
-                <button type="button" id="saveBtn">Save</button>
+                <div class="readonly-note">This is your registered mobile number.</div>
             </div>
         </form>
     </div>

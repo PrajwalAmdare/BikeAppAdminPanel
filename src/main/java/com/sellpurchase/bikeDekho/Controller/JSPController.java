@@ -147,4 +147,13 @@ public class JSPController {
     return "applicationProfile";
   }
   
+  @GetMapping({"/applicationFavorite"})
+  public String applicationFavorite() {
+	  return "applicationFavorite";
+  }
+  
+  @GetMapping({"/applicationMyBike"})
+  public String applicationMyBike() {
+	  return "applicationMyBike";
+  }
 }
