@@ -33,27 +33,29 @@ public class MasterController {
   
   @GetMapping({"/getAllBrand"})
   public ResponseEntity<ApiResponse<List<BrandMaster>>> getAllBrand() {
-    try {
-      List<BrandMaster> data = this.masterService.findAllBrand();
-      ApiResponse<List<BrandMaster>> response = new ApiResponse(HttpStatus.OK, "Brands fetched successfully", data);
-      return new ResponseEntity(response, HttpStatus.OK);
-    } catch (Exception e) {
-      ApiResponse<List<BrandMaster>> response = new ApiResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to fetch brands", null);
-      return new ResponseEntity(response, HttpStatus.INTERNAL_SERVER_ERROR);
-    } 
+      try {
+          List<BrandMaster> data = this.masterService.findAllBrand();
+          ApiResponse<List<BrandMaster>> response = new ApiResponse<>("success", "Brands fetched successfully", data);
+          return ResponseEntity.ok(response);  // HTTP 200 OK
+      } catch (Exception e) {
+          ApiResponse<List<BrandMaster>> response = new ApiResponse<>("error", "Failed to fetch brands", null);
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
+      }
   }
+
   
   @GetMapping({"/getAllModel"})
   public ResponseEntity<ApiResponse<List<ModelMaster>>> getAllModel() {
-    try {
-      List<ModelMaster> data = this.masterService.getAllModelMasterData();
-      ApiResponse<List<ModelMaster>> response = new ApiResponse(HttpStatus.OK, "Models fetched successfully", data);
-      return new ResponseEntity(response, HttpStatus.OK);
-    } catch (Exception e) {
-      ApiResponse<List<ModelMaster>> response = new ApiResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to fetch model data", null);
-      return new ResponseEntity(response, HttpStatus.INTERNAL_SERVER_ERROR);
-    } 
+      try {
+          List<ModelMaster> data = this.masterService.getAllModelMasterData();
+          ApiResponse<List<ModelMaster>> response = new ApiResponse<>("success", "Models fetched successfully", data);
+          return ResponseEntity.ok(response);  // HTTP 200
+      } catch (Exception e) {
+          ApiResponse<List<ModelMaster>> response = new ApiResponse<>("error", "Failed to fetch model data", null);
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
+      }
   }
+
   
   @PostMapping({"/deleteBrand"})
   public ResponseEntity<String> deleteBrand(@RequestBody BrandMaster brandMaster) {

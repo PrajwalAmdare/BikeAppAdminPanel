@@ -58,35 +58,50 @@ public class AddBikeController {
   TestDriveBookingService testDriveBookingService;
   
   @PostMapping({"/saveORupdateBike"})
-  public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(@ModelAttribute AddBike bike, @RequestParam(name = "bike1image", required = false) MultipartFile bike1image, @RequestParam(name = "bike2image", required = false) MultipartFile bike2image, @RequestParam(name = "bike3image", required = false) MultipartFile bike3image, @RequestParam(name = "bike4image", required = false) MultipartFile bike4image, @RequestParam(name = "userId") Long userId) throws IOException {
-    UserRegistration user = this.userService.findUserById(userId);
-    if (user == null) {
-      System.out.println("Received userId: " + userId);
-      ApiResponse<AddBike> apiResponse = new ApiResponse(HttpStatus.BAD_REQUEST, "User not found", null);
-      return ResponseEntity.badRequest().body(apiResponse);
-    } 
-    bike.setUser(user);
-    boolean isUpdate = (bike.getId() != null && this.bikeSellerService.existsBikeById(bike.getId()));
-    AddBike existingBike = null;
-    if (isUpdate) {
-      existingBike = this.bikeSellerService.findBikeById(bike.getId());
-      if (existingBike == null) {
-        ApiResponse<AddBike> apiResponse = new ApiResponse(HttpStatus.NOT_FOUND, "Bike not found", null);
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiResponse);
-      } 
-      bike.setVidharbhaFlag("YES");
-      bike = updateBikeDetails(existingBike, bike);
-    } else {
-      bike.setServiceWarrenty("6 MONTH WARRANTY | 1 SERVICE FREE");
-      bike.setStatusOfBike("Available");
-      bike.setVidharbhaFlag("NO");
-    } 
-    bike = isUpdate ? setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image) : setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
-    AddBike savedBike = this.bikeSellerService.saveOrUpdateBike(bike);
-    String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
-    ApiResponse<AddBike> response = new ApiResponse(HttpStatus.OK, message, savedBike);
-    return ResponseEntity.status(response.getStatus()).body(response);
+  public ResponseEntity<ApiResponse<AddBike>> saveORupdateBikeSeller(
+          @ModelAttribute AddBike bike,
+          @RequestParam(name = "bike1image", required = false) MultipartFile bike1image,
+          @RequestParam(name = "bike2image", required = false) MultipartFile bike2image,
+          @RequestParam(name = "bike3image", required = false) MultipartFile bike3image,
+          @RequestParam(name = "bike4image", required = false) MultipartFile bike4image,
+          @RequestParam(name = "userId") Long userId) throws IOException {
+
+      UserRegistration user = this.userService.findUserById(userId);
+      if (user == null) {
+          System.out.println("Received userId: " + userId);
+          ApiResponse<AddBike> apiResponse = new ApiResponse<>("error", "User not found", null);
+          return ResponseEntity.badRequest().body(apiResponse); // HTTP 400
+      }
+
+      bike.setUser(user);
+      boolean isUpdate = (bike.getId() != null && this.bikeSellerService.existsBikeById(bike.getId()));
+      AddBike existingBike = null;
+
+      if (isUpdate) {
+          existingBike = this.bikeSellerService.findBikeById(bike.getId());
+          if (existingBike == null) {
+              ApiResponse<AddBike> apiResponse = new ApiResponse<>("error", "Bike not found", null);
+              return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiResponse); // HTTP 404
+          }
+          bike.setVidharbhaFlag("YES");
+          bike = updateBikeDetails(existingBike, bike);
+      } else {
+          bike.setServiceWarrenty("6 MONTH WARRANTY | 1 SERVICE FREE");
+          bike.setStatusOfBike("Available");
+          bike.setVidharbhaFlag("NO");
+      }
+
+      bike = isUpdate
+              ? setBikeImage(existingBike, bike1image, bike2image, bike3image, bike4image)
+              : setBikeImage(bike, bike1image, bike2image, bike3image, bike4image);
+
+      AddBike savedBike = this.bikeSellerService.saveOrUpdateBike(bike);
+      String message = isUpdate ? "Bike Data Updated Successfully" : "Bike Data Saved Successfully";
+
+      ApiResponse<AddBike> response = new ApiResponse<>("success", message, savedBike);
+      return ResponseEntity.ok(response); // Always return HTTP 200 for success
   }
+
   
   private AddBike updateBikeDetails(AddBike existingBike, AddBike newBike) {
     if (newBike.getBrand() != null && !newBike.getBrand().isEmpty())

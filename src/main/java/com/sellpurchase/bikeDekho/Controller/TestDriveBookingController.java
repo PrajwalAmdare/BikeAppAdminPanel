@@ -34,12 +34,15 @@ public class TestDriveBookingController {
   
   @GetMapping({"/getAllBookingData"})
   public ResponseEntity<ApiResponse<List<AllBookingDataDto>>> getAllBookings() {
-    List<AllBookingDataDto> bookingList = this.testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
-    if (!bookingList.isEmpty()) {
-      ApiResponse<List<AllBookingDataDto>> apiResponse = new ApiResponse(HttpStatus.OK, "Bookings fetched successfully", bookingList);
-      return ResponseEntity.ok(apiResponse);
-    } 
-    ApiResponse<List<AllBookingDataDto>> response = new ApiResponse(HttpStatus.NO_CONTENT, "No bookings found", bookingList);
-    return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+      List<AllBookingDataDto> bookingList = this.testDriveBookingService.getAllBookingsWithBikeAndOwnerData();
+
+      if (!bookingList.isEmpty()) {
+          ApiResponse<List<AllBookingDataDto>> apiResponse = new ApiResponse<>("success", "Bookings fetched successfully", bookingList);
+          return ResponseEntity.ok(apiResponse); // HTTP 200
+      }
+
+      ApiResponse<List<AllBookingDataDto>> response = new ApiResponse<>("success", "No bookings found", bookingList);
+      return ResponseEntity.ok(response); // Also HTTP 200 with empty list and message
   }
+
 }

@@ -174,11 +174,12 @@ public class FevBikeService {
   }
   
   public ApiResponse<AddBike> getBikeById(Long id) {
-    Optional<AddBike> bike = this.bikeRepo.findById(id);
-    if (bike.isPresent())
-      return new ApiResponse(HttpStatus.OK, "Bike found", bike.get()); 
-    return new ApiResponse(HttpStatus.NOT_FOUND, "Bike not found", null);
-  }
+	    Optional<AddBike> bike = this.bikeRepo.findById(id);
+	    if (bike.isPresent())
+	        return new ApiResponse<>("success", "Bike found", bike.get());
+	    return new ApiResponse<>("error", "Bike not found", null);
+	}
+
   
   public List<AddBikeDTO> getOnlyLikedBikesByUserId(Long userId) {
     List<AddBike> allBikes = this.bikeRepo.findAll();
