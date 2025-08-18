@@ -65,7 +65,6 @@
     </script>
 </head>
 <body>
-   <jsp:include page="applicationHeader.jsp"></jsp:include>
 
     <div class="container">
         <h2>Your Profile</h2>
