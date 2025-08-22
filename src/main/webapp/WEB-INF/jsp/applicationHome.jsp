@@ -51,15 +51,25 @@
 
 
 
-	<!-- cards container -->
-	<div class="container">
-  <h3 style="margin-left: 15px; padding-top: 20px;">Recently View</h3>
-  <div class="row pb-4 mx-auto" id="recentBikesContainer">
-    <!-- Cards will be rendered here by JS -->
+		<!-- Bike Containers -->
+
+ <div class="col-lg-8 col-sm-12 col-12">
+  <div class="pt-sm-5 pt-lg-0 pt-5">
+    <div class="d-flex align-items-center mb-4">
+      <h4 class="fw-bold mb-0" style="margin-left: 10px;">Recently Viewed</h4>
+      <hr class="flex-grow-1 mx-3" style="height:2px; background:#f1c40f; opacity:1; border:none;">
+    </div>
+    <div class="row g-4" id="bikeContainer">
+      <!-- Cards will be rendered here -->
+      <div class="text-center my-5 w-100">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading bikes...</p>
+      </div>
+    </div>
   </div>
 </div>
-
-
 
 	<jsp:include page="applicationFooter.jsp"></jsp:include>
 
