@@ -247,116 +247,61 @@
   }
 
   otpForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    otpMessage.textContent = '';
-    otpMessage.classList.remove('error', 'success');
+	  e.preventDefault();
+	  otpMessage.textContent = '';
+	  otpMessage.classList.remove('error', 'success');
 
-    let enteredOTP = '';
-    otpBoxes.forEach(box => {
-      enteredOTP += box.value;
-    });
+	  let enteredOTP = '';
+	  otpBoxes.forEach(box => {
+	    enteredOTP += box.value;
+	  });
 
-    if (enteredOTP.length < 4) {
-      otpMessage.textContent = 'Please enter the complete 4-digit OTP.';
-      otpMessage.classList.add('error');
-      return;
-    }
+	  if (enteredOTP.length < 4) {
+	    otpMessage.textContent = 'Please enter the complete 4-digit OTP.';
+	    otpMessage.classList.add('error');
+	    return;
+	  }
 
-    const phoneNumber = window.currentMobileNumber || localStorage.getItem('currentMobileNumber');
+	  const phoneNumber = window.currentMobileNumber || localStorage.getItem('currentMobileNumber');
 
-    console.log("About to submit:", phoneNumber, enteredOTP);
-    
-    try {
-        const response = await fetch("http://103.38.50.113:8080/BikeApp/validateMobileOtp", {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            phoneNumber: phoneNumber,
-            otp: enteredOTP
-          })
-        });
+	  console.log("About to submit:", phoneNumber, enteredOTP);
+	  
+	  try {
+	    const response = await fetch("http://103.38.50.113:8080/BikeApp/validateMobileOtp", {
+	      method: 'POST',
+	      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+	      body: new URLSearchParams({
+	        phoneNumber: phoneNumber,
+	        otp: enteredOTP
+	      })
+	    });
 
-        // Parse as JSON, not text!
-        const result = await response.json();
-        console.log("Backend says:", result);
+	    if (!response.ok) {
+	      throw new Error('Network response was not ok');
+	    }
 
-        // CHECK THE STATUS FIELD (not .toLowerCase().includes('success'))
-        if (result.status === 'OK') {
-          otpMessage.classList.add('success');
-          otpMessage.textContent = 'OTP verified successfully! Redirecting...';
-          setTimeout(() => {
-            window.location.href = 'http://localhost:8080/applicationLocation';
-          }, 1500);
-        } else {
-          otpMessage.classList.add('error');
-          otpMessage.textContent = 'Invalid OTP. Please try again.';
-          focusFirstOtpBox();
-        }
-      } catch (error) {
-        console.error(error);
-        otpMessage.textContent = 'Error verifying OTP. Try again.';
-        otpMessage.classList.add('error');
-      }
+	    const result = await response.json();
+	    console.log("Backend says:", result);
 
-  });
+	    // Check for 'success' to match the backend's response
+	    if (result.status === 'success') {
+	      otpMessage.classList.add('success');
+	      otpMessage.textContent = 'OTP verified successfully! Redirecting...';
+	      setTimeout(() => {
+	        window.location.href = 'http://103.38.50.113:8080/BikeApp/applicationLocation';
+	      }, 1500);
+	    } else {
+	      otpMessage.classList.add('error');
+	      otpMessage.textContent = result.message || 'Invalid OTP. Please try again.';
+	      focusFirstOtpBox();
+	    }
+	  } catch (error) {
+	    console.error(error);
+	    otpMessage.textContent = 'Error verifying OTP. Try again.';
+	    otpMessage.classList.add('error');
+	  }
+	});
 
-  function startResendTimer() {
-    resendOtpBtn.disabled = true;
-    resendOtpBtn.style.opacity = 0.7;
-    resendOtpBtn.style.cursor = "not-allowed";
-    resendCountdown = 30;
-    resendTimerSpan.textContent = resendCountdown;
-
-    if (resendTimerInterval) clearInterval(resendTimerInterval);
-
-    resendTimerInterval = setInterval(() => {
-      resendCountdown--;
-      resendTimerSpan.textContent = resendCountdown;
-      if (resendCountdown <= 0) {
-        clearInterval(resendTimerInterval);
-        resendOtpBtn.disabled = false;
-        resendOtpBtn.style.opacity = 1;
-        resendOtpBtn.style.cursor = "pointer";
-        resendTimerSpan.textContent = "0";
-      }
-    }, 1000);
-  }
-
-  resendOtpBtn.addEventListener('click', async function() {
-    if (resendOtpBtn.disabled) return;
-
-    otpMessage.textContent = '';
-    otpMessage.classList.remove('error', 'success');
-    resendOtpBtn.textContent = 'Resending...';
-
-    try {
-      const response = await fetch("http://103.38.50.113:8080/BikeApp/generateMobileOtp", {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: new URLSearchParams({
-          phoneNumber: window.currentMobileNumber || localStorage.getItem('currentMobileNumber')
-        })
-      });
-
-      const result = await response.text();
-
-      if (response.ok && result.toLowerCase().includes("success")) {
-        otpMessage.textContent = 'OTP resent successfully!';
-        otpMessage.classList.add('success');
-      } else {
-        otpMessage.textContent = 'Failed to resend OTP. Try again.';
-        otpMessage.classList.add('error');
-      }
-    } catch (error) {
-      otpMessage.textContent = 'Could not resend OTP.';
-      otpMessage.classList.add('error');
-    }
-    resendOtpBtn.innerHTML = `Resend OTP (<span id="resendTimer">30</span>s)`;
-    // No need to reassign resendTimerSpan because it's constant
-    startResendTimer();
-  });
 
 
 </script>
