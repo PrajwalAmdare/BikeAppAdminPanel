@@ -1,7 +1,7 @@
 package com.sellpurchase.bikeDekho.Controller;
 
-
 import com.sellpurchase.bikeDekho.Dto.ApiResponse;
+import com.sellpurchase.bikeDekho.Dto.OtpValidationResponse;
 import com.sellpurchase.bikeDekho.Entities.UserRegistration;
 import com.sellpurchase.bikeDekho.Service.OtpService;
 import com.sellpurchase.bikeDekho.Service.UserService;
@@ -34,62 +34,49 @@ public class MobileOtpController {
       String otp = otpService.generateOtp();
       otpService.sendOtp(phoneNumber, otp);
 
-      String message = userOptional.isPresent() 
-          ? "OTP sent successfully to existing user!" 
-          : "OTP sent successfully to new user!";
+      String message = userOptional.isPresent()
+              ? "OTP sent successfully to existing user!"
+              : "OTP sent successfully to new user!";
 
-      ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, message, null);
-      return new ResponseEntity<>(response, HttpStatus.OK);
+      ApiResponse<String> response = new ApiResponse<>("success", message, null);
+      return ResponseEntity.ok(response);
   }
 
-
   @PostMapping("/validateMobileOtp")
-  public ResponseEntity<ApiResponse<Map<String, Object>>> validateOtp(
+  public ResponseEntity<OtpValidationResponse> validateOtp(
           @RequestParam String phoneNumber,
           @RequestParam(required = false) String city,
           @RequestParam String otp) {
 
       boolean isValid = otpService.validateOtp(phoneNumber, otp);
-      Map<String, Object> responseData = new HashMap<>();
 
-      if (isValid) {
-          Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
+      if (!isValid) {
+          return ResponseEntity.badRequest()
+                  .body(new OtpValidationResponse("error", "Invalid OTP!", null, null));
+      }
 
-          if (userOptional.isPresent()) {
-              UserRegistration user = userOptional.get();
-              responseData.put("userId", user.getId());
+      Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
 
-              ApiResponse<Map<String, Object>> response = new ApiResponse<>(
-                      HttpStatus.OK,
-                      "OTP is valid!",
-                      responseData
-              );
-              return new ResponseEntity<>(response, HttpStatus.OK);
-          } else {
-              UserRegistration newUser = new UserRegistration();
-              newUser.setMobileNo(phoneNumber);
-              newUser.setCity(city);
-              userService.save(newUser);
-
-              responseData.put("userId", newUser.getId());
-              responseData.put("createdAt", newUser.getCreatedAt());
-
-              ApiResponse<Map<String, Object>> response = new ApiResponse<>(
-                      HttpStatus.OK,
-                      "New user registered!",
-                      responseData
-              );
-              return new ResponseEntity<>(response, HttpStatus.OK);
-          }
-      } else {
-          ApiResponse<Map<String, Object>> response = new ApiResponse<>(
-                  HttpStatus.BAD_REQUEST,
-                  "Invalid OTP!",
-                  null
+      if (userOptional.isPresent()) {
+          UserRegistration user = userOptional.get();
+          return ResponseEntity.ok(
+                  new OtpValidationResponse("success", "OTP is valid!", user.getId(), null)
           );
-          return new ResponseEntity<>(response, HttpStatus.OK); // still returning 200 with status info inside
+      } else {
+          UserRegistration newUser = new UserRegistration();
+          newUser.setMobileNo(phoneNumber);
+          newUser.setCity(city);
+          userService.save(newUser);
+
+          return ResponseEntity.ok(
+                  new OtpValidationResponse("success", "New user registered!",
+                          newUser.getId(), newUser.getCreatedAt())
+          );
       }
   }
+
+
+
 
 
 }

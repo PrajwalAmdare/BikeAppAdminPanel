@@ -25,24 +25,32 @@ public class BikeSoldController {
   BikeSoldService bikeSoldService;
   
   @PostMapping({"/addToBikeSold"})
-  public ResponseEntity<ApiResponse<AddBikeDTO>> addToBikeSold(@RequestParam(required = false) Long userId, @RequestParam Long bikeId, @RequestParam String soldPlatform, @RequestParam(required = false) String finalAmount) {
-    try {
-      String successMessage;
-      AddBikeDTO bikeDTO = this.bikeSoldService.addToBikeSold(userId, bikeId, soldPlatform, finalAmount);
-      if ("Right Choice".equals(soldPlatform)) {
-        successMessage = "Bike Sold By Right Choice";
-      } else if ("Others".equals(soldPlatform)) {
-        successMessage = "Bike Sold By Others";
-      } else {
-        successMessage = "Bike Sold By User";
-      } 
-      ApiResponse<AddBikeDTO> response = new ApiResponse(HttpStatus.OK, successMessage, bikeDTO);
-      return ResponseEntity.ok().body(response);
-    } catch (Exception e) {
-      ApiResponse<AddBikeDTO> response = new ApiResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to sell Bike: " + e.getMessage(), null);
-      return ResponseEntity.status(response.getStatus()).body(response);
-    } 
+  public ResponseEntity<ApiResponse<AddBikeDTO>> addToBikeSold(
+          @RequestParam(required = false) Long userId,
+          @RequestParam Long bikeId,
+          @RequestParam String soldPlatform,
+          @RequestParam(required = false) String finalAmount) {
+      try {
+          String successMessage;
+          AddBikeDTO bikeDTO = this.bikeSoldService.addToBikeSold(userId, bikeId, soldPlatform, finalAmount);
+
+          if ("Right Choice".equals(soldPlatform)) {
+              successMessage = "Bike Sold By Right Choice";
+          } else if ("Others".equals(soldPlatform)) {
+              successMessage = "Bike Sold By Others";
+          } else {
+              successMessage = "Bike Sold By User";
+          }
+
+          ApiResponse<AddBikeDTO> response = new ApiResponse<>("success", successMessage, bikeDTO);
+          return ResponseEntity.ok(response);
+
+      } catch (Exception e) {
+          ApiResponse<AddBikeDTO> response = new ApiResponse<>("error", "Failed to sell Bike: " + e.getMessage(), null);
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+      }
   }
+
   
   @GetMapping({"/getAllBikePurchasedData"})
   public ResponseEntity<Map<String, Object>> getAllBikePurchasedData(@RequestParam(required = false) Long userId) {

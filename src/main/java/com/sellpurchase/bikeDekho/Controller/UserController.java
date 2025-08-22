@@ -60,20 +60,19 @@ public class UserController {
 
 	@GetMapping("/findAllRegistarUserData")
 	public ResponseEntity<ApiResponse<List<UserDataDTO>>> getAllBuyers() {
-		// Fetch all users
-		List<UserRegistration> data = this.bikeBuyerService.getAllUsers();
+	    // Fetch all users
+	    List<UserRegistration> data = this.bikeBuyerService.getAllUsers();
 
-		// Convert to UserDataDTO
-		List<UserDataDTO> userDTOs = data.stream()
-				.map(user -> new UserDataDTO(user.getId(), user.getMobileNo(), user.getCity(), user.getOtp(),
-						user.getCreatedAt())) // Assuming createdAt is a field in UserRegistration
-				.collect(Collectors.toList());
+	    // Convert to UserDataDTO
+	    List<UserDataDTO> userDTOs = data.stream()
+	            .map(user -> new UserDataDTO(user.getId(), user.getMobileNo(), user.getCity(), user.getOtp(),
+	                    user.getCreatedAt()))
+	            .collect(Collectors.toList());
 
-		// Create ApiResponse with success message
-		ApiResponse<List<UserDataDTO>> response = new ApiResponse<>(HttpStatus.OK, "Successfully fetched all users",
-				userDTOs);
+	    // Create ApiResponse with success message and string status
+	    ApiResponse<List<UserDataDTO>> response = new ApiResponse<>("success", "Successfully fetched all users", userDTOs);
 
-		return ResponseEntity.ok().body(response);
+	    return ResponseEntity.ok(response);
 	}
 
 	@GetMapping({ "/findAllUserData" })
@@ -98,32 +97,32 @@ public class UserController {
 	@Transactional
 	@PostMapping("/deleteBuyer")
 	public ResponseEntity<ApiResponse<String>> deleteBuyer(@RequestParam Long id) {
-		try {
-			UserRegistration user = bikeBuyerService.findById(id);
+	    try {
+	        UserRegistration user = bikeBuyerService.findById(id);
 
-			if (user == null) {
-				return ResponseEntity.status(HttpStatus.NOT_FOUND)
-						.body(new ApiResponse<>(HttpStatus.NOT_FOUND, "User not found with ID: " + id, null));
-			}
+	        if (user == null) {
+	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+	                    .body(new ApiResponse<>("error", "User not found with ID: " + id, null));
+	        }
 
-			// ✅ Delete test drive bookings first
-			testDriveBookingRepo.deleteAllByUserRegistration(user);
+	        // Delete test drive bookings first
+	        testDriveBookingRepo.deleteAllByUserRegistration(user);
 
-			// ✅ Delete user's bikes if any
-			if (user.getBikes() != null) {
-				addBikeRepo.deleteAll(user.getBikes());
-			}
+	        // Delete user's bikes if any
+	        if (user.getBikes() != null) {
+	            addBikeRepo.deleteAll(user.getBikes());
+	        }
 
-			// ✅ Finally, delete the user
-			bikeBuyerService.deleteBuyer(id);
+	        // Finally, delete the user
+	        bikeBuyerService.deleteBuyer(id);
 
-			return ResponseEntity.ok(new ApiResponse<>(HttpStatus.OK, "Buyer deleted successfully", null));
+	        return ResponseEntity.ok(new ApiResponse<>("success", "Buyer deleted successfully", null));
 
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-					.body(new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR,
-							"Error deleting buyer with ID " + id + ": " + e.getMessage(), null));
-		}
-
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(new ApiResponse<>("error",
+	                        "Error deleting buyer with ID " + id + ": " + e.getMessage(), null));
+	    }
 	}
+
 }

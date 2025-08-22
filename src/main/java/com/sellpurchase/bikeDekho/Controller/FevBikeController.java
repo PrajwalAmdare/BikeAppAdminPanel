@@ -28,15 +28,16 @@ public class FevBikeController {
   
   @PostMapping({"/AddToFevByuserIdBikeId"})
   public ResponseEntity<ApiResponse<String>> addFavoriteBike(@RequestParam Long userId, @RequestParam Long bikeId) {
-    try {
-      this.fevBikeService.addFavoriteBike(userId, bikeId);
-      ApiResponse<String> response = new ApiResponse(HttpStatus.OK, "Bike added to favorites successfully", null);
-      return ResponseEntity.ok().body(response);
-    } catch (Exception e) {
-      ApiResponse<String> response = new ApiResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to add bike to favorites: " + e.getMessage(), null);
-      return ResponseEntity.status(response.getStatus()).body(response);
-    } 
+      try {
+          this.fevBikeService.addFavoriteBike(userId, bikeId);
+          ApiResponse<String> response = new ApiResponse<>("success", "Bike added to favorites successfully", null);
+          return ResponseEntity.ok(response);  // HTTP 200 OK
+      } catch (Exception e) {
+          ApiResponse<String> response = new ApiResponse<>("error", "Failed to add bike to favorites: " + e.getMessage(), null);
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
+      }
   }
+
   
   @GetMapping({"/getFavoriteBikesByUserId"})
   public ResponseEntity<Map<String, Object>> getFavoriteBikesByUserId(@RequestParam Long userId, @RequestParam(required = false) String cityName) {
@@ -62,15 +63,16 @@ public class FevBikeController {
   
   @PostMapping({"/DislikeBikeByuserIdbikeId"})
   public ResponseEntity<ApiResponse<String>> removeFavoriteBike(@RequestParam Long userId, @RequestParam Long bikeId) {
-    try {
-      this.fevBikeService.removeFavoriteBike(userId, bikeId);
-      ApiResponse<String> response = new ApiResponse(HttpStatus.OK, "Bike removed from favorites successfully", null);
-      return ResponseEntity.ok().body(response);
-    } catch (Exception e) {
-      ApiResponse<String> response = new ApiResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to remove bike from favorites :" + e.getMessage(), null);
-      return ResponseEntity.status(response.getStatus()).body(response);
-    } 
+      try {
+          this.fevBikeService.removeFavoriteBike(userId, bikeId);
+          ApiResponse<String> response = new ApiResponse<>("success", "Bike removed from favorites successfully", null);
+          return ResponseEntity.ok(response);  // HTTP 200 OK
+      } catch (Exception e) {
+          ApiResponse<String> response = new ApiResponse<>("error", "Failed to remove bike from favorites: " + e.getMessage(), null);
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
+      }
   }
+
   
   @GetMapping({"/getAllAddedBikeByUserId"})
   public ResponseEntity<Map<String, Object>> getBikesByUser(@RequestParam(required = false) Long userId) {
