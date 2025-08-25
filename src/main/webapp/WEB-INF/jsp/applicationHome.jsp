@@ -53,13 +53,13 @@
 
 		<!-- Bike Containers -->
 
- <div class="col-lg-8 col-sm-12 col-12">
+ <div class="col-lg-12 col-sm-12 col-12 px-3">
   <div class="pt-sm-5 pt-lg-0 pt-5">
     <div class="d-flex align-items-center mb-4">
-      <h4 class="fw-bold mb-0" style="margin-left: 10px;">Recently Viewed</h4>
+      <h4 class="fw-bold mb-0" style="margin-left: 10px;">All Bikes</h4>
       <hr class="flex-grow-1 mx-3" style="height:2px; background:#f1c40f; opacity:1; border:none;">
     </div>
-    <div class="row g-4" id="bikeContainer">
+    <div class="row " id="bikeContainer">
       <!-- Cards will be rendered here -->
       <div class="text-center my-5 w-100">
         <div class="spinner-border text-primary" role="status">

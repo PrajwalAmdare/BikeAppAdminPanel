@@ -182,134 +182,102 @@
           crossorigin="anonymous"></script>
 
   <script>
-    // Initialize flatpickr for Year
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.flatpickr) {
-        flatpickr("#yearPicker", { dateFormat: "Y", allowInput: true });
-      }
-    });
+  document.addEventListener('DOMContentLoaded', function () {
+	  // ... keep flatpickr initialization ...
 
- // Submit handler
-    (function() {
-      const formEl = document.getElementById('addBikeForm');
-      const saveBtn = document.getElementById('saveBtn');
-      const submitUrl = "http://103.38.50.113:8080/BikeApp/saveORupdateBike";
+	  const formEl = document.getElementById('addBikeForm');
+	  const saveBtn = document.getElementById('saveBtn');
+	  const submitUrl = "http://103.38.50.113:8080/BikeApp/saveORupdateBike";
 
-      // Helper to convert file to base64
-      async function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.readAsDataURL(file);
-          reader.onload = () => resolve(reader.result.split(',')[25]); // Base64 without metadata
-          reader.onerror = error => reject(error);
-        });
-      }
+	  formEl.addEventListener('submit', async function(e) {
+	    e.preventDefault();
 
-      formEl.addEventListener('submit', async function(e) {
-        e.preventDefault();
+	    // Simple required validation (unchanged)
+	    const requiredIds = [
+	      'fuel','brand','models','yearPicker','noOfOwner','vehicalNo',
+	      'location','price','drivenKms','insurance','cityName'
+	    ];
+	    for (const id of requiredIds) {
+	      const el = document.getElementById(id);
+	      if (!el || !el.value || el.value === '') {
+	        alert('Please fill: ' + (el ? el.previousElementSibling?.innerText || id : id));
+	        if (el && el.focus) el.focus();
+	        return;
+	      }
+	    }
 
-        // Simple required validation (unchanged)
-        const requiredIds = [
-          'fuel','brand','models','yearPicker','noOfOwner','vehicalNo',
-          'location','price','drivenKms','insurance','cityName'
-        ];
-        for (const id of requiredIds) {
-          const el = document.getElementById(id);
-          if (!el || !el.value || el.value === '') {
-            alert('Please fill: ' + (el ? el.previousElementSibling?.innerText || id : id));
-            if (el && el.focus) el.focus();
-            return;
-          }
-        }
+	    // Build FormData object instead of JSON
+	    const data = new FormData();
+	    data.append('fuel', document.getElementById('fuel').value);
+	    data.append('brand', document.getElementById('brand').value);
+	    data.append('models', document.getElementById('models').value);
+	    data.append('veriant', document.getElementById('veriant').value || '');
+	    data.append('year', document.getElementById('yearPicker').value);
+	    data.append('noOfOwner', document.getElementById('noOfOwner').value);
+	    data.append('vehicalNo', document.getElementById('vehicalNo').value);
+	    data.append('location', document.getElementById('location').value);
+	    data.append('price', document.getElementById('price').value);
+	    data.append('drivenKms', document.getElementById('drivenKms').value);
+	    data.append('insurance', document.getElementById('insurance').value);
+	    data.append('rto', document.getElementById('rto').value || '');
+	    data.append('cityName', document.getElementById('cityName').value);
+	    data.append('statusOfBike', 'Available');
+	    data.append('serviceWarrenty', '6 MONTH WARRANTY | 1 SERVICE FREE');
+	    data.append('vidharbhaFlag', 'NO');
+	    // These may be optional, set them to null or skip if needed:
+	    data.append('soldPlatform', '');
+	    data.append('finalAmount', '');
+	    data.append('buyerId', '');
 
-        // Build JSON object with ALL backend-expected fields
-        const data = {
-          fuel: document.getElementById('fuel').value,
-          brand: document.getElementById('brand').value,
-          models: document.getElementById('models').value,
-          veriant: document.getElementById('veriant').value || '',
-          year: document.getElementById('yearPicker').value,
-          noOfOwner: document.getElementById('noOfOwner').value,
-          vehicalNo: document.getElementById('vehicalNo').value,
-          location: document.getElementById('location').value,
-          price: document.getElementById('price').value,
-          drivenKms: document.getElementById('drivenKms').value,
-          insurance: document.getElementById('insurance').value,
-          rto: document.getElementById('rto').value || '',
-          cityName: document.getElementById('cityName').value,
-          statusOfBike: 'Available',
-          serviceWarrenty: '6 MONTH WARRANTY | 1 SERVICE FREE',
-          bike1imageName: null,  
-          bike2imageName: null,
-          bike3imageName: null,
-          bike4imageName: null,
-          soldPlatform: null,     
-          finalAmount: null,      
-          buyerId: null,          
-          vidharbhaFlag: 'NO',    
-          favoriteBikes: [],      
-          soldBikes: []           
-        };
+	    // Add images (upload as files!)
+	    const images = [
+	      { id: 'bike1', name: 'bike1image' },
+	      { id: 'bike2', name: 'bike2image' },
+	      { id: 'bike3', name: 'bike3image' },
+	      { id: 'bike4', name: 'bike4image' },
+	    ];
+	    images.forEach(img => {
+	      const file = document.getElementById(img.id).files[0];
+	      if (file) data.append(img.name, file);
+	    });
 
-        // Handle files as base64 (only if selected)
-        const fileInputs = ['bike1', 'bike2', 'bike3', 'bike4'];
-        for (const inputId of fileInputs) {
-          const file = document.getElementById(inputId).files[0];
-          if (file) {
-            try {
-              const base64 = await fileToBase64(file);
-              data[`${inputId}imageName`] = base64; // e.g., bike1imageName: 'base64string'
-            } catch (err) {
-              console.error('File encoding error:', err);
-              alert('Error encoding file. Please try again.');
-              return;
-            }
-          }
-        }
+	    
+	    // Button state/UI
+	    const originalText = saveBtn.textContent;
+	    saveBtn.disabled = true;
+	    saveBtn.textContent = 'Saving...';
 
-        // Button state
-        const originalText = saveBtn.textContent;
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving...';
+	    let resp;
+	    try {
+	      resp = await fetch(submitUrl, {
+	        method: 'POST',
+	        body: data  
+	      });
 
-        let resp; // Declare resp here for scope in catch
-        try {
-          resp = await fetch(submitUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          });
+	      let result;
+	      const ct = resp.headers.get('content-type') || '';
+	      if (ct.includes('application/json')) {
+	        result = await resp.json();
+	      } else {
+	        const txt = await resp.text();
+	        try { result = JSON.parse(txt); } catch { throw new Error('Unexpected response: ' + txt); }
+	      }
 
-          // Parse response
-          let result;
-          const ct = resp.headers.get('content-type') || '';
-          if (ct.includes('application/json')) {
-            result = await resp.json();
-          } else {
-            const txt = await resp.text();
-            try { result = JSON.parse(txt); } catch { throw new Error('Unexpected response: ' + txt); }
-          }
-
-          if (resp.ok && result.status === 'OK') {
-            const newId = result?.data?.id || 'N/A';
-            alert('Bike saved successfully! ID: ' + newId);
-            formEl.reset();
-          } else {
-            alert(result?.message || 'Failed to save bike.');
-          }
-        } catch (err) {
-          console.error('Fetch error:', err);
-          // Log the full response for debugging
-          if (resp && resp.text) {
-            resp.text().then(text => console.log('Response body:', text));
-          }
-          alert('Error saving bike. Please try again.');
-        } finally {
-          saveBtn.disabled = false;
-          saveBtn.textContent = originalText;
-        }
-      });
-    })();
+	      if (resp.ok && (result.status === 'OK' || result.status === 'success')) {
+	        alert('Bike saved successfully!');
+	        formEl.reset();
+	      } else {
+	        alert(result?.message || 'Failed to save bike.');
+	      }
+	    } catch (err) {
+	      console.error('Fetch error:', err);
+	      alert('Error saving bike. Please try again.');
+	    } finally {
+	      saveBtn.disabled = false;
+	      saveBtn.textContent = originalText;
+	    }
+	  });
+	});
 
   </script>
 
