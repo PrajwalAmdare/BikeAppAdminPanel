@@ -182,7 +182,7 @@
     }
 
     try {
-      const response = await fetch("http://103.38.50.113:8080/BikeApp/generateMobileOtp", {
+      const response = await fetch("generateMobileOtp", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded'
@@ -267,7 +267,7 @@
 	  console.log("About to submit:", phoneNumber, enteredOTP);
 	  
 	  try {
-	    const response = await fetch("http://103.38.50.113:8080/BikeApp/validateMobileOtp", {
+	    const response = await fetch("validateMobileOtp", {
 	      method: 'POST',
 	      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 	      body: new URLSearchParams({
@@ -288,7 +288,7 @@
 	      otpMessage.classList.add('success');
 	      otpMessage.textContent = 'OTP verified successfully! Redirecting...';
 	      setTimeout(() => {
-	        window.location.href = 'http://103.38.50.113:8080/BikeApp/applicationLocation';
+	        window.location.href = '/applicationLocation';
 	      }, 1500);
 	    } else {
 	      otpMessage.classList.add('error');

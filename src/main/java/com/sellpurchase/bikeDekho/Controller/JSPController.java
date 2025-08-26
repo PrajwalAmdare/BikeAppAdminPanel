@@ -156,4 +156,9 @@ public class JSPController {
   public String applicationMyBike() {
 	  return "applicationMyBike";
   }
+  
+  @GetMapping({"/bikeDetailsApplication"})
+  public String bikeDetailsApplication() {
+	  return "bikeDetailsApplication";
+  }
 }
