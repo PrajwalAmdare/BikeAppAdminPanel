@@ -28,19 +28,25 @@ public class MobileOtpController {
   private static final Logger logger = LoggerFactory.getLogger(com.sellpurchase.bikeDekho.Controller.MobileOtpController.class);
   
   @PostMapping("/generateMobileOtp")
-  public ResponseEntity<ApiResponse<String>> generateOtp(@RequestParam String phoneNumber) {
+  public ResponseEntity<ApiResponse<Map<String, Object>>> generateOtp(@RequestParam String phoneNumber) {
       Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
 
       String otp = otpService.generateOtp();
       otpService.sendOtp(phoneNumber, otp);
 
-      String message = userOptional.isPresent()
+      boolean isExistingUser = userOptional.isPresent();
+      String message = isExistingUser
               ? "OTP sent successfully to existing user!"
               : "OTP sent successfully to new user!";
 
-      ApiResponse<String> response = new ApiResponse<>("success", message, null);
+      // put extra data inside response
+      Map<String, Object> responseData = new HashMap<>();
+      responseData.put("isExistingUser", isExistingUser);
+
+      ApiResponse<Map<String, Object>> response = new ApiResponse<>("success", message, responseData);
       return ResponseEntity.ok(response);
   }
+
 
   @PostMapping("/validateMobileOtp")
   public ResponseEntity<OtpValidationResponse> validateOtp(
@@ -52,7 +58,7 @@ public class MobileOtpController {
 
       if (!isValid) {
           return ResponseEntity.badRequest()
-                  .body(new OtpValidationResponse("error", "Invalid OTP!", null, null));
+                  .body(new OtpValidationResponse("error", "Invalid OTP!", null, null, null));
       }
 
       Optional<UserRegistration> userOptional = userService.findByMobileNo(phoneNumber);
@@ -60,7 +66,10 @@ public class MobileOtpController {
       if (userOptional.isPresent()) {
           UserRegistration user = userOptional.get();
           return ResponseEntity.ok(
-                  new OtpValidationResponse("success", "OTP is valid!", user.getId(), null)
+                  new OtpValidationResponse("success", "OTP is valid!",
+                          user.getId(),
+                          user.getCity(),       // ✅ return city for existing user
+                          null)                 // createdAt not needed here
           );
       } else {
           UserRegistration newUser = new UserRegistration();
@@ -70,10 +79,14 @@ public class MobileOtpController {
 
           return ResponseEntity.ok(
                   new OtpValidationResponse("success", "New user registered!",
-                          newUser.getId(), newUser.getCreatedAt())
+                          newUser.getId(),
+                          newUser.getCity(),     // ✅ return saved city
+                          newUser.getCreatedAt() // ✅ only for new user
+                  )
           );
       }
   }
+
 
 
 

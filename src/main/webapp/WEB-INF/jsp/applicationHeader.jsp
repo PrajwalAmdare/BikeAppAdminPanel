@@ -104,10 +104,17 @@
 
     <script src="js/script.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const city = localStorage.getItem('selectedCity') || 'Select City';
-            document.getElementById('citySpan').textContent = city;
-        });
-    </script>
+document.addEventListener("DOMContentLoaded", function () {
+    let savedCity = sessionStorage.getItem("city");
+
+    if (savedCity && savedCity.trim() !== "") {
+        document.getElementById("citySpan").innerText = savedCity;
+    } else {
+        document.getElementById("citySpan").innerText = "Select City";
+    }
+});
+</script>
+    
+   
 </body>
 </html>

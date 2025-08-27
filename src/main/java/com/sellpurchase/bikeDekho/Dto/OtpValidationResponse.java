@@ -6,13 +6,15 @@ public class OtpValidationResponse {
     private String status;
     private String message;
     private Long userId;
-    private LocalDateTime createdAt; // use LocalDateTime if you want formatted timestamp
+    private LocalDateTime createdAt; 
+    private String city; // use LocalDateTime if you want formatted timestamp
 
-    public OtpValidationResponse(String status, String message, Long userId, LocalDateTime createdAt) {
+    public OtpValidationResponse(String status, String message, Long userId,  String city,LocalDateTime createdAt) {
         this.status = status;
         this.message = message;
         this.userId = userId;
         this.createdAt = createdAt;
+        this.city = city;
     }
 
 	public String getStatus() {
@@ -47,6 +49,15 @@ public class OtpValidationResponse {
 		this.createdAt = createdAt;
 	}
 
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	
    
 }
 

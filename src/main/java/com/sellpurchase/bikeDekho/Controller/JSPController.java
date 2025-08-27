@@ -161,4 +161,10 @@ public class JSPController {
   public String bikeDetailsApplication() {
 	  return "bikeDetailsApplication";
   }
+  
+  @GetMapping({"/mobileOtpPage"})
+  public String mobileOtpPage() {
+	  return "mobileOtpPage";
+  }
+  
 }
