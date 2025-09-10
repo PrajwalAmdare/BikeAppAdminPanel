@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
             });
-            renderBikes(allBikes);
+            // 👇 Show only first 4 bikes
+            renderBikes(allBikes.slice(0, 4));
         })
         .catch(error => {
             console.error("Error loading bikes:", error);
@@ -36,10 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
             card.classList.add("col-lg-3", "col-md-6", "col-12", "mb-4");
 
             card.innerHTML = `
-                <div class="card">
-                    <div class="image-wrapper">
-                        <i class="fa-solid fa-heart heart-icon"></i>
-                    </div>
+                <div class="card card-clickable">
                     <div>
                         <img src="${IMAGE_BASE_PATH}${bike.bike1imageName || 'assets/banner1.jpg'}" 
                              alt="${bike.models}" />
@@ -62,7 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="price-location">
                             <div class="price-details">
                                 <p style="color:#ff8c00; font-weight:700; font-size:18px;">&#8377; ${bike.price || '0'}</p>
-                                <p style="font-weight:700; text-decoration:underline;">Check EMI</p>
                             </div>
                             <div class="price-details">
                                 <img src="assets/maps.png" alt="Location" style="width:16px; height:16px; margin:0;" />
@@ -72,70 +69,99 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <div class="card-actions" 
                              style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
-                            <button class="book-btn"
-                                style="padding:10px 15px; background-color:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600;">
-                                Book Test Drive
-                            </button>
-                            <button class="contact-btn"
-                                style="padding:10px 15px; background-color:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600;">
-                                Contact Us
-                            </button>
-                        </div>
-
-                        <!-- Contact Box -->
-                        <div class="contact-box">
-                            <p>Contact Us</p>
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <img src="assets/telephone2.png" style="width:16px; height:16px;">
-                                <p style="font-size:14px; font-weight:400;">9876543210</p>
-                            </div>
-                            <div style="text-align:end; cursor:pointer;" class="closeBox">
-                                <p style="color:blue;">Close</p>
-                            </div>
-                        </div>
-
-                        <!-- Test Drive Box -->
-                        <div class="contact-box-test">
-                            <p>Test Drive</p>
-                            <input type="number" placeholder="Enter mobile no"
-                                style="width:100%; padding:8px; margin:8px 0; border:1px solid #ccc; border-radius:4px;" />
-                            <div style="display:flex; justify-content:end; margin-top:12px; gap:12px;">
-                                <p class="cancelTest"
-                                   style="margin:0; font-weight:400; cursor:pointer; text-transform:uppercase; font-size:14px">Cancel</p>
-                                <p style="margin:0; font-weight:400; cursor:pointer; text-transform:uppercase; font-size:14px">Ok</p>
-                            </div>
+                            <a href="javascript:void(0);" 
+                               class="book-btn"
+                               style="padding:10px 15px; background-color:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600; text-decoration:none; text-align:center;">
+                               Book Test Drive
+                            </a>
+                            <a href="javascript:void(0);" 
+                               class="contact-btn"
+                               style="padding:10px 15px; background-color:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600; text-decoration:none; text-align:center;">
+                               Contact Us
+                            </a>
                         </div>
                     </div>
                 </div>
             `;
 
-            // Add interactivity for each card
-            const contactBtn = card.querySelector(".contact-btn");
-            const bookBtn = card.querySelector(".book-btn");
-            const contactBox = card.querySelector(".contact-box");
-            const testDriveBox = card.querySelector(".contact-box-test");
-            const closeBox = card.querySelector(".closeBox");
-            const cancelTest = card.querySelector(".cancelTest");
-
-            contactBtn.addEventListener("click", () => {
-                contactBox.style.display = "block";
-                testDriveBox.style.display = "none";
-            });
-
-            bookBtn.addEventListener("click", () => {
-                testDriveBox.style.display = "block";
-                contactBox.style.display = "none";
-            });
-
-            closeBox.addEventListener("click", () => {
-                contactBox.style.display = "none";
-            });
-
-            cancelTest.addEventListener("click", () => {
-                testDriveBox.style.display = "none";
-            });
-
             container.appendChild(card);
+
+            // ✅ Card click → go to details page
+            card.querySelector(".card-clickable").addEventListener("click", function (e) {
+                if (
+                    e.target.classList.contains("book-btn") ||
+                    e.target.classList.contains("contact-btn")
+                ) {
+                    return; // ignore clicks on buttons
+                }
+                window.location.href = "bikeDetailsApplication?bikeId=" + bike.id;
+            });
+
+            // ✅ Button clicks → open popup
+            card.querySelector(".book-btn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                openStorePopup();
+            });
+
+            card.querySelector(".contact-btn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                openStorePopup();
+            });
         });
     }
-});
+
+    // 👇 ADD SEARCH FILTER HERE
+    document.getElementById("bikeSearchInput").addEventListener("input", function () {
+        const query = this.value.toLowerCase().trim();
+
+        if (query === "") {
+            renderBikes(allBikes); // show all bikes again
+            return;
+        }
+
+        const filtered = allBikes.filter(bike => {
+            const brand = (bike.brand || "").toLowerCase();
+            const model = (bike.models || "").toLowerCase();
+            const year = (bike.year || "").toString();
+
+            return brand.includes(query) || model.includes(query) || year.includes(query);
+        });
+
+        renderBikes(filtered);
+    });
+}); // DOMContentLoaded ends
+
+
+/* ---------- POPUP FUNCTIONS ---------- */
+function openStorePopup() {
+    const popupHtml = `
+        <div id="storePopup" style="
+            position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; z-index:9999;">
+            <div style="background:#fff; padding:20px; border-radius:10px; text-align:center; width:300px;">
+                <h5 style="margin-bottom:15px;">Choose Store</h5>
+                <button onclick="goToPlayStore()" style="margin:5px; padding:10px 20px; background:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer;">Play Store</button>
+                <button onclick="comingSoon()" style="margin:5px; padding:10px 20px; background:gray; color:white; border:none; border-radius:5px; cursor:pointer;">iOS Store</button>
+                <div style="margin-top:15px;">
+                    <button onclick="closeStorePopup()" style="background:none; border:none; color:red; cursor:pointer;">Close</button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", popupHtml);
+}
+
+function closeStorePopup() {
+    const popup = document.getElementById("storePopup");
+    if (popup) popup.remove();
+}
+
+function goToPlayStore() {
+    window.open("https://play.google.com/store/apps/details?id=com.userapp.RightChoice", "_blank");
+    closeStorePopup();
+}
+
+function comingSoon() {
+    alert("Coming soon on iOS Store 🚀");
+    closeStorePopup();
+}

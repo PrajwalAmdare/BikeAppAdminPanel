@@ -94,6 +94,7 @@
 
         window.addEventListener("DOMContentLoaded", calculateEMI);
     </script>
+    <script src="js/adminscript.js"></script>
 </body>
 
 </html>

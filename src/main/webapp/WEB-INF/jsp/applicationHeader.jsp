@@ -20,6 +20,12 @@
 	color: blue !important;
 	font-weight: bold;
 }
+
+.form-control:focus{
+	border-color: inherit;
+	box-shadow: none;
+	-webkit-box-shadow:none;
+}
 </style>
 </head>
 <body>
@@ -47,54 +53,38 @@
 						aria-current="page" href="applicationHome">HOME</a></li>
 					<li class="nav-item"><a class="nav-link custom-nav-link"
 						href="applicationBuyBike">BUY BIKE</a></li>
-					<li class="nav-item"><a class="nav-link custom-nav-link"
-						href="addBikeApplication">SELL BIKE</a></li>
+					<!-- 	<li class="nav-item"><a class="nav-link custom-nav-link"
+						href="addBikeApplication">SELL BIKE</a></li> -->
 					<li class="nav-item"><a class="nav-link custom-nav-link"
 						href="applicationLoan">LOAN</a></li>
 				</ul>
 			</div>
 
-			<div class="d-none d-md-flex gap-3">
-				<a href="applicationLocation" class="btn btn-custom"> <img
-					src="./assets/location.png" alt="" width="20" height="20"
-					class="img-fluid"> <span class="ms-2" id="citySpan">Select
-						City</span>
-				</a>
+			<div class="d-none d-md-flex">
+				<!-- <form class="d-flex w-50" role="search"
+					onsubmit="event.preventDefault(); performSearch();">
+					<input class="form-control me-2" type="search"
+						placeholder="Search bikes, brands, models..." aria-label="Search"
+						id="bikeSearchInput">
+					
+				</form> -->
 				<div class="nav-item dropdown d-flex align-items-center gap-2">
-					<a href="#" class="nav-link dropdown-toggle"
-						data-bs-toggle="dropdown" aria-expanded="false"> <img
-						src="./assets/profile.png" alt="" width="20" height="20"
-						class="img-fluid">
-					</a>
-					<ul class="dropdown-menu dropdown-menu-end">
-						<li><a class="dropdown-item" href="applicationProfile"> <img
-								src="./assets/prof.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">My Profile</span>
-						</a></li>
-						<li><a class="dropdown-item" href="applicationFavorite">
-								<img src="./assets/favourite.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">Favourites</span>
-						</a></li>
-						<li><a class="dropdown-item" href="applicationMyBike"> <img
-								src="./assets/comment.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">My Bikes</span>
-						</a></li>
-						<li><a class="dropdown-item" href="#"> <img
-								src="./assets/support.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">Help &
-									Support</span>
-						</a></li>
-						<li><a class="dropdown-item" href="applicationlogin"> <img
-								src="./assets/logout.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">Logout</span>
-						</a></li>
-						<li><a class="dropdown-item" href="#"> <img
-								src="./assets/moon.png" alt="" width="15" height="15"
-								class="img-fluid"> <span class="ms-2">Dark Mode</span>
-						</a></li>
-					</ul>
+					<div class="px-2">
+						<form role="search" onsubmit="event.preventDefault(); performSearch();">
+							<input class="m-1 form-control " type="search"
+								style="font-size: 16px; outline: none; border: 1px solid primary; background-color: none"
+								type="text" name="" id="bikeSearchInput"
+								placeholder="Search bikes, brands, models..." aria-label="Search">
+						</form>
+					</div>
+					
+					<div>
+						<button id="callBtn" class="btn bg-black text-white">Call Us</button>
+					</div>
+					          
 				</div>
 			</div>
+
 
 		</div>
 	</nav>
@@ -126,6 +116,55 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 </script>
+
+
+<script>
+  function openStorePopup() {
+    // Avoid multiple popups
+    if (document.getElementById("storePopup")) return;
+
+    const popupHtml = `
+      <div id="storePopup" style="
+        position:fixed; top:0; left:0; width:100%; height:100%;
+        background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; z-index:9999;">
+        <div style="background:#fff; padding:20px; border-radius:10px; text-align:center; width:300px;">
+          <h5 style="margin-bottom:15px;">Get App</h5>
+          <button onclick="goToPlayStore()" style="margin:5px; padding:10px 20px; background:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer;">Play Store</button>
+          <button onclick="comingSoon()" style="margin:5px; padding:10px 20px; background:gray; color:white; border:none; border-radius:5px; cursor:pointer;">iOS Store</button>
+          <div style="margin-top:15px;">
+            <button onclick="closeStorePopup()" style="background:none; border:none; color:red; cursor:pointer;">Close</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", popupHtml);
+
+    // Optional: close popup when clicking outside
+    document.getElementById("storePopup").addEventListener("click", function(e){
+      if(e.target.id === "storePopup") closeStorePopup();
+    });
+  }
+
+  function closeStorePopup() {
+    const popup = document.getElementById("storePopup");
+    if (popup) popup.remove();
+  }
+
+  function goToPlayStore() {
+    window.open("https://play.google.com/store/apps/details?id=com.userapp.RightChoice", "_blank");
+    closeStorePopup();
+  }
+
+  function comingSoon() {
+    alert("Coming soon on iOS Store 🚀");
+    closeStorePopup();
+  }
+
+  // Attach popup to the Call Us button
+  document.getElementById("callBtn").addEventListener("click", openStorePopup);
+</script>
+
+</body>
 
 
 </body>
