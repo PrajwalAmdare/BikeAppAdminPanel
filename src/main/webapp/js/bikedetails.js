@@ -56,7 +56,8 @@ document.addEventListener("DOMContentLoaded", function() {
 			// 📌 Replace Bike Details
 			// =======================
 			document.getElementById("bikeTitle").textContent = `${bike.brand || ''} ${bike.models || ''}`;
-			document.getElementById("bikePrice").textContent = `₹ ${bike.price || 0}`;
+			document.getElementById("bikePrice").textContent = `\u20B9 ${bike.price || 0}`;
+
 
 			document.getElementById("regYear").textContent = bike.year || "N/A";
 			document.getElementById("brand").textContent = bike.brand || "N/A";
