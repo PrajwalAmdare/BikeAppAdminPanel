@@ -65,9 +65,9 @@
 .filter-sidebar {
 	position: fixed;
 	top: 0;
-	right: -500px;
+	right: -300px;
 	overflow-y: auto;
-	width: 500px;
+	width: 300px;
 	height: 100%;
 	background: #fff;
 	border-left: 1px solid #ccc;
@@ -264,7 +264,7 @@
 
 			<div>
 
-				<div class="pt-3">
+				 <div class="pt-3">
 					<p class="m-0">Purchase year</p>
 					<div class="d-flex gap-3 mt-2">
 						<div>
@@ -524,6 +524,14 @@
       autoclose: true
     });
   });
+</script>
+
+<script>
+document.getElementById("applyFilterBtn").addEventListener("click", function () {
+    // Close the sidebar after applying filter
+    toggleFilterSidebar();
+  });
+</script>
 </script>
 </body>
 

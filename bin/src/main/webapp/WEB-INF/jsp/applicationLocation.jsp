@@ -1,186 +1,181 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<title>Choose Your City</title>
-
-<!-- Choices.js CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Location</title>
+<!-- Bootstrap 5 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
 <style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background: #f4f7f8;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-    }
+body {
+	background-color: #f8f9fa;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-    .container {
-        background: white;
-        padding: 30px 40px;
-        border-radius: 10px;
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
-        width: 320px;
-        text-align: center;
-    }
+.login-container {
+	max-width: 900px;
+	margin: 50px auto;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
 
-    h2 {
-        margin-bottom: 20px;
-        color: #333;
-    }
+.left-panel {
+	padding: 40px;
+}
 
-    label {
-        font-weight: 600;
-        display: block;
-        margin-bottom: 10px;
-        color: #555;
-        font-size: 1.1em;
-        text-align: left;
-    }
+.left-panel h3 {
+	font-weight: 600;
+}
 
-    select {
-        width: 100%;
-        padding: 12px 15px;
-        border: 2px solid #ddd;
-        border-radius: 6px;
-        font-size: 1em;
-        color: #333;
-        transition: border-color 0.3s ease;
-        outline: none;
-        cursor: pointer;
-    }
+.bikeLogo {
+	width: 160px;
+	height: 120px;
+}
 
-    select:focus {
-        border-color: #007BFF;
-        box-shadow: 0 0 5px #007BFF;
-    }
+.form-control {
+	border-radius: 8px;
+	height: 50px;
+}
 
-    button {
-        margin-top: 25px;
-        padding: 12px 20px;
-        width: 100%;
-        background-color: #007BFF;
-        border: none;
-        border-radius: 6px;
-        color: white;
-        font-size: 1.1em;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-    }
+.btn-custom {
+	background-color: #2196f3;
+	color: #fff;
+	border-radius: 8px;
+	padding: 12px;
+	width: 100%;
+	font-weight: 500;
+}
 
-    button:hover {
-        background-color: #0056b3;
-    }
+.right-panel {
+	background: #1e90ff;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 40px;
+	text-align: center;
+}
+
+.right-panel h2 {
+	font-weight: 700;
+}
+
+.illustration {
+	width: 100%;
+	max-width: 280px;
+	margin-bottom: 20px;
+}
+
+.buttonStyle {
+	width: 100%;
+	background-color: #2196f3;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 12px 16px;
+	cursor: pointer;
+	font-weight: 500;
+}
 </style>
+<link
+	href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+	rel="stylesheet" />
+<script
+	src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 </head>
+
 <body>
 
-<div class="container">
-    <h2>Choose Your City</h2>
-    <form id="cityForm" action="#" method="post" onsubmit="return handleCitySubmit(event)">
-        <label for="city">Select City:</label>
-        <select name="city" id="city" required>
-            <option value="" disabled selected>Loading cities...</option>
-        </select>
-        <button type="submit">Continue</button>
-    </form>
-</div>
+	<div class="d-flex justify-content-center align-items-center"
+		style="min-height: 100vh;">
+		<div class="login-container d-flex">
+			<!-- Left Panel -->
+			<div class="left-panel flex-fill">
+				<div class="mb-4">
+					<img src="assets/logo.png" alt="logo" class="mb-3 bikeLogo">
+					<h3>Choose your city</h3>
+					<p class="text-muted">Log in to your account by entering your
+						mobile number</p>
+				</div>
+				<form>
+					<div class="mb-3">
+						<select id="cityDropdown" class="form-select">
+							<option value="">Select City</option>
+						</select>
+					</div>
+					<div class="mb-3">
+						<button type="submit" class="buttonStyle">Continue</button>
+					</div>
+				</form>
+			</div>
 
-<!-- Choices.js JS -->
-<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+			<!-- Right Panel -->
+			<div class="right-panel flex-fill d-lg-block d-none">
+				<img src="assets/loginImage.jpg" alt="illustration"
+					class="illustration">
+				<h2>Make your dreams come true!</h2>
+				<p>Lorem Ipsum is simply dummy text of the printing and
+					typesetting industry.</p>
+			</div>
+		</div>
+	</div>
 
-<script>
-let cityChoices = null;
+	<!-- Bootstrap JS -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-// Load cities dynamically from the server
-async function loadCities() {
-    const citySelect = document.getElementById("city");
+	<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const cityDropdown = document.getElementById("cityDropdown");
 
-    try {
-        const response = await fetch("http://103.38.50.113:8080/BikeApp/getAllCitys", {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            }
-        });
+    // Fetch city list
+    fetch("/getAllCitys")
+        .then(response => response.json())
+        .then(data => {
+            let cities = data.AllCitys;
 
-        if (!response.ok) throw new Error("Network response was not ok");
+            cities.forEach(cityObj => {
+                let option = document.createElement("option");
+                option.value = cityObj.id;
+                option.textContent = cityObj.districtName;
+                cityDropdown.appendChild(option);
+            });
 
-        const data = await response.json();
+            // ✅ Initialize Select2 after options are loaded
+            $('#cityDropdown').select2({
+                placeholder: "Select City",
+                dropdownParent: $('#cityDropdown').parent(),
+                width: '100%',
+                dropdownCssClass: "dropdown-below"
+            });
+        })
+        .catch(error => console.error("Error loading cities:", error));
+});
 
-        if (!data.AllCitys || !Array.isArray(data.AllCitys) || data.AllCitys.length === 0) {
-            alert("No city data returned.");
-            return;
-        }
-
-        // Clear default options
-        citySelect.innerHTML = "";
-
-        // Add default placeholder
-        const placeholder = document.createElement("option");
-        placeholder.textContent = "--Select City--";
-        placeholder.disabled = true;
-        placeholder.selected = true;
-        placeholder.value = "";
-        citySelect.appendChild(placeholder);
-
-        // Add city options
-        data.AllCitys.forEach(city => {
-            const option = document.createElement("option");
-            option.value = city.districtName.toLowerCase().replace(/\s+/g, '_');
-            option.textContent = city.districtName;
-            citySelect.appendChild(option);
-        });
-
-        // Initialize Choices.js
-        if (cityChoices) {
-            cityChoices.destroy();
-        }
-        cityChoices = new Choices(citySelect, {
-            searchEnabled: true,
-            itemSelectText: '',
-            shouldSort: false,
-            placeholderValue: '--Select City--',
-            searchPlaceholderValue: 'Search for a city...'
-        });
-
-    } catch (error) {
-        console.error("Error loading cities:", error);
-        alert("Unable to load cities from server.");
-        citySelect.innerHTML = `<option value="" disabled selected>Error loading cities</option>`;
-    }
-}
-
-function handleCitySubmit(event) {
-    event.preventDefault();
-
-    const citySelect = document.getElementById("city");
-    const selectedValue = citySelect.value;
-
-    if (!selectedValue) {
-        alert("Please select a city.");
-        return false;
+// Continue button
+function continueWithCity() {
+    let selectedCity = document.getElementById("cityDropdown").value;
+    if (!selectedCity) {
+        alert("Please select a city!");
+        return;
     }
 
-    // Get the display text (e.g., "Nagpur") instead of the value (e.g., "nagpur")
-    const selectedText = citySelect.options[citySelect.selectedIndex].text;
-    localStorage.setItem('selectedCity', selectedText);
+    sessionStorage.setItem("selectedCity", selectedCity);
 
-    // Redirect to applicationHome
-    window.location.href = `applicationHome`;
-    return false;
+    alert("You selected city: " + selectedCity);
+    // window.location.href = "/nextPage";
 }
-
-
-// Load cities on DOM ready
-document.addEventListener("DOMContentLoaded", loadCities);
 </script>
 
 </body>
+
 </html>

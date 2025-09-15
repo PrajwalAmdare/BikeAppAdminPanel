@@ -167,9 +167,10 @@ body {
 
 .videocard-video {
 	flex: 1;
-	min-width: 50%;
-	max-height: 600px;
+	min-width: 50%; 
+	max-height : 600px;
 	overflow: hidden;
+	max-height: 600px; /* show controls */
 }
 
 .videocard-video video {
@@ -266,8 +267,7 @@ body {
 		<div class="carousel-indicators" id="carouselIndicators"></div>
 
 		<!-- Slides -->
-		<div class="carousel-inner" id="carouselItems"
-			style="width: 100%;"></div>
+		<div class="carousel-inner" id="carouselItems" style="width: 100%;"></div>
 
 		<!-- Controls -->
 		<button class="carousel-control-prev" type="button"
@@ -287,7 +287,8 @@ body {
 	<div
 		class="px-4 pt-3 d-flex align-items-center justify-content-between">
 		<p style="font-size: 28px; margin: 0">All Bikes</p>
-		<a   href="applicationBuyBike" class="text-primary" style="cursor: pointer">View More</a>
+		<a href="applicationBuyBike" class="text-primary"
+			style="cursor: pointer">View More</a>
 	</div>
 
 	<div>
@@ -319,14 +320,14 @@ body {
 
 			<!-- Left: Video -->
 			<div class="videocard-video">
-				<video controls>
+				<video controls playsinline webkit-playsinline>
 					<source src="./assets/video.mp4" type="video/mp4">
 				</video>
 			</div>
 
 			<!-- Right: Content -->
 			<div class="videocard-content">
-				<h2>Welcome to Our Platform</h2>
+				<h2>Welcome to Our Platform of OS</h2>
 				<p>Experience innovation like never before. Our platform brings
 					you the best tools and solutions to make your journey smoother and
 					smarter. Stay connected and explore endless possibilities.</p>
@@ -377,8 +378,8 @@ body {
 						How do I contact a seller? <span>+</span>
 					</button>
 					<div class="faq-answer">
-						<p>Each bike listing has a “Contact Seller” option where you
-							can chat directly or request a call.</p>
+						<p>Each bike listing has a “Contact Seller” option where
+							you can chat directly or request a call.</p>
 					</div>
 				</div>
 				<div class="faq-item">
@@ -427,13 +428,14 @@ body {
 					</button>
 					<div class="faq-answer">
 						<p>Check the bike’s RC, insurance papers, and verify the
-							chassis number. Use our “Bike Check Service” for extra safety.</p>
+							chassis number. Use our “Bike Check Service” for extra
+							safety.</p>
 					</div>
 				</div>
 				<div class="faq-item">
 					<button class="faq-question">
-						Is there a refund policy if I don’t like the bike after purchase?
-						<span>+</span>
+						Is there a refund policy if I don’t like the bike after
+						purchase? <span>+</span>
 					</button>
 					<div class="faq-answer">
 						<p>Since bikes are listed by individual sellers, refunds

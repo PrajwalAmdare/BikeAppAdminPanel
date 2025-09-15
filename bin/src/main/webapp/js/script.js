@@ -40,8 +40,8 @@ navLinks2.forEach(link => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-	const apiURL = "http://103.38.50.113:8080/BikeApp/getAllBannerImages";
-	const imageBasePath = "http://103.38.50.113:8080/BikeApp/uploads/";
+	const apiURL = "getAllBannerImages";
+	const imageBasePath = "uploads/";
 
 	fetch(apiURL)
 		.then(response => response.json())
@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
 				const div = document.createElement("div");
 				div.className = "carousel-item" + (index === 0 ? " active" : "");
 				div.innerHTML = `
-                        <img src="${imageBasePath + item.bannerImages}" class="d-block w-100" alt="Banner ${index + 1}"
-                             style="height: 600px; object-fit: cover;">
+                        <img src="${imageBasePath + item.bannerImages}" class="d-block" alt="Banner ${index + 1}"
+                             style="object-fit: cover; width:100%; height:100%">
                     `;
 				carouselItems.appendChild(div);
 
