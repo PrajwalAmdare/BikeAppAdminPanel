@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
             card.classList.add("col-lg-3", "col-md-6", "col-12", "mb-4");
 
             card.innerHTML = `
-                <div class="card card-clickable">
+                <div class="card card-clickable" style="background-color:#f5f5f5; border-radius:16px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
                     <div>
                         <img src="${IMAGE_BASE_PATH}${bike.bike1imageName || 'assets/banner1.jpg'}" 
                              alt="${bike.models}" />
@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="price-location">
                             <div class="price-details">
                                 <p style="color:#ff8c00; font-weight:700; font-size:18px;">&#8377; ${bike.price || '0'}</p>
+                                <span style="color:#000000; font-weight:700; text-decoration:underline; font-size:14px; cursor:pointer;">Check EMI</span>
                             </div>
                             <div class="price-details">
                                 <img src="assets/maps.png" alt="Location" style="width:16px; height:16px; margin:0;" />
@@ -122,9 +123,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const filtered = allBikes.filter(bike => {
             const brand = (bike.brand || "").toLowerCase();
             const model = (bike.models || "").toLowerCase();
+            const lcn = (bike.location || "").toLowerCase();
             const year = (bike.year || "").toString();
 
-            return brand.includes(query) || model.includes(query) || year.includes(query);
+            return brand.includes(query) || model.includes(query) || lcn.includes(query) || year.includes(query);
         });
 
         renderBikes(filtered);
@@ -140,8 +142,8 @@ function openStorePopup() {
             background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; z-index:9999;">
             <div style="background:#fff; padding:20px; border-radius:10px; text-align:center; width:300px;">
                 <h5 style="margin-bottom:15px;">Choose Store</h5>
-                <button onclick="goToPlayStore()" style="margin:5px; padding:10px 20px; background:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer;">Play Store</button>
-                <button onclick="comingSoon()" style="margin:5px; padding:10px 20px; background:gray; color:white; border:none; border-radius:5px; cursor:pointer;">iOS Store</button>
+                <button onclick="goToPlayStore()" style="margin:5px; padding:10px 20px; background:rgb(0,0,125); color:white; border:none; border-radius:5px; cursor:pointer;"><img src="./assets/playstore.png" alt="" style="width: 25px; height: 29px; margin: 0;"/></button>
+                <button onclick="comingSoon()" style="margin:5px; padding:10px 20px; background:gray; color:white; border:none; border-radius:5px; cursor:pointer;"><img src="./assets/apple.png" alt="" style="width: 25px; height: 29px; margin: 0;"/></button>
                 <div style="margin-top:15px;">
                     <button onclick="closeStorePopup()" style="background:none; border:none; color:red; cursor:pointer;">Close</button>
                 </div>

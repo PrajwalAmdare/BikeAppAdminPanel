@@ -1,4 +1,4 @@
-const handleToggleSidebar = () => {
+/*const handleToggleSidebar = () => {
 	document.body.classList.toggle('toggle-sidebar');
   }
   
@@ -7,7 +7,7 @@ const handleToggleSidebar = () => {
 	if (toggleSidebarBtn) {
 	  toggleSidebarBtn.addEventListener('click', handleToggleSidebar);
 	}
-  });
+  });*/
 
 
 

@@ -296,6 +296,7 @@
 
 	<jsp:include page="applicationFooter.jsp"></jsp:include>
 	<script src="js/bikedetails.js"></script>
+	<script src="js/script.js"></script>
 
 	<script>
         // Wait for the DOM to load

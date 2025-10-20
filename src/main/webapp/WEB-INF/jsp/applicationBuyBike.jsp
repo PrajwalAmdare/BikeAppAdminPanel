@@ -325,8 +325,8 @@
 				</div>
 
 				<div class="filter-footer">
-					<button class="apply-filter-btn" id="applyFilterBtn">Apply
-						Filter</button>
+					<button class="apply-filter-btn" id="applyFilterBtn">Apply Filter</button>
+					<button class="apply-filter-btn" id="applyResetBtn">Reset</button>
 				</div>
 			</div>
 			<%--  <jsp:include page="applicationFooter.jsp"></jsp:include> --%>
@@ -445,8 +445,8 @@
             }
 
             function updateLabels() {
-                minPriceLabel.textContent = "₹ " + minSlider.value;
-                maxPriceLabel.textContent = "₹ " + maxSlider.value;
+                minPriceLabel.textContent = "â¹ " + minSlider.value;
+                maxPriceLabel.textContent = "â¹ " + maxSlider.value;
             }
 
             minSlider.addEventListener('input', () => {
@@ -515,16 +515,7 @@
 
 
 
-		<script>
-  $(document).ready(function() {
-    $('#yearToPicker').datepicker({
-      format: "yyyy",
-      viewMode: "years",
-      minViewMode: "years",
-      autoclose: true
-    });
-  });
-</script>
+		
 
 <script>
 document.getElementById("applyFilterBtn").addEventListener("click", function () {
@@ -532,7 +523,8 @@ document.getElementById("applyFilterBtn").addEventListener("click", function () 
     toggleFilterSidebar();
   });
 </script>
-</script>
+
+
 </body>
 
 </html>

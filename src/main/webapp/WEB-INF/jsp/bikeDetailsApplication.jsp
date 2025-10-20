@@ -72,115 +72,6 @@
 
 			<!-- Product Details -->
 			<div class="col-md-6">
-				<!-- <h1 class="h2 mb-3">Bajaj Pulsar</h1>
-				<div class="mb-3">
-					<span class="h4 me-2">₹ 35000</span> <span
-						class="text-muted text-decoration-underline cursor-pointer">Check
-						EMI</span>
-					<span class="badge bg-danger ms-2">25% OFF</span>
-				</div> -->
-
-				<!-- <div class="mt-2">
-					<h6>Details</h6>
-					<div class="">
-						<div class="row">
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Reg Year</p>
-									<p class="mb-0" id="regYear">2013</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Brand</p>
-									<p class="mb-0" id="brand">Bajaj</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Model</p>
-									<p class="mb-0" id="model">Pulsar</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								
-								<div>
-									<p class="mb-0" style="font-weight: 700;">KM Driven</p>
-									<p class="mb-0" id="kmsDriven">45000</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Vehicle Number</p>
-									<p class="mb-0" id="vehicleNo">RIGHT CHOICE</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Feul Type</p>
-									<p class="mb-0" id="fuelType">Petrol</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Ownership</p>
-									<p class="mb-0" id="ownership">1st owner</p>
-								</div>
-							</div>
-							<div class="col-12 col-lg-6 d-flex align-items-center mb-3"
-								style="gap: 0.8rem;">
-								<div>
-									<img src="./assets/fast-forward.png" alt="" class="bulletPts">
-								</div>
-								<div>
-									<p class="mb-0" style="font-weight: 700;">Insurance</p>
-									<p class="mb-0" id="insurance">No</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div> -->
-
-				<!-- <div class="row">
-					<div class="col-12 col-lg-6 d-flex align-items-center mb-3">
-						<a href="javascript:void(0);" onclick="openStorePopup()"
-							class="btn btn-primary"> Book Test Drive </a>
-					</div>
-
-					<div class="col-12 col-lg-6 d-flex align-items-center mb-3">
-						<a href="javascript:void(0);" onclick="openStorePopup()"
-							class="btn btn-primary"> Contact Us </a>
-					</div>
-				</div> -->
 
 				<div class="card card-custom-detailspage shadow-sm p-3"
 					style="max-width: 800px; width: 100%;">
@@ -297,6 +188,7 @@
 	<jsp:include page="applicationFooter.jsp"></jsp:include>
 	<script src="js/bikedetails.js"></script>
 
+
 	<script>
         // Wait for the DOM to load
         document.addEventListener("DOMContentLoaded", function () {
@@ -319,10 +211,11 @@
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
 		integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-		crossorigin="anonymous"></script>
+		crossorigin="anonymous">
+	</script>
 
-
-
+<!-- 	<script src="js/applicationHome.js"></script>
+ -->
 
 </body>
 
