@@ -15,6 +15,7 @@ public class JSPController {
   @Autowired
   BikeService bikeSellerService;
   
+  
   @GetMapping({"/home"})
   public String getIndex(Model model) {
     return "index";
